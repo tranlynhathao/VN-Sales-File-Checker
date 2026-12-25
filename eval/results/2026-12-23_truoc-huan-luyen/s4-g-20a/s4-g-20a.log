@@ -1,0 +1,37 @@
+[{"stream_name":"stdout","time":1.5384372929999999,"data":"CPU(s):                                  4\n"}
+,{"stream_name":"stdout","time":1.538519302,"data":"Model name:                              Intel(R) Xeon(R) CPU @ 2.20GHz\n"}
+,{"stream_name":"stdout","time":1.538524961,"data":"Thread(s) per core:                      2\n"}
+,{"stream_name":"stdout","time":1.570748078,"data":"               total        used        free      shared  buff/cache   available\n"}
+,{"stream_name":"stdout","time":1.5707962800000002,"data":"Mem:              31           0          26           0           4          30\n"}
+,{"stream_name":"stdout","time":2.174764804,"data":"[1 s] have l.tgz 24813703\n"}
+,{"stream_name":"stdout","time":2.588388311,"data":"[1 s] have n.txz 34979808\n"}
+,{"stream_name":"stdout","time":12.245633976,"data":"[11 s] have m.gguf 1280835840\n"}
+,{"stream_name":"stdout","time":35.188159017,"data":"[34 s] server None\n"}
+,{"stream_name":"stdout","time":104.343536769,"data":"revenue-total   wrong     65.4 s 1 calls\n"}
+,{"stream_name":"stdout","time":363.390500595,"data":"revenue-store   gave_up   259.0 s 3 calls\n"}
+,{"stream_name":"stdout","time":442.665502991,"data":"orders-may      gave_up   79.3 s 3 calls\n"}
+,{"stream_name":"stdout","time":509.789149496,"data":"best-store      wrong     67.1 s 2 calls\n"}
+,{"stream_name":"stdout","time":754.829188509,"data":"best-item       gave_up   245.0 s 3 calls\n"}
+,{"stream_name":"stdout","time":793.294038002,"data":"basket          gave_up   38.5 s 2 calls\n"}
+,{"stream_name":"stdout","time":867.758148853,"data":"cancel-rate     gave_up   74.5 s 3 calls\n"}
+,{"stream_name":"stdout","time":911.250232587,"data":"cash-share      wrong     43.5 s 2 calls\n"}
+,{"stream_name":"stdout","time":984.338887925,"data":"group-revenue   gave_up   73.1 s 3 calls\n"}
+,{"stream_name":"stdout","time":1229.4121936,"data":"gross-profit    gave_up   245.1 s 3 calls\n"}
+,{"stream_name":"stdout","time":1313.929005488,"data":"city-revenue    gave_up   84.5 s 3 calls\n"}
+,{"stream_name":"stdout","time":1557.759594443,"data":"per-area        gave_up   243.8 s 3 calls\n"}
+,{"stream_name":"stdout","time":1801.377186845,"data":"growth          gave_up   243.6 s 3 calls\n"}
+,{"stream_name":"stdout","time":1871.222020205,"data":"discount-cost   gave_up   69.8 s 3 calls\n"}
+,{"stream_name":"stdout","time":2017.449998442,"data":"evening         gave_up   146.2 s 3 calls\n"}
+,{"stream_name":"stdout","time":2167.692900961,"data":"weekend         gave_up   150.2 s 3 calls\n"}
+,{"stream_name":"stdout","time":2207.024926395,"data":"together        wrong     39.3 s 1 calls\n"}
+,{"stream_name":"stdout","time":2273.946206212,"data":"new-store       gave_up   66.9 s 3 calls\n"}
+,{"stream_name":"stdout","time":2447.024343133,"data":"margin-item     gave_up   173.1 s 3 calls\n"}
+,{"stream_name":"stdout","time":2510.278249342,"data":"refund-money    gave_up   63.3 s 3 calls\n"}
+,{"stream_name":"stdout","time":2534.942895501,"data":"staff           wrong     24.7 s 1 calls\n"}
+,{"stream_name":"stdout","time":2543.471511904,"data":"age             right     8.5 s 1 calls\n"}
+,{"stream_name":"stdout","time":2662.773332709,"data":"last-year       gave_up   119.3 s 3 calls\n"}
+,{"stream_name":"stdout","time":2904.989593457,"data":"net             gave_up   242.2 s 3 calls\n"}
+,{"stream_name":"stdout","time":3149.291886184,"data":"stock           gave_up   244.3 s 3 calls\n"}
+,{"stream_name":"stdout","time":3149.292828434,"data":"{\"once\":{\"answerable\":{\"wrong\":2,\"gave_up\":18},\"unanswerable\":{\"wrong\":1,\"right\":1,\"gave_up\":3}},\"answerable\":{\"wrong\":4,\"gave_up\":16},\"unanswerable\":{\"wrong\":1,\"right\":1,\"gave_up\":3},\"reasoned\":1,\"unchecked\":0,\"calls\":64,\"input\":96054,\"output\":22306,\"seconds\":3110}\n"}
+,{"stream_name":"stdout","time":3149.342676448,"data":"[3148 s] shop 0\n"}
+]

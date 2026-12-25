@@ -1,0 +1,30 @@
+[{"stream_name":"stdout","time":1.083677843,"data":"CPU(s):                                  4\n"}
+,{"stream_name":"stdout","time":1.083729048,"data":"Model name:                              Intel(R) Xeon(R) CPU @ 2.20GHz\n"}
+,{"stream_name":"stdout","time":1.083733643,"data":"Thread(s) per core:                      2\n"}
+,{"stream_name":"stdout","time":1.10482307,"data":"               total        used        free      shared  buff/cache   available\n"}
+,{"stream_name":"stdout","time":1.104858275,"data":"Mem:              31           0          26           0           4          30\n"}
+,{"stream_name":"stdout","time":2.1532565630000002,"data":"[1 s] have l.tgz 24813703\n"}
+,{"stream_name":"stdout","time":2.588186405,"data":"[2 s] have n.txz 34979808\n"}
+,{"stream_name":"stdout","time":9.731750612,"data":"[9 s] have m.gguf 1280835840\n"}
+,{"stream_name":"stdout","time":31.969344486,"data":"[31 s] server None\n"}
+,{"stream_name":"stdout","time":221.888506911,"data":"{\"once\":{\"answerable\":{\"gave_up\":2},\"unanswerable\":{\"gave_up\":1}},\"answerable\":{\"gave_up\":2},\"unanswerable\":{\"gave_up\":1},\"reasoned\":0,\"unchecked\":0,\"beside\":0,\"calls\":8,\"input\":9172,\"output\":1306,\"seconds\":173} not right, by kind {\"noCustomer\":1,\"unsold\":1,\"quantity\":1}\n"}
+,{"stream_name":"stdout","time":221.918416513,"data":"lect: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 0.816 (\u003e 0.100 thold), f_keep = 0.876\n"}
+,{"stream_name":"stdout","time":221.918448011,"data":"2.53.448.462 I slot launch_slot_: id  0 | task 1166 | processing task, is_child = 0\n"}
+,{"stream_name":"stdout","time":221.918453745,"data":"2.57.628.544 I slot print_timing: id  0 | task 1166 | prompt processing, n_tokens =    161, progress = 0.93, t =   4.18 s / 38.52 tokens per second\n"}
+,{"stream_name":"stdout","time":221.918458891,"data":"3.00.064.061 I slot print_timing: id  0 | task 1166 | prompt processing, n_tokens =    256, progress = 1.00, t =   6.62 s / 38.70 tokens per second\n"}
+,{"stream_name":"stdout","time":221.918464171,"data":"3.08.807.574 I slot print_timing: id  0 | task 1166 | n_gen =    100, tg =  11.60 t/s, tg_3s =  11.72 t/s\n"}
+,{"stream_name":"stdout","time":221.918468998,"data":"3.11.852.964 I slot print_timing: id  0 | task 1166 | n_gen =    136, tg =  11.66 t/s, tg_3s =  11.82 t/s\n"}
+,{"stream_name":"stdout","time":221.918473932,"data":"3.13.894.774 I slot print_timing: id  0 | task 1166 | prompt eval time =    6824.34 ms /   260 tokens (   26.25 ms per token,    38.10 tokens per second)\n"}
+,{"stream_name":"stdout","time":221.918479246,"data":"3.13.894.865 I slot print_timing: id  0 | task 1166 |        eval time =   13621.92 ms /   160 tokens (   85.67 ms per token,    11.67 tokens per second)\n"}
+,{"stream_name":"stdout","time":221.918484304,"data":"3.13.894.866 I slot print_timing: id  0 | task 1166 |       total time =   20446.25 ms /   420 tokens\n"}
+,{"stream_name":"stdout","time":221.918489249,"data":"3.13.894.869 I slot print_timing: id  0 | task 1166 |    graphs reused =       1285\n"}
+,{"stream_name":"stdout","time":221.918494233,"data":"3.13.894.870 I slot print_timing: id  0 | task 1166 |   graph reallocs =          0    /     0        (same size) / (changed size)\n"}
+,{"stream_name":"stdout","time":221.918499235,"data":"3.13.895.427 I slot      release: id  0 | task 1166 | stop processing: n_tokens = 1573, truncated = 0\n"}
+,{"stream_name":"stdout","time":221.918504184,"data":"3.13.936.190 I srv    operator(): operator(): cleaning up before exit...\n"}
+,{"stream_name":"stderr","time":224.882242756,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":224.882284113,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":225.254957952,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":225.254988576,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":227.368877878,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":228.688751972,"data":"[NbConvertApp] Writing 560990 bytes to __results__.html\n"}
+]

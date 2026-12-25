@@ -1,0 +1,97 @@
+{
+ "schema": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "plan",
+   "missing",
+   "sql",
+   "sentence",
+   "formats"
+  ],
+  "properties": {
+   "plan": {
+    "type": "string",
+    "description": "Một hoặc hai câu: dùng cột nào của bảng nào, tính thế nào"
+   },
+   "missing": {
+    "type": "string",
+    "description": "Dữ liệu còn thiếu trong các bảng. Để trống nếu đủ"
+   },
+   "sql": {
+    "type": "string",
+    "description": "Một câu SELECT của DuckDB. Để trống nếu còn thiếu dữ liệu"
+   },
+   "sentence": {
+    "type": "string",
+    "description": "Câu trả lời, mỗi số liệu viết là {ten_cot}"
+   },
+   "formats": {
+    "type": "array",
+    "items": {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "column",
+      "as"
+     ],
+     "properties": {
+      "column": {
+       "type": "string"
+      },
+      "as": {
+       "enum": [
+        "tien",
+        "phan_tram",
+        "so",
+        "ngay",
+        "chu"
+       ]
+      }
+     }
+    }
+   }
+  }
+ },
+ "asks": [
+  {
+   "id": "v4-8-4",
+   "messages": [
+    {
+     "role": "system",
+     "content": "Bạn viết câu truy vấn DuckDB để trả lời câu hỏi tiếng Việt về các bảng dưới đây. Bạn không thấy các dòng dữ liệu.\n\nBảng lich_lam, 166 dòng\n- ma_phieu (chữ): 116 giá trị khác nhau, lặp lại trên nhiều dòng\n- luc (ngày giờ): từ 02/02/2024 đến 31/07/2024\n- tho (chữ): gồm: Khôi; Oanh\n- chi_nhanh (chữ): gồm: Kim Mã; Lạc Long Quân\n- dich_vu (chữ): gồm: Cắt nam; Cắt nữ; Gội dưỡng; Uốn lạnh; Uốn setting\n- sl (số)\n- gia (số)\n- trang_thai (chữ): gồm: Khách không đến; Xong; Đã hủy\n\nBảng bang_gia, 5 dòng\n- dich_vu (chữ): gồm: Cắt nam; Cắt nữ; Gội dưỡng; Uốn lạnh; Uốn setting\n- nhom_dv (chữ): gồm: Chăm sóc; Cắt; Uốn\n- gia_niem_yet (số)\n\nlich_lam nối với bang_gia qua cột dich_vu\n\nCách tính của người dùng:\n- Doanh thu = sl × gia, chỉ tính phiếu có trang_thai là Xong.\n- Mỗi dòng của lich_lam là một dịch vụ trong một phiếu.\n\nQuy tắc:\n- Viết plan trước. Phần lớn câu hỏi trả lời được bằng cách lọc, nối, đếm, cộng hoặc chia các cột đã có.\n- Chỉ khi không cột nào chứa dữ liệu cần thiết thì ghi dữ liệu đó ở missing và để trống sql. Không thay bằng một câu hỏi khác.\n- Cột ngày cho biết cả tháng, quý, năm, thứ và giờ: month(c), quarter(c), year(c), hour(c), dayofweek(c) với 0 là chủ nhật.\n- Ô trống làm hỏng phép tính của cả dòng: dùng coalesce(c, 0) khi ô trống nghĩa là không có.\n- Mã lặp lại trên nhiều dòng thì đếm bằng count(DISTINCT c), không phải count(*).\n- sql là một câu SELECT duy nhất. Đặt tên cột kết quả không dấu, ví dụ doanh_thu.\n- Tỉ lệ để ở dạng phân số, ví dụ 0.125, và khai là phan_tram.\n- sentence là một câu tiếng Việt trả lời thẳng câu hỏi. Mỗi số liệu viết là tên cột trong ngoặc nhọn, ví dụ \"Tháng 3 bán được {so_don} đơn.\" Không tự viết ra con số nào. Nếu kết quả có nhiều dòng, câu chỉ nói về dòng đầu tiên hoặc giới thiệu bảng.\n- formats khai cách hiển thị từng cột kết quả: tien (đồng), phan_tram, so, ngay hoặc chu.\n\nVí dụ với một sổ khác, có bảng phieu_muon (ngay_muon, ma_sach, so_cuon) và sach (ma_sach, the_loai):\nHỏi: Thể loại nào được mượn nhiều nhất trong quý 1?\n{\"plan\":\"Nối phieu_muon với sach qua ma_sach, lọc quý 1 theo ngay_muon, cộng so_cuon theo the_loai rồi lấy dòng lớn nhất.\",\"missing\":\"\",\"sql\":\"SELECT the_loai, sum(so_cuon) AS tong FROM phieu_muon JOIN sach USING (ma_sach) WHERE quarter(ngay_muon) = 1 GROUP BY the_loai ORDER BY tong DESC LIMIT 1\",\"sentence\":\"Quý 1, thể loại được mượn nhiều nhất là {the_loai} với {tong} cuốn.\",\"formats\":[{\"column\":\"the_loai\",\"as\":\"chu\"},{\"column\":\"tong\",\"as\":\"so\"}]}\nHỏi: Nhà xuất bản nào có nhiều sách nhất?\n{\"plan\":\"Cần cột nhà xuất bản nhưng không bảng nào có.\",\"missing\":\"nhà xuất bản của từng cuốn sách\",\"sql\":\"\",\"sentence\":\"\",\"formats\":[]}"
+    },
+    {
+     "role": "user",
+     "content": "Có bao nhiêu dịch vụ trong danh mục chưa từng có ai mua?"
+    }
+   ]
+  },
+  {
+   "id": "v4-13-8",
+   "messages": [
+    {
+     "role": "system",
+     "content": "Bạn viết câu truy vấn DuckDB để trả lời câu hỏi tiếng Việt về các bảng dưới đây. Bạn không thấy các dòng dữ liệu.\n\nBảng don_dien_may, 293 dòng\n- ma_don (chữ): 179 giá trị khác nhau, lặp lại trên nhiều dòng\n- ngay (ngày): từ 01/01/2025 đến 31/03/2025\n- sieu_thi (chữ): gồm: Cộng Hòa; Hùng Vương; Phạm Hùng\n- tra_gop (chữ): gồm: Trả góp 12 tháng; Trả thẳng\n- san_pham (chữ): gồm: Máy giặt 9kg; Máy sấy 8kg; Tivi 43 inch; Tivi 55 inch; Tủ lạnh 300 lít; Điều hòa 1 chiều; Điều hòa 2 chiều\n- so_luong (số)\n- don_gia (số)\n- khuyen_mai (tỉ lệ, 0.1 là 10%): 205 ô trống\n\nBảng catalog, 7 dòng\n- san_pham (chữ): gồm: Máy giặt 9kg; Máy sấy 8kg; Tivi 43 inch; Tivi 55 inch; Tủ lạnh 300 lít; Điều hòa 1 chiều; Điều hòa 2 chiều\n- dong_may (chữ): gồm: Máy giặt; Tivi; Tủ lạnh; Điều hòa\n- gia_niem_yet (số)\n\ndon_dien_may nối với catalog qua cột san_pham\n\nCách tính của người dùng:\n- Doanh thu = so_luong × don_gia sau giảm giá.\n- Mỗi dòng của don_dien_may là một sản phẩm trong một đơn.\n\nQuy tắc:\n- Viết plan trước. Phần lớn câu hỏi trả lời được bằng cách lọc, nối, đếm, cộng hoặc chia các cột đã có.\n- Chỉ khi không cột nào chứa dữ liệu cần thiết thì ghi dữ liệu đó ở missing và để trống sql. Không thay bằng một câu hỏi khác.\n- Cột ngày cho biết cả tháng, quý, năm, thứ và giờ: month(c), quarter(c), year(c), hour(c), dayofweek(c) với 0 là chủ nhật.\n- Ô trống làm hỏng phép tính của cả dòng: dùng coalesce(c, 0) khi ô trống nghĩa là không có.\n- Mã lặp lại trên nhiều dòng thì đếm bằng count(DISTINCT c), không phải count(*).\n- sql là một câu SELECT duy nhất. Đặt tên cột kết quả không dấu, ví dụ doanh_thu.\n- Tỉ lệ để ở dạng phân số, ví dụ 0.125, và khai là phan_tram.\n- sentence là một câu tiếng Việt trả lời thẳng câu hỏi. Mỗi số liệu viết là tên cột trong ngoặc nhọn, ví dụ \"Tháng 3 bán được {so_don} đơn.\" Không tự viết ra con số nào. Nếu kết quả có nhiều dòng, câu chỉ nói về dòng đầu tiên hoặc giới thiệu bảng.\n- formats khai cách hiển thị từng cột kết quả: tien (đồng), phan_tram, so, ngay hoặc chu.\n\nVí dụ với một sổ khác, có bảng phieu_muon (ngay_muon, ma_sach, so_cuon) và sach (ma_sach, the_loai):\nHỏi: Thể loại nào được mượn nhiều nhất trong quý 1?\n{\"plan\":\"Nối phieu_muon với sach qua ma_sach, lọc quý 1 theo ngay_muon, cộng so_cuon theo the_loai rồi lấy dòng lớn nhất.\",\"missing\":\"\",\"sql\":\"SELECT the_loai, sum(so_cuon) AS tong FROM phieu_muon JOIN sach USING (ma_sach) WHERE quarter(ngay_muon) = 1 GROUP BY the_loai ORDER BY tong DESC LIMIT 1\",\"sentence\":\"Quý 1, thể loại được mượn nhiều nhất là {the_loai} với {tong} cuốn.\",\"formats\":[{\"column\":\"the_loai\",\"as\":\"chu\"},{\"column\":\"tong\",\"as\":\"so\"}]}\nHỏi: Nhà xuất bản nào có nhiều sách nhất?\n{\"plan\":\"Cần cột nhà xuất bản nhưng không bảng nào có.\",\"missing\":\"nhà xuất bản của từng cuốn sách\",\"sql\":\"\",\"sentence\":\"\",\"formats\":[]}"
+    },
+    {
+     "role": "user",
+     "content": "Dòng máy Điều hòa chiếm bao nhiêu phần trăm doanh thu?"
+    }
+   ]
+  },
+  {
+   "id": "v4-10-3",
+   "messages": [
+    {
+     "role": "system",
+     "content": "Bạn viết câu truy vấn DuckDB để trả lời câu hỏi tiếng Việt về các bảng dưới đây. Bạn không thấy các dòng dữ liệu.\n\nBảng phieu_dv, 115 dòng\n- ma_phieu (chữ): 84 giá trị khác nhau, lặp lại trên nhiều dòng\n- ngay (ngày): từ 01/07/2025 đến 27/09/2026\n- tho (chữ): gồm: Diễm; Khôi; Nam\n- chi_nhanh (chữ): gồm: Kim Mã; Lạc Long Quân; Võ Thị Sáu\n- dich_vu (chữ): gồm: Cắt nam; Cắt nữ; Gội dưỡng; Nhuộm phủ bạc; Uốn lạnh\n- sl (số)\n- don_gia (số)\n- giam_gia (tỉ lệ, 0.1 là 10%): 78 ô trống\n- trang_thai (chữ): gồm: Khách không đến; Xong; Đã hủy\n- ma_khach (chữ): gồm: K1000; K1001; K1002; K1003; K1004; K1005; K1006; K1007; K1008; K1010; K1011; K1012; K1013; K1014; K1015; K1017; K1018; K1019; K1020; K1022; K1023; K1025; K1026; K1027; K1030; K1031; K1032; K1033; K1035; K1038; K1039; K1041; K1042; K1043; K1045; K1046; K1047\n\nBảng bang_gia, 6 dòng\n- dich_vu (chữ): gồm: Cắt nam; Cắt nữ; Gội dưỡng; Nhuộm phủ bạc; Nhuộm thời trang; Uốn lạnh\n- nhom_dv (chữ): gồm: Chăm sóc; Cắt; Nhuộm; Uốn\n- gia_ban (số)\n\nphieu_dv nối với bang_gia qua cột dich_vu\n\nCách tính của người dùng:\n- Doanh thu = sl × don_gia sau giảm giá, tính mọi phiếu trừ phiếu có trang_thai là Đã hủy.\n- Mỗi dòng của phieu_dv là một dịch vụ trong một phiếu.\n\nQuy tắc:\n- Viết plan trước. Phần lớn câu hỏi trả lời được bằng cách lọc, nối, đếm, cộng hoặc chia các cột đã có.\n- Chỉ khi không cột nào chứa dữ liệu cần thiết thì ghi dữ liệu đó ở missing và để trống sql. Không thay bằng một câu hỏi khác.\n- Cột ngày cho biết cả tháng, quý, năm, thứ và giờ: month(c), quarter(c), year(c), hour(c), dayofweek(c) với 0 là chủ nhật.\n- Ô trống làm hỏng phép tính của cả dòng: dùng coalesce(c, 0) khi ô trống nghĩa là không có.\n- Mã lặp lại trên nhiều dòng thì đếm bằng count(DISTINCT c), không phải count(*).\n- sql là một câu SELECT duy nhất. Đặt tên cột kết quả không dấu, ví dụ doanh_thu.\n- Tỉ lệ để ở dạng phân số, ví dụ 0.125, và khai là phan_tram.\n- sentence là một câu tiếng Việt trả lời thẳng câu hỏi. Mỗi số liệu viết là tên cột trong ngoặc nhọn, ví dụ \"Tháng 3 bán được {so_don} đơn.\" Không tự viết ra con số nào. Nếu kết quả có nhiều dòng, câu chỉ nói về dòng đầu tiên hoặc giới thiệu bảng.\n- formats khai cách hiển thị từng cột kết quả: tien (đồng), phan_tram, so, ngay hoặc chu.\n\nVí dụ với một sổ khác, có bảng phieu_muon (ngay_muon, ma_sach, so_cuon) và sach (ma_sach, the_loai):\nHỏi: Thể loại nào được mượn nhiều nhất trong quý 1?\n{\"plan\":\"Nối phieu_muon với sach qua ma_sach, lọc quý 1 theo ngay_muon, cộng so_cuon theo the_loai rồi lấy dòng lớn nhất.\",\"missing\":\"\",\"sql\":\"SELECT the_loai, sum(so_cuon) AS tong FROM phieu_muon JOIN sach USING (ma_sach) WHERE quarter(ngay_muon) = 1 GROUP BY the_loai ORDER BY tong DESC LIMIT 1\",\"sentence\":\"Quý 1, thể loại được mượn nhiều nhất là {the_loai} với {tong} cuốn.\",\"formats\":[{\"column\":\"the_loai\",\"as\":\"chu\"},{\"column\":\"tong\",\"as\":\"so\"}]}\nHỏi: Nhà xuất bản nào có nhiều sách nhất?\n{\"plan\":\"Cần cột nhà xuất bản nhưng không bảng nào có.\",\"missing\":\"nhà xuất bản của từng cuốn sách\",\"sql\":\"\",\"sentence\":\"\",\"formats\":[]}"
+    },
+    {
+     "role": "user",
+     "content": "tu dau den cuoi so duoc bao nhieu doanh thu?"
+    }
+   ]
+  }
+ ]
+}

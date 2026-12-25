@@ -1,0 +1,8 @@
+{
+ "model": "aaf42c8b7c3cab2b",
+ "extra": "{\"temperature\": 0, \"seed\": 0, \"chat_template_kwargs\": {\"enable_thinking\": false}}",
+ "replayed": "6ebf53e59fe8ba93251b0a47b8d7603b425e8bd49fdbfe14f3b1b044fc63a15b",
+ "shop": "quan-ca-phe",
+ "tries": "3",
+ "code": "f0e4600d1b31480fe731eafba57f0fa36bdf7fef0a641e2323944b5b8ba76085"
+}

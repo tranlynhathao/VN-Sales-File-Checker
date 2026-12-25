@@ -1,0 +1,11 @@
+{
+ "model": "aaf42c8b7c3cab2bf3d69c355048d4a0ee9973d48f16c731c0520ee914699223",
+ "extra": "{\"temperature\":0,\"seed\":0,\"chat_template_kwargs\":{\"enable_thinking\":false}}",
+ "questions": "9b213077f2cdbd74928bd90b3902d256601be0b90f76c805b40ba9bee84f97a0",
+ "wording": {
+  "14-6": "Co bao nhieu khach quay lai tu 2 lan tro len?",
+  "14-7": "Có bao nhiêu dịch vụ trong danh mục chưa từng có ai mua?",
+  "14-8": "Dịch vụ Uốn setting tháng 4 bán được bao nhiêu lượt?"
+ },
+ "code": "197951c69de5710397c2332e8e387ee1ec904e43bbba492f0b65727b6233056d"
+}

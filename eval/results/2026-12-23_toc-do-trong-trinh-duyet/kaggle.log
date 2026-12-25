@@ -1,0 +1,30 @@
+[{"stream_name":"stdout","time":1.22259581,"data":"CPU(s):                                  4\n"}
+,{"stream_name":"stdout","time":1.222645792,"data":"Model name:                              Intel(R) Xeon(R) CPU @ 2.20GHz\n"}
+,{"stream_name":"stdout","time":1.222652305,"data":"Thread(s) per core:                      2\n"}
+,{"stream_name":"stdout","time":1.248674336,"data":"               total        used        free      shared  buff/cache   available\n"}
+,{"stream_name":"stdout","time":1.248709463,"data":"Mem:              31           0          26           0           4          30\n"}
+,{"stream_name":"stdout","time":1.95577014,"data":"[1 s] have n.txz 34979808\n"}
+,{"stream_name":"stdout","time":2.118173857,"data":"[1 s] have wl.tgz 3535773\n"}
+,{"stream_name":"stdout","time":6.368411191,"data":"[5 s] have models/small.gguf 532517120\n"}
+,{"stream_name":"stdout","time":14.745757878,"data":"[14 s] have models/large.gguf 1280835840\n"}
+,{"stream_name":"stdout","time":69.059678028,"data":"[68 s] browser ready\n"}
+,{"stream_name":"stdout","time":69.150332593,"data":"http://127.0.0.1:8790/\n"}
+,{"stream_name":"stdout","time":298.301447113,"data":"[297 s] small 4 threads  load 10.5 s, memory 1.5 GB\n"}
+,{"stream_name":"stdout","time":298.30166123,"data":"[297 s]    v4-8-4 54.5 s | read 895 at 20.6/s | write 113 at 10.2/s\n"}
+,{"stream_name":"stdout","time":298.301672549,"data":"[297 s]    v4-13-8 72.6 s | read 963 at 21.1/s | write 271 at 10.0/s\n"}
+,{"stream_name":"stdout","time":298.301677921,"data":"[297 s]    v4-10-3 87.3 s | read 1177 at 20.9/s | write 300 at 9.7/s\n"}
+,{"stream_name":"stdout","time":752.13059234,"data":"[751 s] small 1 threads  load 8.5 s, memory 1.69 GB\n"}
+,{"stream_name":"stdout","time":752.130703773,"data":"[751 s]    v4-8-4 113.7 s | read 895 at 9.7/s | write 113 at 5.1/s\n"}
+,{"stream_name":"stdout","time":752.130708655,"data":"[751 s]    v4-13-8 150.4 s | read 963 at 9.9/s | write 271 at 5.1/s\n"}
+,{"stream_name":"stdout","time":752.130711901,"data":"[751 s]    v4-10-3 180.2 s | read 1177 at 9.8/s | write 300 at 4.9/s\n"}
+,{"stream_name":"stdout","time":1225.611432928,"data":"[1224 s] large 4 threads  load 19.8 s, memory 4.15 GB\n"}
+,{"stream_name":"stdout","time":1225.611601417,"data":"[1224 s]    v4-8-4 132.0 s | read 895 at 8.7/s | write 152 at 5.2/s\n"}
+,{"stream_name":"stdout","time":1225.61161306,"data":"[1224 s]    v4-13-8 142.4 s | read 963 at 8.7/s | write 167 at 5.2/s\n"}
+,{"stream_name":"stdout","time":1225.611623289,"data":"[1224 s]    v4-10-3 178.2 s | read 1177 at 8.7/s | write 219 at 5.1/s\n"}
+,{"stream_name":"stderr","time":1229.244705497,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":1229.244853455,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":1229.781075685,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":1229.781111166,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":1232.720195465,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":1234.386534724,"data":"[NbConvertApp] Writing 299060 bytes to __results__.html\n"}
+]

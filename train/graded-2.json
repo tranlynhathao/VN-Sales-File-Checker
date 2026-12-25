@@ -1,0 +1,18 @@
+{
+ "seed": 8,
+ "avoid": [
+  "vào cuối tuần (thứ bảy, chủ nhật), bình quân một ngày thu mấy đồng doanh thu",
+  "mấy dịch vụ chưa xuất hiện trong phiếu nào",
+  "có mấy % số phiếu khách không đến",
+  "khung giờ nào có nhiều đơn nhất",
+  "có bao nhiêu dịch vụ trong danh mục chưa từng có ai mua",
+  "thuốc nhuộm tốn bao nhiêu tuýp",
+  "co bao nhieu khach quay lai tu 2 lan tro len",
+  "xếp hạng dòng máy theo doanh thu",
+  "dòng máy nào có số đơn cao nhất",
+  "đơn giá cao nhất của sản phẩm điều hòa 1 chiều",
+  "doanh thu từng tháng thế nào",
+  "nhóm dịch vụ nhuộm hơn hay kém nhóm dịch vụ chăm sóc bao nhiêu doanh thu"
+ ],
+ "sha256": "c91c4d81527bf1a6ac7ae24063355f4e96b02cdfa2af747caed78b86071f3722"
+}

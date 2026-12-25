@@ -1,0 +1,54 @@
+{
+ "type": "object",
+ "additionalProperties": false,
+ "required": [
+  "plan",
+  "missing",
+  "sql",
+  "sentence",
+  "formats"
+ ],
+ "properties": {
+  "plan": {
+   "type": "string",
+   "description": "Một hoặc hai câu: dùng cột nào của bảng nào, tính thế nào"
+  },
+  "missing": {
+   "type": "string",
+   "description": "Dữ liệu còn thiếu trong các bảng. Để trống nếu đủ"
+  },
+  "sql": {
+   "type": "string",
+   "description": "Một câu SELECT của DuckDB. Để trống nếu còn thiếu dữ liệu"
+  },
+  "sentence": {
+   "type": "string",
+   "description": "Câu trả lời, mỗi số liệu viết là {ten_cot}"
+  },
+  "formats": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "column",
+     "as"
+    ],
+    "properties": {
+     "column": {
+      "type": "string"
+     },
+     "as": {
+      "enum": [
+       "tien",
+       "phan_tram",
+       "so",
+       "ngay",
+       "chu"
+      ]
+     }
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,7 @@
+{
+ "model": "3d816381c9846a8f",
+ "extra": "{\"temperature\": 0, \"seed\": 0, \"chat_template_kwargs\": {\"enable_thinking\": false}}",
+ "questions": "c91c4d81527bf1a6ac7ae24063355f4e96b02cdfa2af747caed78b86071f3722",
+ "wording": null,
+ "code": "1c42c7014754c8d37319183b319cd77333f3f0bc5d18762c90538149d7e6b12f"
+}

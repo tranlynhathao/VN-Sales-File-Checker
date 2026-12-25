@@ -1,0 +1,1618 @@
+{
+ "[TIEN] của [HANG1] là bao nhiêu": [
+  "[HANG1] bán ra được bao nhiêu [TIEN]?",
+  "Chị ơi, [TIEN] [HANG1] thế nào?",
+  "Xin hỏi nhân viên, [TIEN] [HANG1] là bao nhiêu ạ?",
+  "Còn bao nhiêu [TIEN] của [HANG1] vậy?",
+  "[TIEN] [HANG1] được sao?",
+  "[TIEN] [HANG1] ra làm sao?",
+  "Con hỏi, [TIEN] [HANG1] là bao nhiêu ạ?"
+ ],
+ "[HANG1] thu được bao nhiêu [TIEN]": [
+  "Thu [HANG1] được bao nhiêu [TIEN]?",
+  "Dạ, xin hỏi [HANG1] thu được bao nhiêu [TIEN] ạ?",
+  "Dạ, cho em hỏi [HANG1] thu được bao nhiêu [TIEN] ạ?",
+  "[HANG1] thu bao nhiêu [TIEN]?",
+  "[HANG1] thu được bao nhiêu [TIEN] vậy?",
+  "[HANG1] thu được mấy [TIEN] mà?",
+  "Bác ơi [HANG1] thu được bao nhiêu [TIEN] ạ?",
+  "Cháu hỏi bác, [HANG1] thu được bao nhiêu [TIEN] vậy ạ?"
+ ],
+ "Tính [TIEN] của [HANG1] giúp tôi": [
+  "Thưa ông/bà, hãy cho tôi biết [TIEN] [HANG1] như thế nào ạ?",
+  "Tính [TIEN] [HANG1] giúp.",
+  "Cái này [TIEN] [HANG1] nó thế nào?",
+  "Cho tớ xem [TIEN] [HANG1] đi.",
+  "Xin hỏi anh, tính [TIEN] [HANG1] giúp được chứ?",
+  "Thưa bác, nhờ anh tính [TIEN] [HANG1] một chút được không ạ."
+ ],
+ "Tổng [TIEN] của [HANG1]": [
+  "Tổng [TIEN] [HANG1] này",
+  "Tổng [TIEN] [HANG1] ra sao rồi?",
+  "Dạ, tổng [TIEN] [HANG1] có bao nhiêu ạ?",
+  "Tổng [TIEN] [HANG1] thế nào?",
+  "Tổng [TIEN] [HANG1] đang thế nào?",
+  "Tổng [TIEN] [HANG1] ở đây ra sao?",
+  "Cám ơn bác, xin hỏi tổng [TIEN] [HANG1] là bao nhiêu ạ?",
+  "Thưa bác, tổng [TIEN] [HANG1] có được bao nhiêu không ạ?"
+ ],
+ "[TIEN] [KY1] là bao nhiêu": [
+  "[TIEN] [KY1] thế nào mà?",
+  "Thưa cô, [TIEN] [KY1] thế nào ạ?",
+  "[TIEN] [KY1] ra sao rồi?",
+  "Hôm nay [TIEN] [KY1] thế nào nhỉ?",
+  "Con xin hỏi, [TIEN] [KY1] thế nào ạ?"
+ ],
+ "[KY1] thu được bao nhiêu [TIEN]": [
+  "Có nghe [KY1] [TIEN] được mấy không?",
+  "[KY1] [TIEN] làm được bao nhiêu?",
+  "Thưa anh, [KY1] [TIEN] thu được thế nào ạ?",
+  "Thưa bác, [KY1] [TIEN] được bao nhiêu ạ?",
+  "[KY1] thu được bao nhiêu [TIEN] nhỉ?",
+  "[KY1] thu được bao nhiêu [TIEN] vậy?",
+  "Con ơi, [KY1] thu được bao nhiêu [TIEN] nhỉ?",
+  "[KY1] thu được bao nhiêu [TIEN] được chứ?"
+ ],
+ "Tính [TIEN] [KY1] giúp tôi": [
+  "Tính cho rõ [TIEN] [KY1] giúp tôi với.",
+  "Hỏi [TIEN] [KY1] xem nào",
+  "Để tính [TIEN] [KY1] luôn",
+  "Con muốn hỏi [TIEN] [KY1] được không",
+  "Chị giúp tính [TIEN] [KY1] cho con nhé"
+ ],
+ "Tổng [TIEN] [KY1]": [
+  "Tổng [TIEN] [KY1] là bao?",
+  "Tổng [TIEN] [KY1] thế nào?",
+  "Mời xem tổng [TIEN] [KY1] được không?",
+  "Tổng [TIEN] [KY1] thế?",
+  "Tổng [TIEN] [KY1] ra sao?"
+ ],
+ "[TIEN] của [HANG1] [KY1] là bao nhiêu": [
+  "Chú ơi, hỏi chút về [TIEN] [HANG1] [KY1] được chứ?",
+  "Thưa bác, [TIEN] [HANG1] [KY1] khoảng bao nhiêu vậy ạ?",
+  "Hỏi [TIEN] [HANG1] [KY1] nhé.",
+  "Chào anh em, hỏi xem [TIEN] [HANG1] [KY1] thế nào?",
+  "Hôm nay hỏi lại [TIEN] [HANG1] [KY1] với.",
+  "Con xin hỏi bác, [TIEN] của [HANG1] [KY1] là bao nhiêu ạ?",
+  "Bác cho con hỏi, [TIEN] [HANG1] [KY1] thế nào ạ?"
+ ],
+ "[KY1], [HANG1] thu được bao nhiêu [TIEN]": [
+  "[KY1] [HANG1] kiếm được bao nhiêu [TIEN]?",
+  "Con cho em hỏi, [KY1] [HANG1] thu được bao nhiêu [TIEN]?",
+  "Con xin hỏi, [KY1] [HANG1] thu được bao nhiêu [TIEN]?",
+  "[KY1], [HANG1], bao nhiêu [TIEN] thu được",
+  "[KY1], [HANG1] thì bao nhiêu [TIEN] nhỉ?",
+  "[KY1], [HANG1], thu được bao nhiêu [TIEN] vậy?",
+  "Thưa, [KY1] [HANG1] thu được bao nhiêu [TIEN] ạ?",
+  "Thưa ngài, [KY1] [HANG1], xin hỏi bao nhiêu [TIEN] ạ?"
+ ],
+ "Tính [TIEN] của [HANG1] [KY1] giúp tôi": [
+  "Tính [TIEN] [HANG1] [KY1] này.",
+  "Tính [TIEN] [HANG1] [KY1] xem sao?",
+  "Để tính [TIEN] [HANG1] [KY1] đi.",
+  "Tính [TIEN] [HANG1] [KY1] giúp em nhé.",
+  "Thưa anh, nhờ xem giúp [TIEN] [HANG1] [KY1] được không ạ?",
+  "Chào anh, xin hỏi xem [TIEN] [HANG1] [KY1] thế nào ạ."
+ ],
+ "Tổng [TIEN] của [HANG1] [KY1]": [
+  "Cái tổng [TIEN] của [HANG1] [KY1] xin hỏi chị.",
+  "Giúp em xem tổng [TIEN] [HANG1] [KY1] được không ạ.",
+  "Tổng [TIEN] [HANG1] [KY1] ra sao?",
+  "Chỗ [TIEN] [HANG1] [KY1] đang thế nào?",
+  "Con hỏi một chút về [TIEN] [HANG1] [KY1] được không ạ?",
+  "Thưa bác, xin hỏi tổng [TIEN] [HANG1] [KY1] thế nào ạ?"
+ ],
+ "Tổng [TIEN] của cả sổ là bao nhiêu": [
+  "Tổng [TIEN] sổ này bao nhiêu",
+  "Tổng [TIEN] cả sổ là bao nhiêu ơi?",
+  "Tổng [TIEN] sổ này bao nhiêu anh?",
+  "Cháu hỏi tổng [TIEN] cả sổ là bao nhiêu ạ?",
+  "Xin hỏi tổng [TIEN] cả sổ là bao nhiêu cô ạ?",
+  "Tổng [TIEN] sổ này thế nào?",
+  "Tổng [TIEN] sổ này hết bao nhiêu?",
+  "Hỏi xem tổng [TIEN] cả sổ ra sao?",
+  "Xin hỏi tổng [TIEN] cả sổ là bao nhiêu ạ?",
+  "Cháu hỏi tổng [TIEN] cả sổ là bao nhiêu mà ạ?"
+ ],
+ "Từ đầu đến cuối sổ được bao nhiêu [TIEN]": [
+  "Cả sổ [TIEN] ra sao?",
+  "[TIEN] sổ bán được thế nào?",
+  "Cháu xin hỏi, cả sổ [TIEN] được bao nhiêu ạ?",
+  "Thưa bác, toàn bộ [TIEN] trong sổ được bao nhiêu ạ?",
+  "[TIEN] trong sổ bao nhiêu?",
+  "Sổ ghi bao nhiêu [TIEN]?",
+  "Từ đầu đến cuối sổ được bao nhiêu [TIEN] à?",
+  "Xin hỏi, từ đầu đến cuối sổ được bao nhiêu [TIEN] ạ?",
+  "Bà con ơi, từ đầu đến cuối sổ được bao nhiêu [TIEN] mà ạ?"
+ ],
+ "Tất cả [TIEN] cộng lại là bao nhiêu": [
+  "[TIEN] cộng hết bao nhiêu?",
+  "[TIEN] cộng lại được bao nhiêu mà?",
+  "Cả [TIEN] thì tổng bao nhiêu?",
+  "Con hỏi cái tổng [TIEN] là bao nhiêu được không ạ?",
+  "Thưa chú, [TIEN] cộng hết là bao nhiêu vậy ạ?",
+  "Tổng [TIEN] ra sao?",
+  "Chả hay là tổng [TIEN] thì bao nhiêu?",
+  "[TIEN] cộng lại là mấy vậy?",
+  "Cá nhân xin hỏi, tất cả [TIEN] cộng lại là bao nhiêu ạ?",
+  "Thưa cụ, tổng cộng [TIEN] là bao nhiêu vậy?"
+ ],
+ "Có bao nhiêu [LUOT] có [HANG1] [KY1]": [
+  "Nhanh báo số [LUOT] [HANG1] [KY1]",
+  "Chị ơi, có bao nhiêu [LUOT] [HANG1] [KY1] rồi không?",
+  "Báo cho anh biết số [LUOT] [HANG1] [KY1] nhé",
+  "Cô xin hỏi nhân viên, có bao nhiêu [LUOT] [HANG1] [KY1] vậy ạ?",
+  "Thưa chú, có bao nhiêu [LUOT] [HANG1] [KY1] ạ"
+ ],
+ "[KY1], [HANG1] có mấy [LUOT]": [
+  "Chú [KY1], [HANG1] có mấy [LUOT]?",
+  "Chỗ [KY1], [HANG1] có mấy [LUOT]?",
+  "Thưa, [KY1], [HANG1] có mấy [LUOT] chứ?",
+  "Thưa bác, xin hỏi [KY1], [HANG1] có mấy [LUOT] ạ?",
+  "Con xin hỏi bác, [KY1], [HANG1] có mấy [LUOT] vậy ạ?"
+ ],
+ "Đếm số [LUOT] có [HANG1] [KY1]": [
+  "Cần thống kê [LUOT] có [HANG1] [KY1].",
+  "Giúp em đếm bao nhiêu [LUOT] có [HANG1] [KY1].",
+  "Bạn xem nhanh xem có bao nhiêu [LUOT] [HANG1] [KY1] không.",
+  "Con nhờ nhân viên đếm giúp con xem có bao nhiêu [LUOT] có [HANG1] [KY1] vậy ạ.",
+  "Check ngay số [LUOT] [HANG1] [KY1].",
+  "Con xin hỏi, có mấy [LUOT] ở [HANG1] [KY1] ạ?",
+  "Bác muốn hỏi xem số [LUOT] [HANG1] [KY1] là bao nhiêu ạ."
+ ],
+ "Có bao nhiêu [LUOT] [KY1]": [
+  "Anh em có bao nhiêu [LUOT] [KY1]?",
+  "Hỏi xem [KY1] có bao nhiêu [LUOT] nhỉ?",
+  "[KY1] làm được bao nhiêu [LUOT] thế?",
+  "Xin hỏi bác, [KY1] có bao nhiêu [LUOT] ạ?",
+  "Cháu muốn biết [KY1] có bao nhiêu [LUOT], xin lỗi bác ạ.",
+  "[LUOT] [KY1] bao nhiêu rồi?",
+  "Cháu xin hỏi, tổng số [LUOT] [KY1] là bao nhiêu ạ?"
+ ],
+ "[KY1] có mấy [LUOT]": [
+  "[KY1] đã có bao nhiêu [LUOT]?",
+  "Hỏi [KY1] có mấy [LUOT] vậy?",
+  "[KY1] có bao nhiêu [LUOT] rồi chứ?",
+  "Con ơi, [KY1] có mấy [LUOT] ạ?",
+  "Thưa bác, [KY1] đã ghi mấy [LUOT] vậy?",
+  "Chị ơi, [KY1] có mấy [LUOT]",
+  "Cho em hỏi, [KY1] có mấy [LUOT]"
+ ],
+ "Đếm số [LUOT] [KY1]": [
+  "Đếm [LUOT] [KY1] xem nhé."
+ ],
+ "Có bao nhiêu [LUOT] [TT2] của [HANG1] [KY1]": [
+  "Chào, bao nhiêu [LUOT] [TT2] [HANG1] [KY1]?",
+  "Hãy kiểm tra số [LUOT] [TT2] [HANG1] [KY1].",
+  "Cho em hỏi có bao nhiêu [LUOT] [TT2] [HANG1] [KY1]?",
+  "Con xin hỏi anh, có bao nhiêu [LUOT] [TT2] [HANG1] [KY1] ạ?",
+  "Thưa bác, cho con hỏi bao nhiêu [LUOT] [TT2] [HANG1] [KY1] vậy ạ.",
+  "Chị ơi, hỏi xem [LUOT] [TT2] [HANG1] [KY1] là bao nhiêu mà chị?",
+  "Chào bác, xin được hỏi bác xem [LUOT] [TT2] [HANG1] [KY1] có bao nhiêu ạ?"
+ ],
+ "[KY1], [HANG1] có mấy [LUOT] [TT2]": [
+  "[KY1], [HANG1] có mấy [LUOT] [TT2] mà?",
+  "[KY1], [HANG1] có mấy [LUOT] [TT2] chứ chú?",
+  "[KY1] rồi, [HANG1] có mấy [LUOT] [TT2]",
+  "Hỏi chút, [KY1], [HANG1] có mấy [LUOT] [TT2]",
+  "[KY1] [HANG1] thì mấy [LUOT] [TT2]?",
+  "Xin chào, cho em hỏi [KY1] [HANG1] có mấy [LUOT] [TT2] ạ?",
+  "Chào cô, [KY1] [HANG1] được bao nhiêu [LUOT] [TT2] vậy ạ?"
+ ],
+ "Đếm số [LUOT] [TT2] của [HANG1] [KY1]": [
+  "[LUOT] [TT2] [HANG1] [KY1] có bao nhiêu?",
+  "[LUOT] [TT2] của [HANG1] [KY1] có bao nhiêu?",
+  "Thưa bác, muốn hỏi xem có bao nhiêu [LUOT] [TT2] của [HANG1] [KY1] không ạ?"
+ ],
+ "Có bao nhiêu [LUOT] [TT2] của [HANG1]": [
+  "Chị ơi, hỏi có bao nhiêu [LUOT] [TT2] của [HANG1]?",
+  "Xin hỏi nhân viên, có bao nhiêu [LUOT] [TT2] của [HANG1] ạ?",
+  "Cho em hỏi, có bao nhiêu [LUOT] [TT2] của [HANG1] được không?",
+  "Chị ơi hỏi mấy [LUOT] [TT2] của [HANG1]?"
+ ],
+ "[HANG1] có mấy [LUOT] [TT2]": [
+  "Mấy [LUOT] [TT2] của [HANG1] thế?",
+  "Mấy [LUOT] [TT2] [HANG1] thế?",
+  "Con ơi, xin hỏi [HANG1] có mấy [LUOT] [TT2] ạ?"
+ ],
+ "Đếm số [LUOT] [TT2] của [HANG1]": [
+  "Thưa anh, [LUOT] [TT2] [HANG1] có bao nhiêu vậy?",
+  "Chào anh, xin hỏi số [LUOT] [TT2] [HANG1] ạ.",
+  "Bác ơi, nhờ bác cho em biết có bao nhiêu [LUOT] [TT2] [HANG1] được không ạ?"
+ ],
+ "Có bao nhiêu [LUOT] [TT2] [KY1]": [
+  "Nhân viên ơi, bao nhiêu [LUOT] [TT2] [KY1]?",
+  "Report ngay số [LUOT] [TT2] [KY1] đi.",
+  "Kính cô, xin hỏi có bao nhiêu [LUOT] [TT2] [KY1] ạ?",
+  "Cháu muốn biết có bao nhiêu [LUOT] [TT2] [KY1] không ạ.",
+  "Con chào, cho con hỏi có bao nhiêu [LUOT] [TT2] [KY1] ạ?"
+ ],
+ "[KY1] có mấy [LUOT] [TT2]": [
+  "[KY1] có mấy [LUOT] [TT2] mà?",
+  "Kính hỏi, [KY1] có mấy [LUOT] [TT2] ạ?",
+  "[KY1] có mấy [LUOT] [TT2] ạ?",
+  "[KY1] có bao nhiêu [LUOT] [TT2] xin hỏi ạ?"
+ ],
+ "Đếm số [LUOT] [TT2] [KY1]": [
+  "Mấy [LUOT] [TT2] [KY1] rồi?",
+  "[LUOT] [TT2] [KY1] có bao nhiêu?",
+  "Dạ xin hỏi số [LUOT] [TT2] [KY1] là bao nhiêu ạ?",
+  "Người ta [TT2] bao nhiêu [LUOT] [KY1] rồi?"
+ ],
+ "Bán được bao nhiêu [DONVI] [HANG1] [KY1]": [
+  "Bao nhiêu [DONVI] [HANG1] [KY1] đã bán được?",
+  "Thưa bác, cho cháu hỏi [HANG1] [KY1] đã bán được bao nhiêu [DONVI] vậy ạ?",
+  "Con bán được bao nhiêu [DONVI] [HANG1] [KY1]?",
+  "Bán được mấy [DONVI] [HANG1] [KY1] thế?",
+  "Thưa bác, được bao nhiêu [DONVI] [HANG1] [KY1] ạ?",
+  "Xin hỏi bác, đã bán được bao nhiêu [DONVI] [HANG1] [KY1] rồi ạ?"
+ ],
+ "[HANG1] [KY1] bán được bao nhiêu [DONVI]": [
+  "[HANG1] [KY1] bán được bao nhiêu [DONVI] mà em?",
+  "Xin hỏi, [HANG1] [KY1] bán được bao nhiêu [DONVI]?",
+  "Thưa bác sĩ, [HANG1] [KY1] bán được bao nhiêu [DONVI] vậy?",
+  "Hỏi xem [HANG1] [KY1] bán được mấy [DONVI] vậy?",
+  "Mấy [DONVI] [HANG1] [KY1] bán được chứ?",
+  "Thưa bác, [HANG1] [KY1] bán được bao nhiêu [DONVI] ạ?",
+  "Xin hỏi bác, số [DONVI] [HANG1] [KY1] vừa bán được bao nhiêu ạ?"
+ ],
+ "Số [DONVI] [HANG1] đã bán [KY1]": [
+  "Hỏi số [DONVI] [HANG1] đã bán [KY1]?",
+  "Hỏi xem số [DONVI] [HANG1] đã bán [KY1] rồi chứ?",
+  "Chị ơi, số [DONVI] [HANG1] đã bán [KY1] bao nhiêu thế?",
+  "Thưa anh, số [DONVI] [HANG1] đã bán [KY1] có bao nhiêu ạ?"
+ ],
+ "Bán được bao nhiêu [DONVI] [HANG1]": [
+  "Số [DONVI] [HANG1] bán được là mấy?",
+  "Con bán bao nhiêu [DONVI] [HANG1]?",
+  "Mấy [DONVI] [HANG1] vừa được bán ra?",
+  "Thưa bác, hàng [HANG1] vừa bán được mấy [DONVI] ạ?",
+  "Số [DONVI] [HANG1] bán được bao nhiêu?",
+  "Bán được bao nhiêu [DONVI] [HANG1] chứ?"
+ ],
+ "[HANG1] bán được bao nhiêu [DONVI]": [
+  "Cháu hỏi anh, [HANG1] bán được mấy [DONVI] ạ?",
+  "Thưa bác, [HANG1] bán được bao nhiêu [DONVI] vậy ạ?",
+  "Mấy [DONVI] [HANG1] đã bán được rồi?",
+  "Hỏi là [HANG1] bán được bao nhiêu [DONVI] chứ.",
+  "Mà [HANG1] bán được bao nhiêu [DONVI] vậy?",
+  "Xin hỏi bác, [HANG1] bán được bao nhiêu [DONVI] ạ?"
+ ],
+ "Số [DONVI] [HANG1] đã bán": [
+  "Chào, số [DONVI] [HANG1] vừa bán là bao?",
+  "Hỏi bạn, số [DONVI] [HANG1] bán được bao nhiêu nhỉ?",
+  "Bạn ơi, hỏi xem số [DONVI] [HANG1] vừa bán nhé."
+ ],
+ "[NHOM] nào có [TIEN] cao nhất": [
+  "[NHOM] nào [TIEN] cao nhất mà ạ?",
+  "[NHOM] nào [TIEN] cao nhất nè?",
+  "[NHOM] nào [TIEN] cao nhất đây?",
+  "Cháu hỏi [NHOM] nào [TIEN] cao nhất ạ?",
+  "Xin hỏi bác, [NHOM] nào [TIEN] cao nhất vậy ạ?",
+  "Có [NHOM] nào [TIEN] cao nhất không?",
+  "Em nói xem [NHOM] nào có [TIEN] cao nhất vậy?",
+  "Thưa bác, xin hỏi [NHOM] nào có [TIEN] cao nhất?",
+  "Con chào chú, chú ơi [NHOM] nào có [TIEN] cao nhất vậy ạ?"
+ ],
+ "[NHOM] nào mang về [TIEN] nhiều nhất": [
+  "Còn xin hỏi bác, [NHOM] nào mang lại [TIEN] cao nhất?",
+  "Kính cẩn xin hỏi, [NHOM] nào [TIEN] nhiều nhất?",
+  "Dạ xin hỏi, [NHOM] nào [TIEN] nhiều nhất ạ?",
+  "[NHOM] nào làm cho [TIEN] nhiều nhất mà?",
+  "[NHOM] nào mang về [TIEN] nhiều nhất luôn?",
+  "Xin hỏi nhân viên, [NHOM] nào mang về [TIEN] nhiều nhất ạ?",
+  "Thưa nhân viên, [NHOM] nào mang về [TIEN] nhiều nhất ạ?"
+ ],
+ "[NHOM] có [TIEN] nhiều nhất là gì": [
+  "[NHOM] [TIEN] nào nhiều nhất?",
+  "[NHOM] có [TIEN] nhiều nhất là cái gì?",
+  "[NHOM] có [TIEN] nhiều nhất là gì ạ?",
+  "Thưa anh, [NHOM] có [TIEN] nhiều nhất là gì ạ?",
+  "[NHOM] có [TIEN] nhiều nhất là cái nào?",
+  "Chị ơi, [NHOM] có [TIEN] nhiều nhất là gì mà?",
+  "Hỏi chị một chút, [NHOM] có [TIEN] nhiều nhất là cái gì?",
+  "Cho con hỏi, [NHOM] có [TIEN] nhiều nhất là gì ạ?",
+  "Xin hỏi nhân viên, [NHOM] có [TIEN] nhiều nhất là gì ạ?"
+ ],
+ "[NHOM] nào có [TIEN] cao nhất [KY1]": [
+  "[TIEN] cao nhất [KY1] ở [NHOM] nào?",
+  "Mấy người biết [NHOM] nào [TIEN] cao nhất [KY1] không?",
+  "[KY1] này, [NHOM] nào có [TIEN] cao nhất vậy?",
+  "Xin hỏi bạn ơi, [NHOM] nào có [TIEN] cao nhất [KY1] ạ?",
+  "Chào bạn, có biết [NHOM] nào [TIEN] cao nhất [KY1] không ạ?",
+  "Chị ơi, [NHOM] nào có [TIEN] cao nhất [KY1] ạ?",
+  "Thưa bác, [NHOM] nào có [TIEN] cao nhất [KY1]?",
+  "Cháu hỏi bác, [NHOM] nào có [TIEN] cao nhất [KY1] được ạ?",
+  "Bác ơi, cháu muốn biết [NHOM] nào có [TIEN] cao nhất [KY1].",
+  "Thưa anh, [NHOM] nào [KY1] [TIEN] cao nhất?",
+  "Cho em hỏi, [NHOM] nào [KY1] [TIEN] cao nhất mà?",
+  "Thưa bác, [NHOM] nào [KY1] [TIEN] cao nhất ạ?",
+  "Con hỏi bác, [NHOM] nào [KY1] [TIEN] cao nhất mà?"
+ ],
+ "[KY1], [NHOM] nào mang về [TIEN] nhiều nhất": [
+  "Chị ơi, [KY1] [NHOM] nào [TIEN] nhiều nhất ạ?",
+  "Xin hỏi, [KY1] [NHOM] nào mang lại [TIEN] nhiều nhất ạ?",
+  "Thưa bác, [KY1] [NHOM] nào [TIEN] nhiều nhất vậy?"
+ ],
+ "[NHOM] có [TIEN] nhiều nhất [KY1] là gì": [
+  "[NHOM] [TIEN] nhiều nhất [KY1] là cái nào?",
+  "[NHOM] có [TIEN] nhiều nhất [KY1] là gì ạ?",
+  "Chào bạn, [NHOM] [TIEN] nhiều nhất [KY1] là cái nào?",
+  "Thưa bác, [NHOM] có [TIEN] nhiều nhất [KY1] là gì vậy ạ?",
+  "Con hỏi bác, [NHOM] nào [TIEN] nhiều nhất [KY1] được không ạ?",
+  "Xin hỏi, [NHOM] có [TIEN] nhiều nhất [KY1] là gì ạ?"
+ ],
+ "Trung bình mỗi [LUOT] [KY1] được bao nhiêu tiền": [
+  "Trung bình mỗi [LUOT] [KY1] là bao nhiêu",
+  "Trung bình mỗi [LUOT] [KY1] được bao nhiêu tiền đó chứ?",
+  "Trung bình mỗi [LUOT] [KY1] được bao nhiêu vậy?",
+  "Thưa, trung bình mỗi [LUOT] [KY1] được bao nhiêu tiền ạ?",
+  "Con hỏi bác, trung bình mỗi [LUOT] [KY1] được bao nhiêu tiền vậy ạ?",
+  "Trung bình mỗi [LUOT] [KY1] được bao nhiêu tiền nhỉ?",
+  "Trung bình mỗi [LUOT] [KY1] được bao nhiêu tiền mà?",
+  "Xin hỏi, trung bình mỗi [LUOT] [KY1] được bao nhiêu tiền vậy?",
+  "Xin hỏi, trung bình mỗi [LUOT] [KY1] được bao nhiêu tiền ạ?",
+  "Trung bình [LUOT] [KY1] được bao nhiêu vậy?",
+  "Thưa anh, trung bình [LUOT] [KY1] được bao nhiêu tiền ạ?",
+  "Xin hỏi anh, trung bình mỗi [LUOT] [KY1] được bao nhiêu vậy?"
+ ],
+ "Giá trị trung bình một [LUOT] [KY1] là bao nhiêu": [
+  "[LUOT] [KY1] giá trị trung bình thế nào?",
+  "Bẩm, xin hỏi giá trị trung bình một [LUOT] [KY1] được bao nhiêu ạ?",
+  "Con ạ, giá trị trung bình một [LUOT] [KY1] có bao nhiêu vậy?",
+  "Giá trị trung bình một [LUOT] [KY1] là mấy",
+  "Giá trị trung bình một [LUOT] [KY1] là mấy tiền vậy?",
+  "Giá trị trung bình một [LUOT] [KY1] được mấy vậy",
+  "Giá trị trung bình một [LUOT] [KY1] là bao nhiêu ạ?",
+  "Giá trị trung bình một [LUOT] [KY1] là bao nhiêu vậy ạ"
+ ],
+ "Bình quân một [LUOT] [KY1] có [TIEN] bao nhiêu": [
+  "Thưa anh, bình quân một [LUOT] [KY1] thì làm ra bao nhiêu [TIEN] ạ?",
+  "Xin lỗi anh, bình quân một [LUOT] [KY1] [TIEN] được bao nhiêu ạ?",
+  "Bình quân [LUOT] [KY1] [TIEN] bao nhiêu vậy?",
+  "Bình quân [LUOT] [KY1] có [TIEN] bao nhiêu không?",
+  "Thưa anh, bình quân [LUOT] [KY1] [TIEN] có bao nhiêu ạ?",
+  "Bình quân một [LUOT] [KY1] có [TIEN] ra sao?",
+  "Bình quân một [LUOT] [KY1] có [TIEN] bao nhiêu vậy?",
+  "Con hỏi bác ơi, bình quân một [LUOT] [KY1] có [TIEN] bao nhiêu ạ?",
+  "Xin hỏi, bình quân một [LUOT] [KY1] có [TIEN] bao nhiêu ạ?",
+  "Bình quân [LUOT] [KY1] [TIEN] thế nào?",
+  "Bình quân [LUOT] [KY1] [TIEN] cao thấp thế nào?",
+  "Dạ nhờ anh chị báo bình quân [LUOT] [KY1] [TIEN] đã ạ?"
+ ],
+ "Trung bình mỗi [LUOT] của [HANG1] được bao nhiêu tiền": [
+  "Trung bình mỗi [LUOT] [HANG1] được mấy tiền",
+  "Trung bình mỗi [LUOT] [HANG1] được mấy tiền mà?",
+  "Cả nhà, xin hỏi trung bình mỗi [LUOT] của [HANG1] được bao nhiêu tiền ạ?",
+  "Thưa bác, trung bình mỗi [LUOT] [HANG1] được bao nhiêu tiền ạ?",
+  "Trung bình một [LUOT] [HANG1] được bao nhiêu tiền?",
+  "Chị cho em hỏi, trung bình mỗi [LUOT] [HANG1] là bao nhiêu tiền?",
+  "Thưa bác, trung bình [LUOT] [HANG1] được bao nhiêu vậy ạ?",
+  "Báo trung bình mỗi [LUOT] [HANG1] được bao nhiêu tiền",
+  "Trung bình mỗi [LUOT] [HANG1] được bao nhiêu tiền đây?",
+  "Trung bình mỗi [LUOT] [HANG1] được bao nhiêu tiền vậy?",
+  "Xin hỏi, trung bình mỗi [LUOT] [HANG1] được bao nhiêu tiền ạ?"
+ ],
+ "Giá trị trung bình một [LUOT] của [HANG1] là bao nhiêu": [
+  "Giá trị trung bình một [LUOT] [HANG1] là bao nhiêu đó",
+  "Giá trị trung bình một [LUOT] [HANG1] thế nào",
+  "Còn hỏi giá trị trung bình một [LUOT] [HANG1] là bao nhiêu vậy",
+  "Thưa bác cho biết giá trị trung bình một [LUOT] [HANG1] là bao nhiêu",
+  "Thưa anh, giá trị trung bình một [LUOT] của [HANG1] ra sao ạ",
+  "Giá trị trung bình một [LUOT] của [HANG1] thế nào?",
+  "Giá trị trung bình một [LUOT] của [HANG1] ra sao?",
+  "Giá trị trung bình một [LUOT] của [HANG1] khoảng mấy?",
+  "Giá trị trung bình một [LUOT] của [HANG1] thế nào anh em?",
+  "Thưa bác sĩ, xin hỏi giá trị trung bình một [LUOT] của [HANG1] là bao nhiêu?",
+  "Chào anh, cho em hỏi giá trị trung bình một [LUOT] của [HANG1] thế nào ạ?"
+ ],
+ "Bình quân một [LUOT] của [HANG1] có [TIEN] bao nhiêu": [
+  "Tiếp viên ơi, bình quân một [LUOT] [HANG1] [TIEN] ra sao?",
+  "Cho mình biết ngay, bình quân một [LUOT] [HANG1] [TIEN] bao nhiêu?",
+  "Chị hỏi bạn, bình quân một [LUOT] [HANG1] [TIEN] thế nào?",
+  "Anh ơi, bình quân một [LUOT] [HANG1] [TIEN] ra thế nào?",
+  "Bình quân [LUOT] [HANG1] [TIEN] thế nào?",
+  "Bình quân [LUOT] [HANG1] [TIEN] bao nhiêu vậy?",
+  "Bình quân [LUOT] [HANG1] [TIEN] thế nhỉ?",
+  "Bình quân [LUOT] [HANG1] [TIEN] ra sao?",
+  "Thưa bác, bình quân [LUOT] [HANG1] [TIEN] là bao nhiêu ạ?",
+  "Anh ơi, [HANG1], bình quân một [LUOT] [TIEN] ra sao?",
+  "Đang hỏi cái [HANG1], bình quân một [LUOT] [TIEN] bao nhiêu vậy?",
+  "Chào anh, cho em hỏi về [HANG1], bình quân một [LUOT] [TIEN] ra sao ạ?",
+  "Anh ơi, có thể cho em biết [HANG1], bình quân một [LUOT] [TIEN] được bao nhiêu không?"
+ ],
+ "Trung bình mỗi [LUOT] được bao nhiêu tiền": [
+  "Con ơi, trung bình mỗi [LUOT] được bao nhiêu tiền?",
+  "Anh cho biết trung bình mỗi [LUOT] được bao nhiêu tiền?",
+  "Cháu xem trung bình [LUOT] bao nhiêu?",
+  "Trung bình [LUOT] được bao nhiêu đó?",
+  "Thưa anh, trung bình [LUOT] được bao nhiêu ạ?",
+  "Anh cho cháu hỏi, trung bình [LUOT] là bao nhiêu ạ?",
+  "Chào anh, xin hỏi trung bình mỗi [LUOT] được bao nhiêu tiền",
+  "Thưa anh, trung bình mỗi [LUOT] được bao nhiêu tiền ạ",
+  "[LUOT] trung bình bao nhiêu?",
+  "Chỗ này [LUOT] trung bình làm mấy?",
+  "Con hỏi bạn, trung bình [LUOT] được mấy đồng vậy ạ?"
+ ],
+ "Giá trị trung bình một [LUOT] là bao nhiêu": [
+  "Thưa anh, giá trị trung bình một [LUOT] là bao nhiêu ạ?",
+  "Dạ anh, giá trị trung bình một [LUOT] là bao nhiêu vậy ạ?",
+  "Giá trị trung bình một [LUOT] bằng mấy?",
+  "Giá trị trung bình một [LUOT] là mấy?",
+  "Giá trị trung bình một [LUOT] được mấy?",
+  "Cháu hỏi bạn, giá trị trung bình một [LUOT] là bao nhiêu ạ?",
+  "Con muốn hỏi bạn, giá trị trung bình một [LUOT] được mấy vậy?",
+  "Trung bình một [LUOT] là bao nhiêu",
+  "Trung bình một [LUOT] là bao nhiêu vậy?",
+  "Giá trị trung bình một [LUOT] là bao nhiêu chứ?",
+  "Con ơi, trung bình một [LUOT] là bao nhiêu vậy ạ?",
+  "Thưa bác, giá trị trung bình một [LUOT] là bao nhiêu ạ?"
+ ],
+ "Bình quân một [LUOT] có [TIEN] bao nhiêu": [
+  "Bình quân [LUOT] [TIEN] ra sao?",
+  "Bình quân [LUOT] [TIEN] thế nào?",
+  "Bình quân [LUOT] [TIEN] thì thế nào nhỉ?",
+  "Bình quân [LUOT] [TIEN] được mấy chứ?",
+  "Dạ xin hỏi, bình quân [LUOT] [TIEN] ra làm sao ạ?",
+  "Cháu muốn hỏi chút, bình quân [LUOT] [TIEN] được bao nhiêu ạ?",
+  "Trung bình mỗi [LUOT] [TIEN] thế nào?",
+  "Thưa anh, trung bình một [LUOT] được bao nhiêu [TIEN] ạ?",
+  "Chào anh, bình quân một [LUOT] bán được bao nhiêu [TIEN] chứ ạ?",
+  "Bình quân một [LUOT] có [TIEN] bao nhiêu mà anh?",
+  "Bình quân một [LUOT] có [TIEN] bao nhiêu vậy?",
+  "Thưa, bình quân một [LUOT] có [TIEN] bao nhiêu ạ?",
+  "Bình quân một [LUOT] [TIEN] ra sao?",
+  "Bình quân một [LUOT] [TIEN] thế nào?",
+  "Bình quân một [LUOT] [TIEN] thế nhỉ?"
+ ],
+ "Trung bình mỗi [LUOT] của [HANG1] [KY1] được bao nhiêu tiền": [
+  "Thưa anh, trung bình [LUOT] [HANG1] [KY1] được bao nhiêu tiền",
+  "Xin hỏi, trung bình [LUOT] [HANG1] [KY1] được bao nhiêu tiền",
+  "Giá trung bình mỗi [LUOT] của [HANG1] [KY1] là bao nhiêu?",
+  "Hỏi trung bình mỗi [LUOT] của [HANG1] [KY1] được bao nhiêu tiền?",
+  "Chào, xin hỏi trung bình mỗi [LUOT] của [HANG1] [KY1] được bao nhiêu tiền?",
+  "Dạ, thưa bác, trung bình mỗi [LUOT] của [HANG1] [KY1] được bao nhiêu tiền?"
+ ],
+ "Giá trị trung bình một [LUOT] của [HANG1] [KY1] là bao nhiêu": [
+  "Cháu xin hỏi giá trị trung bình một [LUOT] [HANG1] [KY1] là bao nhiêu",
+  "Cháu muốn biết giá trị trung bình một [LUOT] [HANG1] [KY1] là bao nhiêu",
+  "Giá trị trung bình một [LUOT] [HANG1] [KY1] là bao nhiêu rồi?",
+  "Giá trị trung bình một [LUOT] [HANG1] [KY1] là bao nhiêu thế này?",
+  "Cháu xin hỏi, giá trị trung bình một [LUOT] [HANG1] [KY1] là bao nhiêu ạ?",
+  "Thưa bác, giá trị trung bình một [LUOT] [HANG1] [KY1] là bao nhiêu vậy ạ?",
+  "Giá trị trung bình một [LUOT] [HANG1] [KY1] ra sao",
+  "Giá trị trung bình một [LUOT] [HANG1] [KY1] là bao nhiêu vậy",
+  "Bà con ơi, giá trị trung bình một [LUOT] [HANG1] [KY1] là bao nhiêu",
+  "Cho con hỏi, giá trị trung bình một [LUOT] [HANG1] [KY1] là bao nhiêu",
+  "Trung bình [LUOT] [HANG1] [KY1] ra sao?",
+  "Giá trị [LUOT] trung bình [HANG1] [KY1] thế nào?"
+ ],
+ "Bình quân một [LUOT] của [HANG1] [KY1] có [TIEN] bao nhiêu": [
+  "Bình quân [LUOT] [HANG1] [KY1], [TIEN] bao nhiêu?",
+  "Dạ, xin hỏi bình quân [LUOT] [HANG1] [KY1], [TIEN] là bao nhiêu ạ?",
+  "Thưa bác, [TIEN] bình quân [LUOT] [HANG1] [KY1] xin hỏi bao nhiêu ạ?",
+  "Bình quân một [LUOT] của [HANG1] [KY1] [TIEN] ra sao?",
+  "Bình quân một [LUOT] của [HANG1] [KY1] [TIEN] là bao nhiêu vậy?",
+  "Bình quân một [LUOT] của [HANG1] [KY1] [TIEN] thế nào?",
+  "Còn xin hỏi, bình quân một [LUOT] của [HANG1] [KY1] [TIEN] là bao nhiêu ạ?",
+  "Bình quân một [LUOT] của [HANG1] [KY1] thì có bao nhiêu [TIEN] thế?",
+  "Xin hỏi anh, bình quân một [LUOT] của [HANG1] [KY1] có [TIEN] bao nhiêu ạ?",
+  "Thưa bác, trung bình một [LUOT] của [HANG1] [KY1] là bao nhiêu [TIEN] vậy ạ?",
+  "Chỗ này bình quân một [LUOT] [HANG1] [KY1] [TIEN] thế nào?",
+  "Cháu xin hỏi, bình quân một [LUOT] [HANG1] [KY1] [TIEN] bao nhiêu ạ?"
+ ],
+ "[HANG1] chiếm bao nhiêu phần trăm [TIEN]": [
+  "Hỏi chút, [HANG1] chiếm bao nhiêu phần trăm [TIEN]?",
+  "Biết không, [HANG1] chiếm bao nhiêu phần trăm [TIEN] rồi?",
+  "Con ơi, cho anh hỏi [HANG1] chiếm bao nhiêu phần trăm [TIEN] ạ?",
+  "Thưa nhân viên, xin hỏi [HANG1] chiếm bao nhiêu phần trăm [TIEN] vậy ạ?",
+  "[HANG1] chiếm bao nhiêu phần trăm [TIEN] ạ?"
+ ],
+ "Tỉ trọng [TIEN] của [HANG1] là bao nhiêu": [
+  "Tỉ trọng [TIEN] [HANG1] thế nào?",
+  "Dạ xin hỏi tỉ trọng [TIEN] [HANG1] thế?",
+  "Hỏi xem tỉ trọng [TIEN] [HANG1] thế nào?",
+  "Chị ơi, tỉ trọng [TIEN] [HANG1] ra sao rồi?",
+  "Thưa anh, tỉ trọng [TIEN] [HANG1] được thế nào ạ?",
+  "Con hỏi anh, tỉ trọng [TIEN] [HANG1] ra sao ạ?",
+  "Tỷ trọng [TIEN] [HANG1] ra sao?",
+  "Tỷ trọng [TIEN] [HANG1] thế nào?",
+  "Tỷ trọng [TIEN] [HANG1] ra làm bao nhiêu?",
+  "Cháu xin hỏi tỷ trọng [TIEN] [HANG1] như thế nào ạ?",
+  "Dạ xin hỏi tỷ trọng [TIEN] [HANG1] ra sao ạ?"
+ ],
+ "Bao nhiêu % [TIEN] đến từ [HANG1]": [
+  "% [TIEN] từ [HANG1] là bao nhiêu?",
+  "[HANG1] chiếm bao nhiêu % [TIEN] vậy?",
+  "[TIEN] từ [HANG1] bằng bao nhiêu % nhỉ?",
+  "Dạ xin hỏi, [TIEN] từ [HANG1] đạt bao nhiêu % ạ?",
+  "Thưa anh, [TIEN] phần [HANG1] chiếm bao nhiêu % vậy ạ?",
+  "Chào, bao nhiêu % [TIEN] đến từ [HANG1]?",
+  "Anh hỏi là bao nhiêu % [TIEN] đến từ [HANG1]?",
+  "Cháu xin hỏi, bao nhiêu % [TIEN] đến từ [HANG1] ạ?"
+ ],
+ "Tỉ lệ [LUOT] [TT] của [HANG1] là bao nhiêu phần trăm": [
+  "[LUOT] [TT] [HANG1] bằng mấy phần trăm?",
+  "[LUOT] [TT] [HANG1] ra mấy phần trăm?",
+  "Tỉ lệ [LUOT] [TT] [HANG1] là bao nhiêu phần trăm mà?",
+  "Kính chào, tỉ lệ [LUOT] [TT] [HANG1] là bao nhiêu phần trăm ạ?",
+  "Thưa anh/chị, tỉ lệ [LUOT] [TT] [HANG1] được mấy phần trăm ạ?",
+  "[LUOT] [TT] của [HANG1] được bao nhiêu phần trăm?",
+  "Con ơi, hãy nói cho cháu biết [LUOT] [TT] của [HANG1] là bao nhiêu phần trăm được không ạ?",
+  "Cháu xin hỏi, [LUOT] [TT] của [HANG1] là bao nhiêu phần trăm ạ?"
+ ],
+ "Bao nhiêu phần trăm [LUOT] của [HANG1] [TT]": [
+  "[HANG1] [TT], được bao nhiêu phần trăm [LUOT]?",
+  "Con ơi, hỏi coi [HANG1] [TT], bao nhiêu phần trăm [LUOT] vậy?",
+  "Thưa, [HANG1] [TT] có bao nhiêu phần trăm [LUOT] không ạ?"
+ ],
+ "Có mấy % số [LUOT] của [HANG1] [TT]": [
+  "Mấy % [LUOT] [HANG1] [TT]?",
+  "Hỏi mấy % số [LUOT] [HANG1] [TT] nhỉ?",
+  "Thưa bác, có mấy % số [LUOT] [HANG1] [TT] ạ?",
+  "Xin hỏi mấy % số [LUOT] [HANG1] [TT] được không ạ?",
+  "Mấy phần trăm [LUOT] [HANG1] [TT] mà?",
+  "Hỏi xem mấy % [LUOT] [HANG1] [TT] không?"
+ ],
+ "Tỉ lệ [LUOT] [TT] là bao nhiêu phần trăm": [
+  "Thưa anh, tỉ lệ [LUOT] [TT] là bao nhiêu phần trăm?",
+  "Có được biết tỉ lệ [LUOT] [TT] là bao nhiêu phần trăm không?",
+  "[LUOT] [TT] được mấy phần trăm?",
+  "[LUOT] [TT] tới bao nhiêu phần trăm?",
+  "[LUOT] [TT] được bao nhiêu phần trăm?",
+  "Cho em hỏi [LUOT] [TT] được bao nhiêu phần trăm ạ?",
+  "Dạ hỏi một chút về [LUOT] [TT] có bao nhiêu phần trăm ạ?"
+ ],
+ "Bao nhiêu phần trăm [LUOT] [TT]": [
+  "[LUOT] [TT] có bao nhiêu phần trăm?",
+  "[LUOT] [TT] được bao nhiêu phần trăm chứ?",
+  "[LUOT] [TT] bao nhiêu phần trăm vậy?",
+  "Thưa anh, [LUOT] [TT] có bao nhiêu phần trăm không ạ?",
+  "Phần trăm [LUOT] [TT] ra sao?",
+  "Hỏi xem có mấy phần trăm [LUOT] [TT] không?",
+  "Phần trăm [LUOT] [TT] bao nhiêu vậy?",
+  "Xin hỏi, phần trăm [LUOT] [TT] là bao nhiêu ạ?",
+  "Thưa anh/chị, phần trăm [LUOT] [TT] có bao nhiêu ạ?"
+ ],
+ "Có mấy % số [LUOT] [TT]": [
+  "Số % [LUOT] [TT] ra sao?",
+  "Mấy % số [LUOT] [TT]",
+  "Mấy % số [LUOT] [TT] không?",
+  "Hỏi xem có mấy % số [LUOT] [TT]",
+  "Xin hỏi, có mấy % số [LUOT] [TT] chứ",
+  "Giúp con hỏi, mấy % số [LUOT] [TT] vậy",
+  "Số [LUOT] [TT] ra mấy %?",
+  "Hỏi mấy phần trăm [LUOT] [TT] mà?",
+  "[LUOT] [TT] nó chiếm mấy % không?",
+  "Anh cho biết mấy phần trăm [LUOT] [TT] được không ạ?",
+  "Thưa anh, mấy phần trăm [LUOT] [TT] ạ?"
+ ],
+ "Tổng giá trị các [LUOT] [TT] là bao nhiêu": [
+  "Tổng giá trị các [LUOT] [TT] là mấy",
+  "Tổng giá trị các [LUOT] [TT] là bao nhiêu vậy",
+  "Tổng giá trị các [LUOT] [TT] là mấy thế",
+  "Tổng giá trị các [LUOT] [TT] là bao nhiêu xin hỏi",
+  "Tổng giá trị [LUOT] [TT] là mấy?"
+ ],
+ "Các [LUOT] [TT] trị giá bao nhiêu tiền": [
+  "[LUOT] [TT] trị giá thế nào?",
+  "Trị giá [LUOT] [TT] ra sao rồi?",
+  "[LUOT] [TT] trị giá bao nhiêu ạ?",
+  "Thưa bác, trị giá [LUOT] [TT] có bao nhiêu không?",
+  "Trên sổ ghi [LUOT] [TT] trị giá bao nhiêu tiền thế.",
+  "Thưa bác, [LUOT] [TT] trị giá bao nhiêu tiền vậy ạ?",
+  "[LUOT] [TT] trị giá bao nhiêu vậy?",
+  "Kính hỏi, [LUOT] [TT] trị giá bao nhiêu tiền ạ?",
+  "Cháu xin hỏi, [LUOT] [TT] trị giá bao nhiêu tiền được ạ?"
+ ],
+ "Tổng giá trị các [LUOT] [TT] [KY1] là bao nhiêu": [
+  "Check tổng giá trị [LUOT] [TT] [KY1].",
+  "Cái tổng giá trị các [LUOT] [TT] [KY1] nó bao nhiêu chứ?",
+  "Gửi cho mình tổng giá trị các [LUOT] [TT] [KY1] đi.",
+  "Xin hỏi các cô chú, tổng giá trị các [LUOT] [TT] [KY1] là bao nhiêu ạ?",
+  "Thưa bác, tổng giá trị các [LUOT] [TT] [KY1] được bao nhiêu vậy ạ?"
+ ],
+ "Các [LUOT] [TT] [KY1] trị giá bao nhiêu tiền": [
+  "Chào anh, cho em hỏi giá các [LUOT] [TT] [KY1] được bao nhiêu?",
+  "Chị ơi, hỏi xem [LUOT] [TT] [KY1] trị giá bao nhiêu tiền chứ?",
+  "Mấy cái [LUOT] [TT] [KY1] này trị giá bao nhiêu tiền ạ?",
+  "Tổng tiền [LUOT] [TT] [KY1] ra sao?",
+  "Cháu xin hỏi các [LUOT] [TT] [KY1] trị giá bao nhiêu tiền được ạ?",
+  "Thưa chú, các [LUOT] [TT] [KY1] trị giá bao nhiêu tiền vậy ạ?"
+ ],
+ "[TIEN] [KY2] so với [KY1] tăng hay giảm bao nhiêu phần trăm": [
+  "Chị ơi, [TIEN] [KY2] so với [KY1] tăng hay giảm bao nhiêu phần trăm?",
+  "Cho em hỏi: [TIEN] [KY2] so với [KY1] tăng hay giảm bao nhiêu phần trăm ạ?",
+  "Thưa anh, xin hỏi về [TIEN] [KY2] so với [KY1] tăng hay giảm bao nhiêu phần trăm được không ạ?"
+ ],
+ "So với [KY1], [TIEN] [KY2] thay đổi bao nhiêu %": [],
+ "[TIEN] của [HANG1] [KY2] so với [KY1] tăng hay giảm bao nhiêu phần trăm": [
+  "Con ơi, [TIEN] của [HANG1] [KY2] so với [KY1] tăng hay giảm bao nhiêu phần trăm?",
+  "Thưa cô, [TIEN] của [HANG1] [KY2] so với [KY1] tăng hay giảm bao nhiêu phần trăm?",
+  "Thưa anh, [TIEN] [HANG1] [KY2] so với [KY1] tăng hay giảm bao nhiêu phần trăm ạ?"
+ ],
+ "So với [KY1], [TIEN] của [HANG1] [KY2] thay đổi bao nhiêu %": [
+  "So [KY1], [TIEN] [HANG1] [KY2] tăng giảm bao nhiêu %?",
+  "Thưa anh, [TIEN] [HANG1] [KY2] so [KY1] có khác bao nhiêu % ạ?",
+  "Thay đổi bao nhiêu phần trăm [TIEN] [HANG1] [KY2] so với [KY1]?",
+  "Thay đổi bao nhiêu % [TIEN] [HANG1] [KY2] so với [KY1]?",
+  "Thưa, thay đổi bao nhiêu phần trăm [TIEN] [HANG1] [KY2] so với [KY1] ạ?",
+  "Thưa, thay đổi bao nhiêu % [TIEN] [HANG1] [KY2] so với [KY1] ạ?"
+ ],
+ "[HANG1] hơn hay kém [HANG2] bao nhiêu [TIEN]": [
+  "Chào bác ơi, [HANG1] hơn hay kém [HANG2] bao nhiêu [TIEN] ạ?",
+  "Cám ơn bác, anh hỏi [HANG1] hơn hay kém [HANG2] bao nhiêu [TIEN] cho xin chút ạ.",
+  "[HANG1] hơn kém [HANG2] bao nhiêu [TIEN]?",
+  "[HANG1] so với [HANG2] tăng giảm bao nhiêu [TIEN]?",
+  "Hỏi xem [HANG1] hơn hay kém [HANG2] bao nhiêu [TIEN]?",
+  "Nhờ báo cho biết [HANG1] hơn hay kém [HANG2] bao nhiêu [TIEN]?",
+  "Cháu xin hỏi, [HANG1] hơn hay kém [HANG2] bao nhiêu [TIEN] ạ?",
+  "Thưa cô, cháu muốn hỏi về phần chênh lệch giữa [HANG1] và [HANG2] là bao nhiêu [TIEN] vậy ạ.",
+  "[HANG1] hơn hay kém [HANG2] [TIEN] thế nào?",
+  "[HANG1] hơn hay kém [HANG2] [TIEN] bao nhiêu?",
+  "[HANG1] hơn hay kém [HANG2] [TIEN] ra sao?",
+  "[HANG1] hơn hay kém [HANG2] [TIEN] thì có bao nhiêu vậy ạ?",
+  "[HANG1] hơn hay kém [HANG2] [TIEN] được mấy vậy ạ?",
+  "[TIEN] [HANG1] hơn hay kém [HANG2] bao nhiêu?",
+  "Hỏi xem [HANG1] hơn hay kém [HANG2] bao nhiêu [TIEN] chứ?",
+  "[HANG1] hơn hay kém [HANG2] bao nhiêu [TIEN] nhỉ?",
+  "Con hỏi ông chủ xem [HANG1] hơn hay kém [HANG2] bao nhiêu [TIEN] ạ?",
+  "Thưa chú, [HANG1] hơn hay kém [HANG2] bao nhiêu [TIEN] vậy ạ?"
+ ],
+ "Chênh lệch [TIEN] giữa [HANG1] và [HANG2] là bao nhiêu": [
+  "[TIEN] [HANG1] và [HANG2] chênh lệch như nào?",
+  "Chênh lệch [HANG1] và [HANG2] về [TIEN] ra sao?",
+  "Mình thấy [HANG1] và [HANG2], [TIEN] chênh lệch thế nào?",
+  "Xin hỏi cụ thể, [TIEN] [HANG1] và [HANG2] chênh lệch thế nào ạ?",
+  "Con muốn hỏi bạn, chênh lệch về [TIEN] giữa [HANG1] và [HANG2] như thế nào ạ?",
+  "Chênh lệch [TIEN] giữa [HANG1] và [HANG2] ra sao",
+  "Chênh lệch [TIEN] giữa [HANG1] và [HANG2] thế nào",
+  "Chênh lệch [TIEN] giữa [HANG1] và [HANG2] xin hỏi",
+  "Chênh lệch [TIEN] giữa [HANG1] và [HANG2] là bao nhiêu ạ?"
+ ],
+ "[TIEN] trung bình mỗi ngày có bán hàng trong [KY1] là bao nhiêu": [
+  "[TIEN] trung bình mỗi ngày bán [KY1] là bao nhiêu?",
+  "Chị ơi, [TIEN] trung bình mỗi ngày bán hàng [KY1] là bao nhiêu vậy?",
+  "Thưa cô, [TIEN] trung bình mỗi ngày bán hàng trong [KY1] là bao nhiêu ạ?",
+  "[TIEN] trung bình mỗi ngày [KY1] có bán hàng bao nhiêu?",
+  "[TIEN] trung bình mỗi ngày [KY1] có bán hàng bao nhiêu thế?",
+  "Cháu hỏi [TIEN] trung bình mỗi ngày [KY1] có bán hàng bao nhiêu được không ạ?",
+  "[TIEN] trung bình mỗi ngày [KY1] có bán hàng bao nhiêu ạ, xin báo cho cháu biết."
+ ],
+ "Vào cuối tuần (thứ bảy, chủ nhật), bình quân một ngày thu mấy đồng [TIEN]": [
+  "[TIEN] trung bình mỗi ngày cuối tuần thu mấy đồng?",
+  "Mỗi ngày cuối tuần thu mấy đồng [TIEN] trung bình?",
+  "Xin hỏi, về cuối tuần thì mỗi ngày thu mấy đồng [TIEN] trung bình vậy ạ?"
+ ],
+ "Bao nhiêu [LUOT] có cả [HANG1] lẫn [HANG2]": [
+  "Thưa anh, số [LUOT] có cả [HANG1] lẫn [HANG2] có bao nhiêu ạ?",
+  "Chào anh em, bao nhiêu [LUOT] có cả [HANG1] lẫn [HANG2]?",
+  "Quán cần biết bao nhiêu [LUOT] có cả [HANG1] lẫn [HANG2].",
+  "Cho hỏi bao nhiêu [LUOT] có cả [HANG1] lẫn [HANG2] vậy?",
+  "Hỏi là bao nhiêu [LUOT] có cả [HANG1] lẫn [HANG2] chứ?",
+  "Xin hỏi quý vị, bao nhiêu [LUOT] có cả [HANG1] lẫn [HANG2] ạ?",
+  "Thưa các bác, bao nhiêu [LUOT] có cả [HANG1] lẫn [HANG2] vậy ạ?"
+ ],
+ "Có mấy [LUOT] mua cùng lúc [HANG1] và [HANG2]": [
+  "Chào em, có mấy [LUOT] mua cùng lúc [HANG1] và [HANG2]?",
+  "Anh nhắn em kiểm tra ngay mấy [LUOT] mua cùng lúc [HANG1] và [HANG2].",
+  "Tiệm có mấy [LUOT] [HANG1] và [HANG2] mua cùng lúc?",
+  "Có mấy [LUOT] [HANG1], [HANG2] mua cùng lúc?",
+  "Mấy [LUOT] [HANG1], [HANG2] mua cùng lúc thế?",
+  "Con muốn hỏi bác có mấy [LUOT] [HANG1], [HANG2] mua cùng lúc vậy ạ?"
+ ],
+ "[TIEN] từng tháng thế nào": [
+  "Xin hỏi, [TIEN] từng tháng thế nào ạ?",
+  "Mong được hỏi, [TIEN] từng tháng thế nào ạ?",
+  "[TIEN] từng tháng ra sao?",
+  "[TIEN] từng tháng như thế nào?",
+  "[TIEN] từng tháng thế nào mà?",
+  "[TIEN] từng tháng ra sao cho tớ biết?",
+  "Thưa, [TIEN] từng tháng thì ra sao ạ?",
+  "Chào bác, xin hỏi [TIEN] từng tháng thế nào ạ?"
+ ],
+ "Cho xem [TIEN] theo tháng": [
+  "Để tôi xem [TIEN] theo tháng",
+  "Mình muốn xem [TIEN] thế nào theo tháng",
+  "Bác xin xem [TIEN] theo tháng được chứ",
+  "Bà muốn biết [TIEN] theo tháng",
+  "Xem [TIEN] theo tháng.",
+  "Để xem [TIEN] theo tháng.",
+  "Xin xem [TIEN] theo tháng."
+ ],
+ "[TIEN] thay đổi ra sao qua các tháng": [
+  "Cháu hỏi, [TIEN] thay đổi ra sao qua các tháng",
+  "Bà hỏi nhân viên, [TIEN] thay đổi ra sao qua các tháng"
+ ],
+ "[TIEN] của [HANG1] từng tháng thế nào": [
+  "[TIEN] [HANG1] từng tháng bao nhiêu?",
+  "[TIEN] [HANG1] từng tháng cao hay thấp thế?",
+  "Thưa bác, cho biết [TIEN] [HANG1] từng tháng là bao nhiêu ạ?",
+  "Xin chào, [TIEN] [HANG1] từng tháng có nhiều hay ít thế ạ?",
+  "[TIEN] [HANG1] từng tháng như thế nào?",
+  "[TIEN] [HANG1] từng tháng ra sao rồi?",
+  "[TIEN] [HANG1] từng tháng thì thế nào ạ?",
+  "Thưa, xin hỏi [TIEN] [HANG1] từng tháng thế nào ạ?",
+  "Xin phép hỏi xem [TIEN] [HANG1] từng tháng ra sao được không ạ?"
+ ],
+ "Cho xem [TIEN] của [HANG1] theo tháng": [
+  "Show [TIEN] [HANG1] theo tháng.",
+  "Anh xem [TIEN] [HANG1] theo tháng với.",
+  "Thưa bác, xin được xem [TIEN] [HANG1] theo tháng được ạ.",
+  "Thưa chú, có thể cho con xem [TIEN] [HANG1] theo tháng không ạ.",
+  "Anh ơi, cho xem [TIEN] [HANG1] theo tháng",
+  "Chào ông chủ, xin xem [TIEN] [HANG1] theo tháng được ạ."
+ ],
+ "[TIEN] của [HANG1] thay đổi ra sao qua các tháng": [
+  "Con ơi, [TIEN] [HANG1] thay đổi ra sao qua các tháng?",
+  "Thưa bác, [TIEN] [HANG1] thay đổi ra sao qua các tháng?"
+ ],
+ "Xếp hạng [NHOM] theo [TIEN]": [
+  "[NHOM] [TIEN] xếp hạng thế nào?",
+  "[NHOM] [TIEN] xếp hạng ra sao?",
+  "Thưa anh, [NHOM] [TIEN] xếp hạng thế nào ạ?",
+  "Xin hỏi, [NHOM] [TIEN] xếp hạng như thế nào ạ?"
+ ],
+ "[TIEN] từng [NHOM] xếp thế nào": [
+  "Thưa bác, [TIEN] từng [NHOM] xếp thế nào ạ?",
+  "[TIEN] từng [NHOM] xếp sao?",
+  "[TIEN] từng [NHOM] xếp như thế nào mà?",
+  "[TIEN] từng [NHOM] xếp thế nào đây?",
+  "Con ơi, [TIEN] từng [NHOM] xếp thế nào ạ?",
+  "Cho con hỏi, [TIEN] từng [NHOM] xếp thế nào ạ?"
+ ],
+ "Xếp hạng [NHOM] theo [TIEN] [KY1]": [
+  "Danh sách [NHOM] [TIEN] [KY1] xếp hạng thế nào?",
+  "Kết quả xếp hạng [NHOM] theo [TIEN] [KY1] đâu rồi?",
+  "Hỏi [NHOM] [TIEN] [KY1] xếp hạng thế nào anh em?",
+  "Thưa bác, xin hỏi [NHOM] [TIEN] [KY1] xếp hạng ra sao ạ?",
+  "Bác ơi, em hỏi xem [NHOM] [TIEN] [KY1] xếp hạng thế nào được không?"
+ ],
+ "[TIEN] từng [NHOM] [KY1] xếp thế nào": [
+  "Con hỏi xem [TIEN] từng [NHOM] [KY1] xếp thế nào ạ?",
+  "Thưa bác, [TIEN] từng [NHOM] [KY1] xếp thế nào ạ?",
+  "[TIEN] [NHOM] [KY1] xếp sao?",
+  "[TIEN] [NHOM] [KY1] xếp ra sao?",
+  "Có biết [TIEN] [NHOM] [KY1] xếp thế nào không?",
+  "Thưa bác, xin hỏi [TIEN] [NHOM] [KY1] xếp thế nào ạ?",
+  "Chào bác sĩ, cho hỏi [TIEN] [NHOM] [KY1] xếp thế nào ạ?"
+ ],
+ "[LUOT] lớn nhất [KY1] trị giá bao nhiêu": [
+  "[LUOT] lớn nhất [KY1] trị giá mấy?",
+  "[LUOT] lớn nhất [KY1] trị giá bao nhiêu ấy?",
+  "[LUOT] lớn nhất [KY1] trị giá mấy mà?",
+  "Con cho em hỏi, [LUOT] lớn nhất [KY1] trị giá bao nhiêu vậy ạ?",
+  "Con xin hỏi, [LUOT] lớn nhất [KY1] trị giá bao nhiêu ạ?",
+  "[LUOT] lớn nhất [KY1] được mấy tiền?",
+  "Cho con hỏi, mức giá [LUOT] lớn nhất [KY1] là bao nhiêu ạ?",
+  "Xin hỏi [LUOT] lớn nhất [KY1] trị giá mấy tiền ạ?",
+  "Thưa chú, [LUOT] lớn nhất [KY1] trị giá bao nhiêu ạ?"
+ ],
+ "Giá trị cao nhất của một [LUOT] [KY1] là bao nhiêu tiền": [
+  "Giá trị cao nhất của một [LUOT] [KY1] là bao nhiêu?",
+  "Giá trị cao nhất của một [LUOT] [KY1] là bao nhiêu ạ?",
+  "Giá cao nhất của [LUOT] [KY1] là bao nhiêu?",
+  "[LUOT] [KY1] giá cao nhất là bao nhiêu tiền nhỉ?",
+  "Xin hỏi giá cao nhất của một [LUOT] [KY1] là bao nhiêu ạ?",
+  "Thưa bác, giá cao nhất của [LUOT] [KY1] là bao nhiêu vậy ạ?",
+  "Giá trị cao nhất [LUOT] [KY1] là bao nhiêu?",
+  "Giá trị cao nhất một [LUOT] [KY1] là bao nhiêu?",
+  "Dạ xin hỏi, giá trị cao nhất của một [LUOT] [KY1] là bao nhiêu ạ?"
+ ],
+ "Đã giảm giá cho khách tổng cộng bao nhiêu tiền ở [HANG1]": [
+  "Giảm giá [HANG1] bao nhiêu?",
+  "Tổng giảm giá [HANG1] bao nhiêu?",
+  "Giảm giá [HANG1] được bao nhiêu?",
+  "Cháu hỏi bà, tổng giảm giá [HANG1] được bao nhiêu ạ?",
+  "Mẹ muốn biết tổng giảm giá [HANG1] là bao nhiêu ạ?",
+  "Thưa, xin hỏi [HANG1] tổng cộng giảm giá khách bao nhiêu ạ?",
+  "Thưa, xin hỏi ở [HANG1] tổng tiền giảm giá cho khách bao nhiêu ạ?"
+ ],
+ "Tổng tiền giảm giá ở [HANG1] là bao nhiêu": [
+  "Tổng tiền giảm giá tại [HANG1] là bao nhiêu?",
+  "Hỏi tổng tiền giảm giá ở [HANG1] là bao nhiêu?",
+  "Tổng tiền giảm giá tại [HANG1] là bao nhiêu vậy?",
+  "Thưa, tổng tiền giảm giá ở [HANG1] là bao nhiêu ạ?",
+  "Xin hỏi tổng tiền giảm giá tại [HANG1] là bao nhiêu ạ?",
+  "Chị ơi hỏi xem tổng tiền giảm giá ở [HANG1] là bao nhiêu nhé?",
+  "Tổng tiền giảm giá [HANG1] được bao nhiêu vậy?",
+  "Con xin hỏi, tổng tiền giảm giá ở [HANG1] là bao nhiêu ạ?",
+  "Cháu muốn hỏi tổng tiền giảm giá của [HANG1] là bao nhiêu ạ?"
+ ],
+ "Đã giảm giá cho khách tổng cộng bao nhiêu tiền": [
+  "Giảm giá khách tổng cộng bao nhiêu?",
+  "Tiền giảm giá khách tổng cộng thế nào?",
+  "Giảm giá khách tổng cộng ra được bao nhiêu tiền?",
+  "Tổng cộng giảm giá khách được bao nhiêu?",
+  "Dạ, anh ơi giảm giá cho khách tổng cộng được bao nhiêu tiền ạ?",
+  "Thưa anh, tổng cộng giảm giá cho khách đã được bao nhiêu tiền vậy ạ?",
+  "Tiệm giảm giá tổng bao nhiêu?",
+  "Giảm giá tổng tiền bao nhiêu?",
+  "Giảm giá tổng cộng được bao nhiêu?",
+  "Tổng tiền giảm giá được bao nhiêu?",
+  "Thưa bác, tổng tiền giảm giá cho khách đã được bao nhiêu rồi ạ?"
+ ],
+ "Tổng tiền giảm giá là bao nhiêu": [
+  "Tổng tiền giảm giá thế nào?",
+  "Tổng giảm giá ra bao nhiêu?",
+  "Tổng tiền giảm giá thì ra sao?",
+  "Tổng giảm giá được bao nhiêu vậy?",
+  "Cho con hỏi, tổng tiền giảm giá là bao nhiêu ạ?",
+  "Dạ xin hỏi tổng tiền giảm giá là bao nhiêu ạ?"
+ ],
+ "Có bao nhiêu [MON] trong danh mục chưa từng có ai mua": [
+  "Danh mục [MON] chưa từng có ai mua thì có bao nhiêu?",
+  "Tổng số [MON] chưa từng có ai mua còn bao nhiêu?",
+  "Hỏi xem có bao nhiêu [MON] chưa từng có ai mua vậy.",
+  "Cháu ơi, trong danh mục [MON] chưa từng có ai mua thì có bao nhiêu ạ?",
+  "Danh mục [MON] chưa từng có ai mua có bao nhiêu?",
+  "Hỏi em, có bao nhiêu [MON] chưa từng có ai mua vậy?",
+  "Con ơi, trong danh mục có bao nhiêu [MON] chưa từng có ai mua thế?",
+  "Thưa nhân viên, con muốn hỏi là có bao nhiêu [MON] chưa từng có ai mua ạ?"
+ ],
+ "Mấy [MON] chưa xuất hiện trong [LUOT] nào": [
+  "Mấy [MON] chưa xuất hiện trong [LUOT] ạ",
+  "Thưa bác, mấy [MON] chưa xuất hiện trong [LUOT] ạ?"
+ ],
+ "[HANG1] từng bán với giá thấp nhất là bao nhiêu": [
+  "[HANG1] từng bán giá thấp nhất mấy đồng?",
+  "[HANG1] từng bán giá thấp nhất bao nhiêu?",
+  "Chị ơi, [HANG1] từng bán giá thấp nhất là mấy?",
+  "Hỏi chị, [HANG1] từng bán giá thấp nhất bao nhiêu đồng?",
+  "Con xin hỏi, [HANG1] từng bán giá thấp nhất là bao nhiêu ạ?",
+  "Thưa bác, [HANG1] từng bán giá thấp nhất mấy đồng ạ?",
+  "Con ơi hỏi một tiếng: [HANG1] từng bán với giá thấp nhất là bao nhiêu?"
+ ],
+ "Đơn giá thấp nhất của [HANG1]": [
+  "Giá thấp nhất [HANG1] thì ra sao?",
+  "Thưa bác, đơn giá thấp nhất của [HANG1] có bao nhiêu ạ?",
+  "Xin hỏi, đơn giá thấp nhất của [HANG1] là bao nhiêu bác?",
+  "Thưa bác, đơn giá thấp nhất của [HANG1] ạ?"
+ ],
+ "[HANG1] từng bán với giá cao nhất là bao nhiêu": [
+  "[HANG1] bán giá cao nhất?",
+  "Giá cao nhất [HANG1] bao nhiêu?",
+  "[HANG1] từng bán giá cao nhất?",
+  "Kính thưa, cho em hỏi [HANG1] từng bán với giá cao nhất là bao nhiêu?",
+  "Thưa anh, em được hỏi xem [HANG1] từng bán với giá cao nhất là bao nhiêu?"
+ ],
+ "Đơn giá cao nhất của [HANG1]": [
+  "Đơn giá cao nhất [HANG1] là bao nhiêu?",
+  "Đơn giá cao nhất của [HANG1] thì ra sao?",
+  "Cháu xin hỏi đơn giá cao nhất của [HANG1] ạ?",
+  "Giá cao nhất [HANG1]?",
+  "[HANG1], đơn giá cao nhất bao nhiêu?",
+  "Đơn giá cao nhất của [HANG1] ạ?"
+ ],
+ "Bao nhiêu phần trăm [LUOT] diễn ra từ [SO] giờ trở đi": [
+  "Thưa anh, bao nhiêu phần trăm [LUOT] diễn ra từ [SO] giờ trở đi ạ?",
+  "Dạ xin hỏi, phần trăm [LUOT] từ [SO] giờ trở đi là bao nhiêu vậy?",
+  "Chào, bao nhiêu phần trăm [LUOT] diễn ra từ [SO] giờ trở đi?",
+  "Anh ơi bao nhiêu phần trăm [LUOT] diễn ra từ [SO] giờ trở đi?",
+  "Dạ, cho con hỏi là bao nhiêu phần trăm [LUOT] diễn ra từ [SO] giờ trở đi ạ?"
+ ],
+ "Khung giờ nào có nhiều [LUOT] nhất [KY1]": [
+  "Giờ nào [LUOT] nhiều nhất [KY1]?",
+  "Giờ nào có nhiều [LUOT] nhất [KY1]?",
+  "Giờ nào [LUOT] nhiều nhất [KY1] hả các bác?",
+  "Xin hỏi, giờ nào có nhiều [LUOT] nhất [KY1] ạ?",
+  "Thưa, khung giờ nào [LUOT] nhiều nhất [KY1] vậy ạ?",
+  "Tiệm có nhiều [LUOT] nhất [KY1] khung giờ nào?",
+  "Khung giờ nào có nhiều [LUOT] nhất [KY1] nhỉ?",
+  "[KY1] này khung giờ nào có nhiều [LUOT] nhất mà?",
+  "Thưa bác, khung giờ nào trong [KY1] có nhiều [LUOT] nhất ạ?",
+  "Còn bác cho hỏi, [KY1] khung giờ nào có nhiều [LUOT] nhất ạ?"
+ ],
+ "Khung giờ nào có nhiều [LUOT] nhất": [
+  "Giờ nào nhiều [LUOT] nhất?",
+  "Giờ nào có nhiều [LUOT] nhất?",
+  "Giờ nào bán nhiều [LUOT] nhất?",
+  "Dạ xin hỏi, giờ nào có nhiều [LUOT] nhất ạ?",
+  "Thưa ông, khung giờ nào nhiều [LUOT] nhất ạ?",
+  "Giờ nào có nhiều [LUOT] nhất, xin hỏi?"
+ ],
+ "[TIEN] tháng [SO] năm [SO] là bao nhiêu": [
+  "[TIEN] tháng [SO] năm [SO] là mấy?",
+  "[TIEN] tháng [SO] năm [SO] bao nhiêu vậy?",
+  "Chào anh, xin hỏi [TIEN] tháng [SO] năm [SO] là bao nhiêu ạ?",
+  "Dạ xin hỏi, [TIEN] tháng [SO] năm [SO] là bao nhiêu ạ?"
+ ],
+ "Năm [SO] có bao nhiêu [LUOT]": [
+  "Con xin hỏi năm [SO] có bao nhiêu [LUOT] ạ?",
+  "Thưa anh, năm [SO] có bao nhiêu [LUOT] vậy ạ?"
+ ],
+ "So với năm [SO] thì [TIEN] thay đổi thế nào": [
+  "[TIEN] năm [SO] tăng giảm thế nào?",
+  "So với năm [SO], [TIEN] tăng giảm thế nào?",
+  "Thưa bác sĩ, năm [SO] so với nay thì [TIEN] tăng giảm thế nào ạ?",
+  "So với [SO], [TIEN] thế nào?",
+  "Xin hỏi cụ thể, so với năm [SO], [TIEN] thay đổi thế nào ạ?"
+ ],
+ "Lãi gộp của [HANG1] là bao nhiêu": [
+  "Lãi gộp [HANG1] ra sao?",
+  "Thưa em, lãi gộp [HANG1] thế nào?",
+  "Hỏi lãi gộp [HANG1] xem sao?",
+  "Chào chú, lãi gộp [HANG1] có bao nhiêu ạ?",
+  "Lãi gộp [HANG1] đang bao nhiêu vậy?",
+  "Lãi gộp [HANG1] nó cao thấp thế nào?",
+  "Lãi gộp [HANG1] thưa bác hỏi là bao nhiêu ạ?",
+  "Lãi gộp [HANG1] thưa bác xin biết số tiền là bao nhiêu ạ?"
+ ],
+ "Có bao nhiêu [KHACH] quay lại từ [SO] lần trở lên": [
+  "Tổng số [KHACH] quay lại từ [SO] lần trở lên là bao nhiêu",
+  "Người ta có bao nhiêu [KHACH] quay lại từ [SO] lần trở lên không",
+  "Hỏi xem có bao nhiêu [KHACH] quay lại từ [SO] lần trở lên",
+  "Cháu hỏi cô có bao nhiêu [KHACH] quay lại từ [SO] lần trở lên được không ạ",
+  "Xin hỏi bác có biết có bao nhiêu [KHACH] quay lại từ [SO] lần trở lên không ạ",
+  "Mấy [KHACH] quay lại [SO] lần trở lên?",
+  "Đếm mấy [KHACH] quay lại [SO] lần trở lên?",
+  "Hỏi mấy [KHACH] quay lại [SO] lần trở lên đi!",
+  "Cho cháu hỏi, bao nhiêu [KHACH] quay lại [SO] lần trở lên vậy ạ?"
+ ],
+ "[KHACH] nào chi nhiều tiền nhất": [
+  "[KHACH] nào chi nhiều nhất?",
+  "[KHACH] nào chi nhiều nhất mà em?",
+  "Dạ xin hỏi [KHACH] nào chi nhiều nhất ạ?",
+  "Thưa chủ, [KHACH] nào chi nhiều nhất thế ạ?"
+ ],
+ "Có bao nhiêu [LUOT] [TT2] có [HANG1]": [
+  "Lấy con số [LUOT] [TT2] có [HANG1] xem nào.",
+  "Con xin hỏi, còn bao nhiêu [LUOT] [TT2] có [HANG1] ạ?",
+  "Cháu muốn biết số [LUOT] [TT2] có [HANG1] là bao nhiêu ạ.",
+  "Chị ơi, có bao nhiêu [LUOT] [TT2] có [HANG1] không?",
+  "Xin chào, có bao nhiêu [LUOT] [TT2] có [HANG1] ạ?"
+ ],
+ "Đếm số [LUOT] [TT2] có [HANG1]": [
+  "Dạ xin hỏi nhân viên cho biết số [LUOT] [TT2] [HANG1] được bao nhiêu ạ",
+  "Con xin nhờ nhân viên báo lại số [LUOT] [TT2] [HANG1] cho con với ạ",
+  "Nhớ đếm ngay mấy [LUOT] [TT2] [HANG1] đi ạ.",
+  "Thưa bác, cháu muốn biết số [LUOT] [TT2] [HANG1] bao nhiêu vậy ạ."
+ ],
+ "Có bao nhiêu [LUOT] của [HANG1]": [
+  "[LUOT] [HANG1] có mấy?",
+  "Khách ơi, có bao nhiêu [LUOT] [HANG1] vậy?",
+  "Con xin hỏi bác, có bao nhiêu [LUOT] của [HANG1] ạ?",
+  "Thưa bác, [LUOT] [HANG1] có bao nhiêu ạ?",
+  "Hỏi xem có bao nhiêu [LUOT] [HANG1] rồi không?",
+  "Thưa bác, có bao nhiêu [LUOT] [HANG1] vậy ạ?"
+ ],
+ "[HANG1] có mấy [LUOT]": [
+  "Chị ơi, xin hỏi có mấy [LUOT] [HANG1] ạ?",
+  "[HANG1] có bao nhiêu [LUOT] rồi?",
+  "Anh ơi, [HANG1] có mấy [LUOT] vậy?",
+  "[HANG1] ghi mấy [LUOT] cho mình?",
+  "Thưa, [HANG1] có mấy [LUOT] thế ạ?"
+ ],
+ "Đếm số [LUOT] của [HANG1]": [
+  "Kiểm tra số [LUOT] [HANG1].",
+  "Xin hỏi, có bao nhiêu [LUOT] trong [HANG1]?",
+  "Thưa bác, vậy có mấy [LUOT] thuộc [HANG1]?",
+  "Hỏi [HANG1], tổng mấy [LUOT] vậy?"
+ ],
+ "[NHOM] nào có số [LUOT] cao nhất [KY1]": [
+  "[NHOM] nào [KY1] bán nhiều [LUOT] nhất?",
+  "[NHOM] nào có [LUOT] cao nhất [KY1] mà em?",
+  "[NHOM] nào có nhiều [LUOT] nhất [KY1] ấy?",
+  "Thưa chú, [NHOM] nào có số [LUOT] cao nhất [KY1] được ạ?",
+  "Xin hỏi bác, [NHOM] nào [KY1] có nhiều [LUOT] nhất ạ?",
+  "Thưa anh, [KY1] [NHOM] nào có số [LUOT] cao nhất ạ?",
+  "Thưa bác, [KY1] [NHOM] nào bán nhiều [LUOT] nhất vậy?",
+  "[NHOM] nào nhiều [LUOT] nhất [KY1]?",
+  "[NHOM] nào có số [LUOT] cao nhất [KY1] ạ?",
+  "[NHOM] nào có nhiều [LUOT] nhất [KY1] ạ?"
+ ],
+ "[KY1], [NHOM] nào có số [LUOT] nhiều nhất": [
+  "[KY1], [NHOM] nào có [LUOT] nhiều nhất?",
+  "[KY1], [NHOM] nào có [LUOT] nhiều nhất mà anh nhỉ?",
+  "[KY1], [NHOM] nào [LUOT] nhiều nhất nhỉ?",
+  "[KY1], thưa bác ơi [NHOM] nào có [LUOT] nhiều nhất ạ?",
+  "[KY1], xin lỗi bác, [NHOM] nào có [LUOT] nhiều nhất vậy ạ?",
+  "[KY1] à, [NHOM] nào có số [LUOT] nhiều nhất?",
+  "[KY1] rồi, [NHOM] nào [LUOT] nhiều nhất chứ?",
+  "Thưa, [KY1] rồi ạ, xin hỏi [NHOM] nào có số [LUOT] nhiều nhất?",
+  "Thưa bác, [KY1] rồi mà, [NHOM] nào có số [LUOT] nhiều nhất ạ?"
+ ],
+ "[NHOM] có số [LUOT] nhiều nhất [KY1] là gì": [
+  "[NHOM] nào [KY1] có số [LUOT] nhiều nhất?",
+  "Con hỏi, trong [KY1] [NHOM] nào có số [LUOT] nhiều nhất vậy ạ?",
+  "Nhanh báo cho tôi biết [NHOM] nào có số [LUOT] nhiều nhất [KY1].",
+  "Cái [NHOM] nào có số [LUOT] nhiều nhất [KY1] là gì?",
+  "Anh xem ngay cái [NHOM] nào có số [LUOT] nhiều nhất [KY1].",
+  "Thưa ông, xin ông cho biết [NHOM] nào có số [LUOT] nhiều nhất [KY1]?",
+  "Con xin hỏi ông, [NHOM] nào có số [LUOT] nhiều nhất [KY1] ạ?"
+ ],
+ "[NHOM] nào có số [LUOT] thấp nhất": [
+  "[NHOM] nào có [LUOT] thấp nhất mà anh em ơi?",
+  "Cháu hỏi bác, [NHOM] nào có [LUOT] thấp nhất ạ?",
+  "Cháu muốn hỏi bác xem [NHOM] nào [LUOT] ít nhất ạ?",
+  "[NHOM] nào [LUOT] thấp nhất mà?",
+  "[NHOM] nào [LUOT] thấp nhất đó?",
+  "Thưa anh, [NHOM] nào có [LUOT] thấp nhất ạ?",
+  "Thưa chú, [NHOM] nào có [LUOT] thấp nhất được ạ?"
+ ],
+ "[NHOM] nào có số [LUOT] ít nhất": [
+  "Chào em, [NHOM] nào [LUOT] ít nhất?",
+  "Cháu xin hỏi, cháu muốn biết [NHOM] nào [LUOT] ít nhất ạ?",
+  "[NHOM] nào có [LUOT] ít nhất mà bác?",
+  "[NHOM] nào có [LUOT] ít nhất rồi?",
+  "Con xin hỏi [NHOM] nào có [LUOT] ít nhất ạ?"
+ ],
+ "[NHOM] có số [LUOT] ít nhất là gì": [
+  "[NHOM] có số [LUOT] ít nhất là gì ạ?"
+ ],
+ "[NHOM] nào có số [DONVI] cao nhất [KY1]": [
+  "[NHOM] nào có số [DONVI] [KY1] cao nhất?",
+  "[NHOM] nào [KY1] có số [DONVI] cao nhất?",
+  "[NHOM] nào [KY1] có số [DONVI] cao nhất nhỉ?",
+  "[NHOM] nào [KY1] có số [DONVI] cao nhất đây?",
+  "Cho em hỏi [NHOM] nào [KY1] có số [DONVI] cao nhất ạ?",
+  "Xin hỏi [NHOM] nào [KY1] có số [DONVI] cao nhất ạ?",
+  "Bác ơi, [NHOM] nào có số [DONVI] cao nhất [KY1] ạ?",
+  "Xin chào bác, [NHOM] nào có số [DONVI] cao nhất [KY1] vậy ạ?"
+ ],
+ "[KY1], [NHOM] nào có số [DONVI] nhiều nhất": [
+  "[KY1], [NHOM] nào có nhiều [DONVI] nhất?",
+  "Thưa bác, [KY1] [NHOM] nào có nhiều [DONVI] nhất?",
+  "[KY1] này [NHOM] nào [DONVI] nhiều nhất nè.",
+  "Thưa ông, [KY1] [NHOM] nào có [DONVI] nhiều nhất ạ?"
+ ],
+ "[NHOM] có số [DONVI] nhiều nhất [KY1] là gì": [
+  "Chị ơi, [NHOM] có [DONVI] nhiều nhất [KY1] là cái gì vậy?",
+  "Thưa ông, [NHOM] có số [DONVI] nhiều nhất [KY1] là gì ạ?",
+  "Con hỏi ông, [NHOM] có [DONVI] nhiều nhất [KY1] là cái gì ạ?",
+  "Thưa bác sĩ, [NHOM] nào có [DONVI] nhiều nhất [KY1] ạ?",
+  "Cần hỏi bác sĩ xem [NHOM] nào có [DONVI] nhiều nhất [KY1] được ạ?",
+  "Anh ơi, [NHOM] nào có [DONVI] nhiều nhất [KY1] vậy ạ?"
+ ],
+ "[HANG1] chiếm bao nhiêu phần trăm [TIEN] [KY1]": [
+  "Bà con ơi, [HANG1] chiếm bao nhiêu phần trăm [TIEN] [KY1] ạ?",
+  "Con hỏi, [HANG1] chiếm bao nhiêu phần trăm [TIEN] [KY1] vậy ạ?",
+  "Hỏi, [HANG1] chiếm bao nhiêu phần trăm [TIEN] [KY1]?",
+  "Chị ơi, cho tôi hỏi xem [HANG1] chiếm bao nhiêu phần trăm [TIEN] [KY1] được chứ ạ?"
+ ],
+ "Tỉ trọng [TIEN] của [HANG1] [KY1] là bao nhiêu": [
+  "Tỉ trọng [TIEN] của [HANG1] [KY1] thế nào?",
+  "Còn tỉ trọng [TIEN] của [HANG1] [KY1] thế?",
+  "Tỉ trọng [TIEN] của [HANG1] [KY1] ông biết không?",
+  "Tỉ trọng [TIEN] của [HANG1] [KY1] xin hỏi bạn chút?"
+ ],
+ "Bao nhiêu % [TIEN] [KY1] đến từ [HANG1]": [
+  "[TIEN] [KY1], phần trăm từ [HANG1] thế nào?",
+  "[KY1] này, [TIEN] từ [HANG1] ra được bao nhiêu phần trăm?",
+  "[TIEN] [KY1], xem [HANG1] chiếm bao nhiêu phần trăm nhé?",
+  "Thưa bác, [KY1] này, [TIEN] của [HANG1] được bao nhiêu phần trăm ạ?",
+  "Phần trăm [TIEN] [KY1] [HANG1] thế nào?",
+  "Bao nhiêu % [TIEN] [KY1] [HANG1] rồi?",
+  "Con muốn hỏi tỷ lệ [TIEN] [KY1] từ [HANG1] được chứ ạ?"
+ ],
+ "[HANG1] lãi gộp bao nhiêu": [
+  "Lãi gộp [HANG1] thế nào?",
+  "Lãi gộp [HANG1] được như thế nào?",
+  "Thưa bác, [HANG1] lãi gộp bao nhiêu ạ?",
+  "Bác ơi, muốn hỏi lãi gộp [HANG1] bao nhiêu ạ?"
+ ],
+ "Tính lãi gộp của [HANG1]": [
+  "Chào, tính lãi gộp [HANG1].",
+  "Hỏi bạn tính lãi gộp [HANG1] xem.",
+  "Lãi gộp [HANG1] bao nhiêu mà?",
+  "Cô ơi, cô tính lãi gộp [HANG1] cho em biết được không ạ?"
+ ],
+ "Lãi gộp [KY1] là bao nhiêu": [
+  "Lãi gộp [KY1] ra sao?",
+  "Hỏi xem lãi gộp [KY1] được mấy mà?",
+  "Để tớ hỏi xem lãi gộp [KY1] là bao nhiêu nhé.",
+  "Xin được hỏi, lãi gộp [KY1] là bao nhiêu ạ?",
+  "Cả nhà xin hỏi, lãi gộp [KY1] được bao nhiêu vậy ạ?",
+  "[KY1] lãi gộp là bao nhiêu?",
+  "Lãi gộp [KY1] hỏi bao nhiêu?",
+  "[KY1] lãi gộp được bao nhiêu thế?",
+  "[KY1] lãi gộp là bao nhiêu bạn ơi?",
+  "Dạ xin hỏi, lãi gộp [KY1] là bao nhiêu ạ?",
+  "Xin hỏi nhân viên, lãi gộp [KY1] có bao nhiêu ạ?"
+ ],
+ "[KY1] lãi gộp bao nhiêu": [
+  "[KY1] lãi gộp bao nhiêu nhỉ?",
+  "[KY1] lãi gộp bao nhiêu vậy?",
+  "[KY1] lãi gộp bao nhiêu ạ?",
+  "[KY1] lãi gộp bao nhiêu mà?",
+  "[KY1] lãi gộp bao nhiêu đó?",
+  "[KY1] lãi gộp bao nhiêu xin hỏi?"
+ ],
+ "Tính lãi gộp [KY1]": [
+  "Tính lãi gộp [KY1] này nhé.",
+  "Tính xem lãi gộp [KY1] ra sao."
+ ],
+ "Cả sổ lãi gộp bao nhiêu": [
+  "Lãi gộp trong sổ có bao nhiêu",
+  "Cụ thể cả sổ lãi gộp có bao nhiêu",
+  "Cháu muốn biết cả sổ lãi gộp có bao nhiêu",
+  "Tổng sổ lãi gộp là bao nhiêu?",
+  "Cả sổ lãi gộp được bao nhiêu?",
+  "Lấy sổ lãi gộp ra xem bao nhiêu?",
+  "Xin hỏi, sổ lãi gộp tổng cộng là bao nhiêu ạ?",
+  "Thưa bác, cả sổ lãi gộp được bao nhiêu ạ?"
+ ],
+ "[NHOM] nào có tỉ lệ lãi gộp trên [TIEN] cao nhất": [
+  "Xin lỗi bác, [NHOM] nào có tỉ lệ lãi gộp trên [TIEN] cao nhất ạ?"
+ ],
+ "Biên lãi gộp của [NHOM] nào cao nhất": [
+  "[NHOM] nào biên lãi cao nhất?",
+  "Biên lãi cao nhất ở [NHOM] nào?",
+  "Cái [NHOM] nào biên lãi gộp cao nhất nhỉ?",
+  "Biên lãi gộp của [NHOM] nào cao nhất mà?",
+  "Cảm ơn bác, xin hỏi [NHOM] nào biên lãi gộp cao nhất ạ?",
+  "Thưa anh, [NHOM] nào biên lãi gộp cao nhất ạ?",
+  "[NHOM] nào biên lãi gộp cao nhất?",
+  "Biên lãi gộp [NHOM] cao nhất là cái nào?",
+  "[NHOM] nào có biên lãi gộp cao nhất nhỉ?",
+  "Cái [NHOM] nào biên lãi gộp cao nhất đó?",
+  "Cho xin hỏi, [NHOM] nào có biên lãi gộp cao nhất ạ?",
+  "Thưa chú, [NHOM] nào biên lãi gộp cao nhất mà ạ?",
+  "Theo em, [NHOM] nào có biên lãi gộp cao nhất nhỉ?",
+  "Biên lãi gộp [NHOM] cao nhất là loại nào?",
+  "Dạ xin hỏi anh, [NHOM] nào có biên lãi gộp cao nhất vậy ạ?",
+  "Xin hỏi, [NHOM] nào biên lãi gộp cao nhất ạ?",
+  "Thưa bác sĩ, [NHOM] biên lãi gộp cao nhất là loại nào ạ?"
+ ],
+ "[SO] [NHOM] có [TIEN] cao nhất": [
+  "Các anh kiểm tra xem [SO] [NHOM] [TIEN] cao nhất là mấy?",
+  "Thưa, [SO] [NHOM] [TIEN] cao nhất ạ?",
+  "[SO] [NHOM] [TIEN] cao nhất là?"
+ ],
+ "Liệt kê [SO] [NHOM] mang về nhiều [TIEN] nhất": [],
+ "[MON] nào có tỉ lệ chi phi trên gia niem yet thấp nhất": [
+  "Thưa bác, [MON] nào có tỉ lệ chi phí trên giá niêm yết thấp nhất?",
+  "[MON] nào chi phí trên gia niem yet thấp nhất?",
+  "[MON] nào tỉ lệ chi phi trên gia niem yet thấp nhất?",
+  "[MON] nào có tỉ lệ chi phi trên gia niem yet thấp nhất chứ?",
+  "[MON] nào mà tỉ lệ chi phi trên gia niem yet thấp nhất nè?",
+  "Xin hỏi, [MON] nào có tỉ lệ chi phi trên gia niem yet thấp nhất ạ?",
+  "[MON] nào chi phí trên gia niêm yet thấp nhất ạ?"
+ ],
+ "[MON] nào có tỉ lệ chi phi trên gia niem yet cao nhất": [
+  "Tiệm ơi, [MON] nào có tỉ lệ chi phí trên gia niêm yết cao nhất?",
+  "Hỏi một cái, [MON] nào có tỉ lệ chi phí trên gia niêm yết cao nhất?",
+  "Bà ơi, [MON] nào có tỉ lệ chi phí trên gia niêm yết cao nhất?",
+  "Thưa anh, cho con hỏi [MON] nào có tỉ lệ chi phí trên gia niêm yết cao nhất ạ?",
+  "Chào bác, xin hỏi bác là [MON] nào có tỉ lệ chi phí trên gia niêm yết cao nhất ạ?",
+  "Thưa anh, [MON] nào có tỉ lệ chi phí trên gia niêm yết cao nhất ạ?",
+  "Thưa anh, [MON] nào có tỉ lệ chi phí trên gia niêm yết cao nhất mà?",
+  "[MON] nào tỉ lệ chi phí trên giá niêm yết cao nhất?",
+  "[MON] nào chi phí trên giá niêm yết cao nhất?",
+  "[MON] nào có tỉ lệ chi phí trên giá niêm yết cao nhất ạ?",
+  "Thưa cô, [MON] nào tỉ lệ chi phí trên giá niêm yết cao nhất ạ?"
+ ],
+ "Có bao nhiêu [LUOT] của [HANG1] [KY1]": [
+  "Hỏi nhân viên xem [HANG1] [KY1] có bao nhiêu [LUOT] không?",
+  "Bác ơi, cho em hỏi bác xem [HANG1] [KY1] có bao nhiêu [LUOT] không ạ?",
+  "Con muốn hỏi bác, [HANG1] [KY1] đã làm được bao nhiêu [LUOT] vậy bác?",
+  "[HANG1] [KY1] làm bao nhiêu [LUOT]?",
+  "Dạ thưa chú, [HANG1] [KY1] đã có bao nhiêu [LUOT] vậy?"
+ ],
+ "Đếm số [LUOT] của [HANG1] [KY1]": [
+  "Đếm [LUOT] [HANG1] [KY1] xem nào.",
+  "Số [LUOT] [HANG1] [KY1] có bao nhiêu vậy?",
+  "[LUOT] [HANG1] [KY1] có mấy?"
+ ],
+ "Có bao nhiêu [LUOT] có [HANG1]": [
+  "Còn mấy [LUOT] [HANG1]?",
+  "Có mấy [LUOT] [HANG1] mà?",
+  "[LUOT] [HANG1] có mấy cái?",
+  "Hỏi mấy [LUOT] [HANG1] nhé."
+ ],
+ "Đếm số [LUOT] có [HANG1]": [
+  "Kiểm tra số [LUOT] có [HANG1].",
+  "Số [LUOT] [HANG1] có bao nhiêu vậy?"
+ ],
+ "[NHOM] nào có số [LUOT] cao nhất": [
+  "[NHOM] nào có [LUOT] cao nhất thế?",
+  "Cháu ơi, hỏi [NHOM] nào có [LUOT] cao nhất?",
+  "Xin lỗi, hỏi [NHOM] nào có [LUOT] cao nhất ạ?",
+  "Đâu là [NHOM] có số [LUOT] cao nhất?",
+  "Bà con ơi, [LUOT] cao nhất thuộc [NHOM] nào ạ?",
+  "Chị cho em hỏi, [NHOM] nào có số [LUOT] cao nhất ạ?",
+  "Con cho biết [NHOM] nào có [LUOT] cao nhất?",
+  "Thưa, [NHOM] nào có số [LUOT] cao nhất ạ?"
+ ],
+ "[NHOM] nào có số [LUOT] nhiều nhất": [
+  "Thưa bác, [NHOM] nào có số [LUOT] nhiều nhất ạ?",
+  "Cháu xin hỏi, [NHOM] nào [LUOT] nhiều nhất vậy ạ?",
+  "Thưa anh, [NHOM] nào có số [LUOT] nhiều nhất ạ?",
+  "[NHOM] nào nhiều [LUOT] nhất?",
+  "[NHOM] nào [LUOT] nhiều nhất ạ?",
+  "[NHOM] nào có nhiều [LUOT] nhất ạ?",
+  "Xin hỏi, [NHOM] nào có [LUOT] nhiều nhất ạ?",
+  "Chị ơi, [NHOM] nào có [LUOT] nhiều nhất nhỉ?"
+ ],
+ "[NHOM] có số [LUOT] nhiều nhất là gì": [
+  "[NHOM] nào có [LUOT] nhiều nhất thế?",
+  "Tiệm có [NHOM] [LUOT] nhiều nhất là gì?",
+  "Chị ơi, [NHOM] nào ở đây có [LUOT] nhiều nhất nhỉ?",
+  "[NHOM] nào có [LUOT] nhiều nhất mà?",
+  "Con xin hỏi, [NHOM] nào có [LUOT] nhiều nhất ạ?",
+  "Chào chị, cho con hỏi xem [NHOM] nào có [LUOT] nhiều nhất ạ?"
+ ],
+ "[NHOM] nào có [TIEN] thấp nhất": [
+  "Xin hỏi, [NHOM] nào có [TIEN] thấp nhất chứ?",
+  "Thưa, [NHOM] nào thì [TIEN] thấp nhất vậy?",
+  "Thưa chú, xin hỏi [NHOM] nào có [TIEN] thấp nhất ạ?",
+  "Thưa anh, [NHOM] nào có [TIEN] thấp nhất?",
+  "Mọi người ơi, [NHOM] nào có [TIEN] thấp nhất vậy?"
+ ],
+ "[NHOM] nào mang về [TIEN] ít nhất": [
+  "Thưa bác, [NHOM] nào [TIEN] ít nhất ạ?",
+  "[NHOM] nào mang về [TIEN] ít nhất mà?",
+  "[NHOM] nào mang về [TIEN] ít nhất á?",
+  "Còn xin hỏi [NHOM] nào mang về [TIEN] ít nhất ạ?",
+  "Con hỏi [NHOM] nào mang về [TIEN] ít nhất được ạ?"
+ ],
+ "[NHOM] có [TIEN] ít nhất là gì": [
+  "Bạn ơi, [NHOM] có [TIEN] ít nhất là gì thế?",
+  "Xin lỗi, thưa anh, [NHOM] có [TIEN] ít nhất là gì ạ?",
+  "Thưa bác, muốn hỏi xem [NHOM] có [TIEN] ít nhất là gì được không ạ?",
+  "[NHOM] có [TIEN] ít nhất là gì mà?",
+  "[NHOM] có [TIEN] ít nhất là gì đấy?",
+  "Cho em hỏi, [NHOM] có [TIEN] ít nhất là gì ạ?",
+  "Xin hỏi bác, [NHOM] có [TIEN] ít nhất là gì vậy ạ?"
+ ],
+ "[NHOM] nào có [TIEN] thấp nhất [KY1]": [
+  "Thưa anh, [NHOM] nào có [TIEN] thấp nhất [KY1] nhỉ?",
+  "Con ơi, [NHOM] nào có [TIEN] thấp nhất [KY1] nhỉ?",
+  "Thử hỏi [NHOM] nào [TIEN] thấp nhất [KY1] đi.",
+  "Xin hỏi, [NHOM] nào có [TIEN] thấp nhất [KY1] ạ?",
+  "Dạ xin hỏi, [NHOM] nào có [TIEN] thấp nhất [KY1] ạ?"
+ ],
+ "[KY1], [NHOM] nào mang về [TIEN] ít nhất": [
+  "[KY1], [NHOM] nào [TIEN] ít nhất ạ?",
+  "[KY1], [NHOM] nào [TIEN] ít nhất mà?",
+  "[KY1], [NHOM] nào [TIEN] ít nhất ở đây?",
+  "[KY1], [NHOM] nào [TIEN] ít nhất nhỉ?",
+  "[KY1], xin hỏi [NHOM] nào [TIEN] ít nhất ạ?",
+  "[KY1], xin được biết [NHOM] nào [TIEN] ít nhất được không?"
+ ],
+ "[NHOM] có [TIEN] ít nhất [KY1] là gì": [
+  "Anh ơi, [NHOM] có [TIEN] ít nhất [KY1] là cái gì?",
+  "Bạn nào biết [NHOM] có [TIEN] ít nhất [KY1] là gì thì nói cho em với.",
+  "Con xin hỏi ông, [NHOM] có [TIEN] ít nhất [KY1] là thứ gì ạ?",
+  "Thưa ông, con muốn hỏi [NHOM] có [TIEN] ít nhất [KY1] là gì ạ.",
+  "Thưa anh, muốn hỏi [NHOM] [TIEN] [KY1] ít nhất là loại nào ạ.",
+  "Con muốn hỏi anh, trong các [NHOM] [TIEN] [KY1], loại nào ít nhất ạ."
+ ],
+ "[NHOM] nào có số [DONVI] cao nhất": [
+  "Thưa anh, [NHOM] nào có số [DONVI] cao nhất ạ?",
+  "Mẹ muốn hỏi [NHOM] nào có số [DONVI] cao nhất nhé?",
+  "[NHOM] có [DONVI] cao nhất là gì?",
+  "[NHOM] nào có [DONVI] cao nhất chứ?",
+  "[NHOM] nào có [DONVI] cao nhất đó?",
+  "Xin hỏi [NHOM] nào có [DONVI] cao nhất ạ?",
+  "Thưa bác, [NHOM] nào có [DONVI] cao nhất ạ?",
+  "Cháu hỏi một tiếng, thưa ông, [NHOM] nào có [DONVI] cao nhất ạ?",
+  "Xin hỏi, thưa ngài, [NHOM] nào có [DONVI] cao nhất vậy ạ?"
+ ],
+ "[NHOM] nào có số [DONVI] nhiều nhất": [
+  "Xin hỏi [NHOM] nào có số [DONVI] nhiều nhất ạ?",
+  "Cháu hỏi [NHOM] nào có số [DONVI] nhiều nhất ạ?",
+  "[DONVI] [NHOM] nào nhiều nhất?",
+  "[NHOM] nào có số [DONVI] nhiều nhất mà em?",
+  "[NHOM] nào có số [DONVI] nhiều nhất trong này?",
+  "Còn [NHOM] nào có số [DONVI] nhiều nhất chứ?",
+  "Xin hỏi, [NHOM] nào có số [DONVI] nhiều nhất ạ?"
+ ],
+ "[NHOM] có số [DONVI] nhiều nhất là gì": [
+  "[NHOM] có nhiều [DONVI] nhất thì là gì chứ?",
+  "[NHOM] có nhiều [DONVI] nhất là loại gì vậy?",
+  "Thưa anh, [NHOM] có nhiều [DONVI] nhất là loại nào ạ?",
+  "Dạ, muốn hỏi [NHOM] có nhiều [DONVI] nhất là gì ạ?",
+  "[NHOM] [DONVI] nào nhiều nhất?",
+  "Cảm ơn bác, [NHOM] [DONVI] nhiều nhất là gì ạ?",
+  "Chào bác, xin hỏi [NHOM] [DONVI] nhiều nhất là gì?"
+ ],
+ "Có bao nhiêu [KHACH] có từ [SO] [LUOT] trở lên": [
+  "Lấy báo cho mình biết bao nhiêu [KHACH] có từ [SO] [LUOT] trở lên.",
+  "Mình cần số bao nhiêu [KHACH] có từ [SO] [LUOT] trở lên.",
+  "À, bao nhiêu [KHACH] mà có từ [SO] [LUOT] trở lên à?",
+  "Hỏi xem bao nhiêu [KHACH] có từ [SO] [LUOT] trở lên đi.",
+  "Bà con cho em hỏi xem bao nhiêu [KHACH] có từ [SO] [LUOT] trở lên ạ.",
+  "Chào anh, xin hỏi bao nhiêu [KHACH] có từ [SO] [LUOT] trở lên với ạ."
+ ],
+ "Đếm số [KHACH] quay lại ít nhất [SO] [LUOT]": [],
+ "Có bao nhiêu [KHACH] khác nhau của [HANG1]": [
+  "Số [KHACH] khác nhau [HANG1]?",
+  "Dạ thưa ông chủ, xin hỏi có bao nhiêu [KHACH] khác nhau ở [HANG1] ạ?",
+  "Còn bao nhiêu [KHACH] khác nhau của [HANG1] vậy bác?",
+  "Mấy [KHACH] khác nhau của [HANG1] vậy?",
+  "Xin hỏi anh/chị, có bao nhiêu [KHACH] khác nhau của [HANG1] ạ?",
+  "Thưa anh/chị, mấy [KHACH] khác nhau của [HANG1] vậy ạ?"
+ ],
+ "[HANG1] phục vụ bao nhiêu [KHACH] khác nhau": [
+  "[HANG1] phục vụ bao nhiêu [KHACH] khác nhau nhỉ?",
+  "[HANG1] phục vụ bao nhiêu [KHACH] khác nhau chứ?",
+  "Thưa anh, [HANG1] phục vụ bao nhiêu [KHACH] khác nhau ạ?",
+  "Chào chú, [HANG1] phục vụ bao nhiêu [KHACH] khác nhau vậy ạ?",
+  "Con ơi, [HANG1] phục vụ bao nhiêu [KHACH] khác nhau?",
+  "Chị ơi, [HANG1] phục vụ bao nhiêu [KHACH] khác nhau?"
+ ],
+ "Có bao nhiêu [LUOT] [TT]": [
+  "Số [LUOT] [TT] còn bao nhiêu?",
+  "Hỏi xem mấy [LUOT] [TT] thế nào?",
+  "Mong biết số [LUOT] [TT] còn bao nhiêu ạ?"
+ ],
+ "[NHOM] nào có số [DONVI] thấp nhất": [
+  "Anh ơi [NHOM] nào có số [DONVI] thấp nhất?",
+  "Thưa chú, [NHOM] nào có số [DONVI] thấp nhất?"
+ ],
+ "[NHOM] nào có số [DONVI] ít nhất": [
+  "Anh ơi, [NHOM] nào có số [DONVI] ít nhất ạ?",
+  "Thưa bác, [NHOM] nào có [DONVI] ít nhất vậy ạ?",
+  "Chị ơi, [NHOM] nào có số [DONVI] ít nhất à?",
+  "Thưa anh, [NHOM] nào có [DONVI] ít nhất ạ?",
+  "Sếp ơi, [NHOM] nào số [DONVI] ít nhất?",
+  "Giúp em tra [NHOM] nào [DONVI] ít nhất đi!",
+  "Alo, hỏi xem [NHOM] nào có số [DONVI] ít nhất không?",
+  "Thưa, [NHOM] nào mà số [DONVI] ít nhất thế?",
+  "Con hỏi bác, [NHOM] nào có số [DONVI] ít nhất vậy ạ?",
+  "Thưa bác, cho con hỏi xem [NHOM] nào có số [DONVI] ít nhất không ạ?"
+ ],
+ "[NHOM] có số [DONVI] ít nhất là gì": [],
+ "Bao nhiêu [LUOT] có giảm giá": [
+  "Chào, bao nhiêu [LUOT] có giảm giá?",
+  "Anh cho biết bao nhiêu [LUOT] có giảm giá.",
+  "Thưa chú, muốn biết bao nhiêu [LUOT] có giảm giá được ạ."
+ ],
+ "Đã giảm giá cho khách tổng cộng bao nhiêu tiền [KY1]": [
+  "Giảm giá khách [KY1] tổng cộng bao nhiêu?",
+  "[KY1] giảm giá cho khách tổng cộng bao nhiêu tiền?",
+  "Xin hỏi, [KY1] giảm giá cho khách tổng cộng có bao nhiêu tiền?",
+  "Thưa bác, [KY1] tiền giảm giá cho khách tổng cộng là bao nhiêu ạ?",
+  "Con hỏi chị, [KY1] đã giảm giá cho khách được bao nhiêu tiền ạ?",
+  "Chị ơi, tổng tiền giảm giá [KY1] là bao nhiêu ạ?"
+ ],
+ "Bao nhiêu [LUOT] [KY1] có giảm giá": [
+  "[KY1] số [LUOT] có giảm giá bao nhiêu?",
+  "Thưa cô, [KY1] số [LUOT] có giảm giá bao nhiêu ạ?"
+ ],
+ "Có bao nhiêu [LUOT] [TT2] có [HANG1] [KY1]": [
+  "Hỏi bao nhiêu [LUOT] [TT2] có [HANG1] [KY1]?",
+  "Hỏi bao nhiêu [LUOT] [TT2] có [HANG1] [KY1] nhé?",
+  "Kính xin hỏi, có bao nhiêu [LUOT] [TT2] có [HANG1] [KY1] ạ?",
+  "Thưa cô/chú, bao nhiêu [LUOT] [TT2] có [HANG1] [KY1] vậy ạ?",
+  "Hỏi đã bao nhiêu [LUOT] [TT2] có [HANG1] [KY1]?",
+  "Con xin hỏi, đã bao nhiêu [LUOT] [TT2] có [HANG1] [KY1] ạ?",
+  "Cháu xin hỏi, có bao nhiêu [LUOT] [TT2] có [HANG1] [KY1] ạ?"
+ ],
+ "Đếm số [LUOT] [TT2] có [HANG1] [KY1]": [
+  "Cháu muốn hỏi con, số [LUOT] [TT2] [HANG1] [KY1] là bao nhiêu ạ?",
+  "Báo cho tôi số [LUOT] [TT2] [HANG1] [KY1] đi.",
+  "Hỏi mình có bao nhiêu [LUOT] [TT2] [HANG1] [KY1] không?"
+ ],
+ "Tỉ lệ [LUOT] sau [SO] giờ là bao nhiêu? Tính cả đúng [SO] giờ": [
+  "[LUOT] sau [SO] giờ tính cả đúng [SO] giờ thì tỉ lệ bao nhiêu thế?",
+  "Đếm xem [LUOT] sau [SO] giờ bao nhiêu phần trăm, nhớ tính cả đúng [SO] giờ",
+  "Cho tôi hỏi tỉ lệ [LUOT] sau [SO] giờ là bao nhiêu ạ, tính cả đúng [SO] giờ được không ạ?",
+  "Xin hỏi tỉ lệ [LUOT] sau [SO] giờ là bao nhiêu, phải tính cả đúng [SO] giờ vào ạ",
+  "Con ơi, cho bác hỏi tỉ lệ [LUOT] sau [SO] giờ tính cả đúng [SO] giờ là bao nhiêu ạ?",
+  "Thưa nhân viên, tỉ lệ [LUOT] sau [SO] giờ tính cả đúng [SO] giờ bao nhiêu ạ?",
+  "Vui lòng cho em biết tỷ lệ [LUOT] sau [SO] giờ ạ, tính cả đúng [SO] giờ được chứ ạ?"
+ ],
+ "[SO] [NHOM] có [TIEN] cao nhất [KY1]": [
+  "Hỏi [SO] [NHOM] [TIEN] cao nhất [KY1]?",
+  "Cháu xem [SO] [NHOM] [TIEN] cao nhất [KY1] được không?",
+  "Tiệm báo [SO] [NHOM] có [TIEN] cao nhất [KY1]",
+  "Cần xem [SO] [NHOM] có [TIEN] cao nhất [KY1]"
+ ],
+ "Liệt kê [SO] [NHOM] mang về nhiều [TIEN] nhất [KY1]": [],
+ "[PHANLOAI] nào mang về [TIEN] nhiều nhất": [
+  "Giúp tớ nhớ xem [PHANLOAI] nào [TIEN] nhiều nhất.",
+  "Thưa bác, cho hỏi [PHANLOAI] nào [TIEN] nhiều nhất ạ?",
+  "Anh ơi, [PHANLOAI] nào mang về [TIEN] nhiều nhất nhỉ?",
+  "Xin hỏi quý vị, [PHANLOAI] nào mang về [TIEN] nhiều nhất ạ?",
+  "[PHANLOAI] [TIEN] nhiều nhất là loại nào?",
+  "[PHANLOAI] nào bán được [TIEN] nhiều nhất?",
+  "Chị ơi, [PHANLOAI] nào mang về [TIEN] nhiều nhất ạ?",
+  "Thưa chủ, [PHANLOAI] nào mang về [TIEN] nhiều nhất nhỉ?"
+ ],
+ "[PHANLOAI] nào mang về [TIEN] nhiều nhất [KY1]": [
+  "[PHANLOAI] nào có [TIEN] nhiều nhất [KY1]?",
+  "[PHANLOAI] nào mang [TIEN] cao nhất [KY1]?",
+  "Bà con ơi, [PHANLOAI] nào mang về [TIEN] nhiều nhất [KY1] ạ?",
+  "Cháu xin hỏi, [PHANLOAI] nào có [TIEN] nhiều nhất [KY1] ạ?",
+  "[PHANLOAI] nào bán ra [TIEN] nhiều nhất [KY1]?",
+  "[PHANLOAI] nào [TIEN] nhiều nhất [KY1] ạ?",
+  "[PHANLOAI] nào [TIEN] nhiều nhất [KY1] vậy ạ?",
+  "Anh em ơi, [KY1] rồi, [PHANLOAI] nào mang về [TIEN] nhiều nhất chứ?",
+  "[KY1] này, xem [PHANLOAI] nào mang về [TIEN] nhiều nhất đi nào.",
+  "Con ơi, [KY1] rồi, [PHANLOAI] nào mang về [TIEN] nhiều nhất ạ?",
+  "Cháu hỏi mình, [KY1] này [PHANLOAI] nào mang về [TIEN] nhiều nhất ạ?"
+ ],
+ "[NHOM] nào có tỉ lệ lãi gộp trên [TIEN] thấp nhất": [
+  "Chào bác, xin bác chỉ cho biết [NHOM] nào có tỉ lệ lãi gộp trên [TIEN] thấp nhất."
+ ],
+ "Biên lãi gộp của [NHOM] nào thấp nhất": [
+  "[NHOM] nào biên lãi gộp thấp nhất?",
+  "Anh xem [NHOM] nào biên lãi gộp thấp nhất đi",
+  "[NHOM] nào mà biên lãi gộp thấp nhất chứ",
+  "Cháu hỏi anh, [NHOM] nào biên lãi gộp thấp nhất ạ",
+  "Thưa bác, muốn hỏi [NHOM] nào biên lãi gộp thấp nhất luôn",
+  "[NHOM] nào biên lãi gộp thấp nhất rồi?",
+  "[NHOM] nào biên lãi gộp thấp nhất mà?",
+  "[NHOM] nào biên lãi gộp thấp nhất nè?",
+  "Con ơi, [NHOM] nào biên lãi gộp thấp nhất ạ?",
+  "Cho con hỏi, [NHOM] nào biên lãi gộp thấp nhất vậy ạ?",
+  "Hãy kiểm tra [NHOM] nào biên lãi gộp thấp nhất.",
+  "Mấy em xem xem [NHOM] nào biên lãi gộp thấp nhất đi?",
+  "Bạn nào biết [NHOM] nào biên lãi gộp thấp nhất chứ?",
+  "Kính nhờ nhân viên báo cho chú biết [NHOM] nào biên lãi gộp thấp nhất ạ.",
+  "[NHOM] nào có biên lãi gộp thấp nhất?",
+  "Xin hỏi, [NHOM] nào thì biên lãi gộp thấp nhất ạ?",
+  "Dạ, [NHOM] nào có biên lãi gộp thấp nhất ạ?"
+ ],
+ "[MON] nào có tỉ lệ gia nhap trên gia niem yet cao nhất": [
+  "[MON] nào gia nhap trên gia niem yet cao nhất?",
+  "Thưa bác, [MON] nào gia nhap trên gia niem yet cao nhất ạ?"
+ ],
+ "[MON] nào có tỉ lệ gia nhap trên gia niem yet thấp nhất": [
+  "[MON] nào gia nhap trên gia niem yet thấp nhất?",
+  "[MON] nào tỉ lệ gia nhap thấp nhất trên gia niem yet?",
+  "[MON] nào gia nhap trên gia niem yet thấp nhất này?",
+  "Xin hỏi, [MON] nào có tỉ lệ gia nhap trên gia niem yet thấp nhất ạ?",
+  "Thưa anh, [MON] nào có tỉ lệ gia nhap trên gia niem yet thấp nhất ạ?",
+  "[MON] gia nhap trên gia niem yet thấp nhất là cái nào?",
+  "[MON] nào gia nhap trên gia niem yet thấp nhất chứ?",
+  "Cháu mong được biết [MON] nào gia nhap trên gia niem yet thấp nhất ạ?"
+ ],
+ "Tỉ lệ [LUOT] [TT] [KY1] là bao nhiêu phần trăm": [
+  "Chị ơi, tỉ lệ [LUOT] [TT] [KY1] là bao nhiêu phần trăm?",
+  "[LUOT] [TT] [KY1], chị báo tỉ lệ phần trăm giúp anh nhé.",
+  "Bạn ơi, hỏi tỷ lệ [LUOT] [TT] [KY1] là bao nhiêu phần trăm?",
+  "Cháu xin hỏi, tỉ lệ [LUOT] [TT] [KY1] là bao nhiêu phần trăm ạ?",
+  "Con xin hỏi, tỉ lệ [LUOT] [TT] [KY1] là bao nhiêu phần trăm ạ?",
+  "[KY1] thì mấy phần trăm [LUOT] [TT] vậy?",
+  "Thưa nhân viên, muốn biết [KY1] có bao nhiêu phần trăm [LUOT] [TT] không ạ?",
+  "Con xin hỏi, tỷ lệ [LUOT] [TT] [KY1] là bao nhiêu phần trăm vậy ạ?"
+ ],
+ "Có bao nhiêu [LUOT] [TT] [KY1]": [
+  "Xin hỏi, tổng số [LUOT] [TT] [KY1] có bao nhiêu ạ?",
+  "Thưa cô, liệu có bao nhiêu [LUOT] [TT] [KY1] rồi ạ?",
+  "Hỏi bao nhiêu [LUOT] [TT] [KY1]",
+  "Thưa cô, xin hỏi có bao nhiêu [LUOT] [TT] [KY1] ạ?",
+  "Dạ con hỏi một chút, [LUOT] [TT] [KY1] có mấy cái ạ"
+ ],
+ "[NHOM] nào có số [DONVI] thấp nhất [KY1]": [
+  "Bạn xem [NHOM] nào [DONVI] thấp nhất [KY1] được không?",
+  "[NHOM] nào [KY1] [DONVI] thấp nhất đây?",
+  "Xin lỗi, anh có biết [NHOM] nào [DONVI] thấp nhất [KY1] không ạ?",
+  "Cháu hỏi anh, [NHOM] nào [KY1] có số [DONVI] thấp nhất vậy ạ?",
+  "[NHOM] [KY1] nào có [DONVI] thấp nhất thế?",
+  "Chào bác, [NHOM] nào có số [DONVI] thấp nhất [KY1] ạ?",
+  "Cảm ơn bác, cho em hỏi [NHOM] nào có số [DONVI] thấp nhất [KY1] được không ạ?"
+ ],
+ "[KY1], [NHOM] nào có số [DONVI] ít nhất": [
+  "[KY1] [NHOM] nào có số [DONVI] ít nhất mà em ơi?",
+  "[KY1] xem [NHOM] nào có [DONVI] ít nhất nha.",
+  "Thưa bác, [KY1] [NHOM] nào có số [DONVI] ít nhất nhỉ?",
+  "Thưa bác, [KY1] [NHOM] nào có [DONVI] ít nhất được không ạ?",
+  "[KY1] [NHOM] [DONVI] ít nhất là cái nào?",
+  "[KY1] [NHOM] nào mà [DONVI] ít nhất nhỉ?",
+  "[KY1] [NHOM] [DONVI] ít nhất cái nào vậy?",
+  "Cảm ơn, [KY1] [NHOM] nào thì [DONVI] ít nhất ạ?",
+  "Thưa, [KY1] [NHOM] nào có [DONVI] ít nhất ạ?"
+ ],
+ "[NHOM] có số [DONVI] ít nhất [KY1] là gì": [
+  "Thưa ông, [NHOM] có số [DONVI] ít nhất [KY1] là gì ạ?",
+  "[NHOM] nào ít [DONVI] [KY1] nhất?",
+  "[NHOM] có số [DONVI] ít nhất [KY1] là cái nào?",
+  "Thưa, [NHOM] có số [DONVI] ít nhất [KY1] là gì ạ?",
+  "Chị ơi, [NHOM] nào có số [DONVI] ít nhất [KY1] ạ?",
+  "Thưa anh, [NHOM] có [DONVI] ít nhất [KY1] là gì ạ?"
+ ],
+ "Lãi gộp của [HANG1] [KY1] là bao nhiêu": [
+  "Lãi gộp [HANG1] [KY1] ra sao?",
+  "Chị ơi, lãi gộp [HANG1] [KY1] có bao nhiêu không?",
+  "Hỏi chị, lãi gộp [HANG1] [KY1] là bao nhiêu vậy?",
+  "Thưa anh, lãi gộp của [HANG1] [KY1] là bao nhiêu ạ?",
+  "Xin hỏi anh, lãi gộp của [HANG1] [KY1] có bao nhiêu không ạ?",
+  "Số lãi gộp [HANG1] [KY1] ra sao?",
+  "Chào, hỏi bạn ơi, lãi gộp [HANG1] [KY1] được bao nhiêu thế?",
+  "Cho mình hỏi xem lãi gộp [HANG1] [KY1] là bao nhiêu vậy?",
+  "Thưa bác, hỏi bác xem lãi gộp [HANG1] [KY1] được bao nhiêu ạ?",
+  "Xin lỗi bác, bác cho biết lãi gộp [HANG1] [KY1] là bao nhiêu được không ạ?"
+ ],
+ "[HANG1] [KY1] lãi gộp bao nhiêu": [
+  "[HANG1] [KY1] lãi gộp ra sao?",
+  "[HANG1] [KY1] lãi gộp xin hỏi bao nhiêu?",
+  "Chào, [HANG1] [KY1] lãi gộp thế nào?",
+  "Hỏi xem [HANG1] [KY1] lãi gộp ra làm bao nhiêu?",
+  "Chào bác, có được biết [HANG1] [KY1] lãi gộp thế nào không ạ?",
+  "Thưa chú, [HANG1] [KY1] lãi gộp bao nhiêu ạ?"
+ ],
+ "Tính lãi gộp của [HANG1] [KY1]": [
+  "Chào cô, tính cho cháu biết lãi gộp của [HANG1] [KY1] được ạ?",
+  "Cảm ơn bác, xin hỏi lãi gộp của [HANG1] [KY1] là bao nhiêu vậy?",
+  "Con cháu hỏi anh, tính lãi gộp của [HANG1] [KY1] được không ạ?",
+  "Dạ con muốn biết tính lãi gộp của [HANG1] [KY1] được không ạ."
+ ],
+ "[MON] nào có tỉ lệ chi phi trên gia ban cao nhất": [
+  "[MON] nào chi phi trên gia ban cao nhất?",
+  "Hỏi xem [MON] nào chi phi trên gia ban cao nhất không?",
+  "[MON] nào chi phi trên gia ban cao nhất chứ?",
+  "Chào bác, xin hỏi xem [MON] nào chi phi trên gia ban cao nhất ạ?",
+  "Thưa bác, cho hỏi xem [MON] nào chi phi trên gia ban cao nhất được chứ ạ?",
+  "[MON] nào tỉ lệ chi phí trên gia bán cao nhất?",
+  "[MON] nào mà tỉ lệ chi phí trên gia bán nó cao nhất nè?",
+  "[MON] nào có tỉ lệ chi phí trên gia bán cao nhất mà?",
+  "Chào anh, [MON] nào có tỉ lệ chi phí trên gia bán cao nhất ạ?",
+  "Cảm ơn anh, anh chỉ cho em biết [MON] nào có tỉ lệ chi phí trên gia bán cao nhất với ạ?",
+  "Con xin hỏi, [MON] nào có tỉ lệ chi phi trên gia ban cao nhất?"
+ ],
+ "[MON] nào có tỉ lệ chi phi trên gia ban thấp nhất": [
+  "[MON] nào chi phí trên gia ban thấp nhất?",
+  "[MON] nào tỉ lệ chi phi trên gia ban thấp nhất?",
+  "[MON] nào có tỉ lệ chi phi trên gia ban thấp nhất chứ?",
+  "[MON] nào có tỉ lệ chi phi trên gia ban thấp nhất rồi?",
+  "Xin hỏi bác, [MON] nào có tỉ lệ chi phi trên gia ban thấp nhất ạ?",
+  "Thưa bác, [MON] nào có tỉ lệ chi phi trên gia ban thấp nhất được chứ ạ?",
+  "[MON] nào chi phí trên gia ban thấp nhất nhỉ?",
+  "Con hỏi mình một câu, [MON] nào có chi phí trên gia ban thấp nhất ạ?",
+  "[MON] nào có tỉ lệ chi phi trên gia ban thấp nhất mà em?",
+  "[MON] nào có tỉ lệ chi phi trên gia ban thấp nhất ạ?",
+  "Thưa bác, [MON] nào có tỉ lệ chi phi trên gia ban thấp nhất?",
+  "[MON] nào chi phí trên gia ban thấp nhất ạ?"
+ ],
+ "[MON] nào có tỉ lệ gia nhap trên gia ban thấp nhất": [],
+ "[MON] nào có tỉ lệ gia nhap trên gia ban cao nhất": [],
+ "[MON] nào có tỉ lệ gia von trên gia niem yet thấp nhất": [
+  "[MON] nào tỉ lệ gia von trên gia niem yet thấp nhất?",
+  "[MON] nào có tỉ lệ gia von trên gia niem yet thấp nhất mà em thấy nhỉ?",
+  "[MON] nào tỉ lệ gia von trên gia niem yet thấp nhất không?",
+  "Cháu xin hỏi, loại [MON] nào có tỉ lệ gia von trên gia niem yet thấp nhất ạ?",
+  "Con muốn hỏi bác, trong các loại [MON], cái nào có tỉ lệ gia von trên gia niem yet thấp nhất ạ?",
+  "Chị ơi, [MON] nào tỉ lệ gia vốn trên gia niêm yết thấp nhất?",
+  "Dạ, thưa anh, [MON] nào tỉ lệ gia vốn trên gia niêm yết thấp nhất ạ?"
+ ],
+ "[NHOM] nào có số [LUOT] thấp nhất [KY1]": [
+  "[NHOM] nào [LUOT] thấp nhất [KY1] nhỉ?",
+  "[KY1] [NHOM] nào [LUOT] thấp nhất mà?",
+  "Xin hỏi, [NHOM] nào có [LUOT] thấp nhất [KY1] ạ?",
+  "Thưa cụ, [KY1] [NHOM] nào [LUOT] thấp nhất mà?",
+  "Cháu xin hỏi, [NHOM] nào có số [LUOT] thấp nhất [KY1] ạ?",
+  "Cháu muốn hỏi, [NHOM] nào có [LUOT] thấp nhất [KY1] ạ?"
+ ],
+ "[KY1], [NHOM] nào có số [LUOT] ít nhất": [
+  "[KY1], [NHOM] nào [LUOT] thấp nhất?",
+  "[KY1], [NHOM] nào số [LUOT] ít nhất?",
+  "[KY1], [NHOM] nào ít [LUOT] nhất?",
+  "Mấy [KY1] rồi, [NHOM] nào có ít [LUOT] nhất?",
+  "[KY1] thì, [NHOM] nào số [LUOT] ít nhất mà?",
+  "Cháu hỏi một chút, [KY1] thì [NHOM] nào có ít [LUOT] nhất ạ?"
+ ],
+ "[NHOM] có số [LUOT] ít nhất [KY1] là gì": [
+  "[NHOM] [KY1] [LUOT] ít nhất là cái nào?",
+  "Nói cho em biết [NHOM] [KY1] [LUOT] ít nhất là gì.",
+  "Chào bác, hỏi bác một điều: [NHOM] [KY1] [LUOT] ít nhất là gì ạ?",
+  "Bác ơi, cho em hỏi, [KY1] [NHOM] [LUOT] ít nhất là cái gì ạ?",
+  "[NHOM] [KY1], cái [LUOT] ít nhất là gì?"
+ ],
+ "[MON] nào có tỉ lệ gia von trên gia ban thấp nhất": [
+  "[MON] nào gia von trên gia ban thấp nhất?",
+  "[MON] nào gia von trên gia ban ít nhất?",
+  "[MON] nào gia von trên gia ban thấp nhất đây?",
+  "Thưa bác, [MON] nào gia von trên gia ban thấp nhất ạ?",
+  "Thưa chú, [MON] nào gia von trên gia ban thấp nhất chứ ạ?",
+  "[MON] nào gia von trên gia ban kém nhất?",
+  "[MON] nào gia von trên gia ban thấp nhất ạ?",
+  "[MON] nào gia von trên gia ban kém nhất ạ?"
+ ],
+ "[MON] nào có tỉ lệ gia von trên gia ban cao nhất": [],
+ "[MON] nào có tỉ lệ gia von trên gia niem yet cao nhất": [
+  "[MON] nào gia von trên gia niem yet cao nhất?",
+  "Hỏi bạn ấy, [MON] nào có tỉ lệ gia von trên gia niêm yet cao nhất?",
+  "[MON] nào có tỉ lệ gia von trên gia niêm yet cao nhất mà anh em đang bán?",
+  "Con hỏi bác, [MON] nào có tỉ lệ gia von trên gia niêm yet cao nhất mà ạ?",
+  "Bác ơi, [MON] nào có tỉ lệ gia von trên gia niêm yet cao nhất ạ?",
+  "[MON] nào gia von trên gia niem yet cao nhất ạ?",
+  "[MON] nào gia von trên gia niem yet cao nhất mà?",
+  "[MON] nào có tỉ lệ gia von trên gia niem yet cao nhất nè?",
+  "Nói cho biết [MON] nào có tỉ lệ gia von trên gia niem yet cao nhất đi!",
+  "Dạ xin hỏi bác, [MON] nào có tỉ lệ gia von trên gia niem yet cao nhất ạ?"
+ ]
+}

@@ -1,0 +1,251 @@
+[
+ {
+  "model": "small",
+  "isolated": true,
+  "cores": 4,
+  "threads": 4,
+  "gpu": false,
+  "load": 10.524924999999987,
+  "answers": [
+   {
+    "id": "v4-8-4",
+    "seconds": 54.48635000000004,
+    "usage": {
+     "completion_tokens": 113,
+     "prompt_tokens": 895,
+     "total_tokens": 1008,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     }
+    },
+    "timings": {
+     "cache_n": 0,
+     "prompt_n": 895,
+     "prompt_ms": 43412.946,
+     "prompt_per_token_ms": 48.50608491620112,
+     "prompt_per_second": 20.61597017626954,
+     "predicted_n": 113,
+     "predicted_ms": 11018.465,
+     "predicted_per_token_ms": 98.37915178571428,
+     "predicted_per_second": 10.164755254021317
+    },
+    "text": "{\"plan\":\"Nối lich_lam với bang_gia qua cột ma_phieu, lọc danh mục chưa từng có ai mua bằng dich_vu, đếm số lượng dòng.\",\"missing\":\"dich_vu\",\"sql\":\"SELECT COUNT(*) AS so_don FROM lich_lam JOIN bang_gia USING (ma_phieu) WHERE dich_vu NOT IN ('Chăm sóc', 'Cắt', 'Uốn')\",\"sentence\":\"Có {so_don} dịch vụ chưa từng có ai mua.\",\"formats\":[{\"column\":\"so_don\",\"as\":\"so\"}]}"
+   },
+   {
+    "id": "v4-13-8",
+    "seconds": 72.64339999999996,
+    "usage": {
+     "completion_tokens": 271,
+     "prompt_tokens": 963,
+     "total_tokens": 1234,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     }
+    },
+    "timings": {
+     "cache_n": 0,
+     "prompt_n": 963,
+     "prompt_ms": 45714.664,
+     "prompt_per_token_ms": 47.471094496365524,
+     "prompt_per_second": 21.065450683395596,
+     "predicted_n": 271,
+     "predicted_ms": 26880.316,
+     "predicted_per_token_ms": 99.55672592592592,
+     "predicted_per_second": 10.044524774187922
+    },
+    "text": "{\"plan\":\"Nối don_dien_may với catalog qua san_pham, tính doanh thu = so_luong × don_gia sau giảm giá, lấy dòng có doanh thu cao nhất.\",\"missing\":\"\", \"sql\":\"SELECT don_dien_may.dong_may, don_dien_may.dong_gia, don_dien_may.don_gia_giảm, don_dien_may.don_gia_tot, don_dien_may.don_gia_tot_giảm, don_dien_may.don_gia_tot, don_dien_may.don_gia_tot_giảm AS doanh_thu, COUNT(DISTINCT don_dien_may.ma_don) AS so_don FROM don_dien_may JOIN catalog ON don_dien_may.san_pham = catalog.san_pham WHERE don_dien_may.dong_may = 'Điều hòa' AND don_dien_may.dong_gia > 0 AND don_dien_may.dong_gia_tot > 0 ORDER BY doanh_thu DESC LIMIT 1\",\"sentence\":\"Điều hòa chiếm {so_don}% doanh thu với {tong} đơn.\",\"formats\":[{\"column\":\"so_don\",\"as\":\"so\"},{\"column\":\"tong\",\"as\":\"so\"}]}"
+   },
+   {
+    "id": "v4-10-3",
+    "seconds": 87.26562999999999,
+    "usage": {
+     "completion_tokens": 300,
+     "prompt_tokens": 1177,
+     "total_tokens": 1477,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     }
+    },
+    "timings": {
+     "cache_n": 0,
+     "prompt_n": 1177,
+     "prompt_ms": 56370.27,
+     "prompt_per_token_ms": 47.89317757009346,
+     "prompt_per_second": 20.87980064668841,
+     "predicted_n": 300,
+     "predicted_ms": 30843.714,
+     "predicted_per_token_ms": 103.15623411371237,
+     "predicted_per_second": 9.6940336043837
+    },
+    "text": "{\"plan\":\"Nối phieu_dv với bang_gia qua dich_vu, lọc doanh thu bằng coalesce(sl, 0) và don_gia, tính tổng doanh thu sau giảm giá, lấy dòng có giá trị lớn nhất.\",\"missing\":\"\",\"sql\":\"SELECT coalesce(sl, 0) * don_gia AS doanh_thu FROM phieu_dv JOIN bang_gia USING (dich_vu) WHERE coalesce(sl, 0) > 0 AND don_gia > 0 GROUP BY coalesce(sl, 0) * don_gia ORDER BY doanh_thu DESC LIMIT 1\",\"sentence\":\"Tháng 3 bán được 12000 đơn với doanh thu 120000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+   }
+  ],
+  "memory_gb": 1.5
+ },
+ {
+  "model": "small",
+  "isolated": true,
+  "cores": 4,
+  "threads": 1,
+  "gpu": false,
+  "load": 8.502710000000079,
+  "answers": [
+   {
+    "id": "v4-8-4",
+    "seconds": 113.74443000000005,
+    "usage": {
+     "completion_tokens": 113,
+     "prompt_tokens": 895,
+     "total_tokens": 1008,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     }
+    },
+    "timings": {
+     "cache_n": 0,
+     "prompt_n": 895,
+     "prompt_ms": 91882.665,
+     "prompt_per_token_ms": 102.66219553072625,
+     "prompt_per_second": 9.740683947292997,
+     "predicted_n": 113,
+     "predicted_ms": 21814.36,
+     "predicted_per_token_ms": 194.77107142857145,
+     "predicted_per_second": 5.134232679757737
+    },
+    "text": "{\"plan\":\"Nối lich_lam với bang_gia qua cột ma_phieu, lọc danh mục chưa từng có ai mua bằng dich_vu, đếm số lượng dòng.\",\"missing\":\"dich_vu\",\"sql\":\"SELECT COUNT(*) AS so_don FROM lich_lam JOIN bang_gia USING (ma_phieu) WHERE dich_vu NOT IN ('Chăm sóc', 'Cắt', 'Uốn')\",\"sentence\":\"Có {so_don} dịch vụ chưa từng có ai mua.\",\"formats\":[{\"column\":\"so_don\",\"as\":\"so\"}]}"
+   },
+   {
+    "id": "v4-13-8",
+    "seconds": 150.43743500000008,
+    "usage": {
+     "completion_tokens": 271,
+     "prompt_tokens": 963,
+     "total_tokens": 1234,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     }
+    },
+    "timings": {
+     "cache_n": 0,
+     "prompt_n": 963,
+     "prompt_ms": 97193.84,
+     "prompt_per_token_ms": 100.92818276220144,
+     "prompt_per_second": 9.908035324049344,
+     "predicted_n": 271,
+     "predicted_ms": 53217.564,
+     "predicted_per_token_ms": 197.1020888888889,
+     "predicted_per_second": 5.073512947717787
+    },
+    "text": "{\"plan\":\"Nối don_dien_may với catalog qua san_pham, tính doanh thu = so_luong × don_gia sau giảm giá, lấy dòng có doanh thu cao nhất.\",\"missing\":\"\", \"sql\":\"SELECT don_dien_may.dong_may, don_dien_may.dong_gia, don_dien_may.don_gia_giảm, don_dien_may.don_gia_tot, don_dien_may.don_gia_tot_giảm, don_dien_may.don_gia_tot, don_dien_may.don_gia_tot_giảm AS doanh_thu, COUNT(DISTINCT don_dien_may.ma_don) AS so_don FROM don_dien_may JOIN catalog ON don_dien_may.san_pham = catalog.san_pham WHERE don_dien_may.dong_may = 'Điều hòa' AND don_dien_may.dong_gia > 0 AND don_dien_may.dong_gia_tot > 0 ORDER BY doanh_thu DESC LIMIT 1\",\"sentence\":\"Điều hòa chiếm {so_don}% doanh thu với {tong} đơn.\",\"formats\":[{\"column\":\"so_don\",\"as\":\"so\"},{\"column\":\"tong\",\"as\":\"so\"}]}"
+   },
+   {
+    "id": "v4-10-3",
+    "seconds": 180.2102799999999,
+    "usage": {
+     "completion_tokens": 300,
+     "prompt_tokens": 1177,
+     "total_tokens": 1477,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     }
+    },
+    "timings": {
+     "cache_n": 0,
+     "prompt_n": 1177,
+     "prompt_ms": 119512.989,
+     "prompt_per_token_ms": 101.54034749362786,
+     "prompt_per_second": 9.848301928085824,
+     "predicted_n": 300,
+     "predicted_ms": 60666.601,
+     "predicted_per_token_ms": 202.89833110367894,
+     "predicted_per_second": 4.928576763349573
+    },
+    "text": "{\"plan\":\"Nối phieu_dv với bang_gia qua dich_vu, lọc doanh thu bằng coalesce(sl, 0) và don_gia, tính tổng doanh thu sau giảm giá, lấy dòng có giá trị lớn nhất.\",\"missing\":\"\",\"sql\":\"SELECT coalesce(sl, 0) * don_gia AS doanh_thu FROM phieu_dv JOIN bang_gia USING (dich_vu) WHERE coalesce(sl, 0) > 0 AND don_gia > 0 GROUP BY coalesce(sl, 0) * don_gia ORDER BY doanh_thu DESC LIMIT 1\",\"sentence\":\"Tháng 3 bán được 12000 đơn với doanh thu 120000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+   }
+  ],
+  "memory_gb": 1.69
+ },
+ {
+  "model": "large",
+  "isolated": true,
+  "cores": 4,
+  "threads": 4,
+  "gpu": false,
+  "load": 19.780790000000035,
+  "answers": [
+   {
+    "id": "v4-8-4",
+    "seconds": 132.01022499999988,
+    "usage": {
+     "completion_tokens": 152,
+     "prompt_tokens": 895,
+     "total_tokens": 1047,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     }
+    },
+    "timings": {
+     "cache_n": 0,
+     "prompt_n": 895,
+     "prompt_ms": 102821.005,
+     "prompt_per_token_ms": 114.88380446927374,
+     "prompt_per_second": 8.704447111755034,
+     "predicted_n": 152,
+     "predicted_ms": 29139.4,
+     "predicted_per_token_ms": 192.97615894039737,
+     "predicted_per_second": 5.18198727496105
+    },
+    "text": "{\"plan\":\"Nối lich_lam với bang_gia qua dich_vu, lọc theo trang_thai là 'Xong', đếm số dòng khác nhau cho mỗi dich_vu, sau đó lấy dòng đầu tiên để trả lời.\",\"missing\":\"\",\"sql\":\"SELECT DISTINCT dich_vu, COUNT(*) AS so_dong FROM lich_lam JOIN bang_gia USING (dich_vu) WHERE trang_thai = 'Xong' GROUP BY dich_vu ORDER BY so_dong DESC LIMIT 1\",\"sentence\":\"Số lượng dịch vụ trong danh mục chưa từng có ai mua là {so_dong} dịch vụ.\",\"formats\":[{\"column\":\"dich_vu\",\"as\":\"chu\"},{\"column\":\"so_dong\",\"as\":\"so\"}]}"
+   },
+   {
+    "id": "v4-13-8",
+    "seconds": 142.39971999999995,
+    "usage": {
+     "completion_tokens": 167,
+     "prompt_tokens": 963,
+     "total_tokens": 1130,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     }
+    },
+    "timings": {
+     "cache_n": 0,
+     "prompt_n": 963,
+     "prompt_ms": 110121.97,
+     "prompt_per_token_ms": 114.35303219106957,
+     "prompt_per_second": 8.744849006969272,
+     "predicted_n": 167,
+     "predicted_ms": 32224.305,
+     "predicted_per_token_ms": 194.12231927710843,
+     "predicted_per_second": 5.15139116266433
+    },
+    "text": "{\"plan\":\"Nối bảng don_dien_may với catalog qua cột san_pham để lấy tên sản phẩm, sau đó lọc dòng có san_pham là 'Điều hòa', tính tổng doanh thu bằng cách nhân so_luong với don_gia, chia tổng doanh thu cho tổng doanh thu của tất cả các loại sản phẩm, và biểu diễn kết quả dưới dạng phân số.\",\"missing\":\"\",\"sql\":\"SELECT (sum(so_luong * don_gia) / sum(so_luong * don_gia)) AS phan_tram FROM don_dien_may JOIN catalog USING (san_pham) WHERE san_pham = 'Điều hòa';\",\"sentence\":\"Dòng máy Điều hòa chiếm {phan_tram} phần trăm doanh thu.\",\"formats\":[{\"column\":\"phan_tram\",\"as\":\"phan_tram\"}]}"
+   },
+   {
+    "id": "v4-10-3",
+    "seconds": 178.21606000000003,
+    "usage": {
+     "completion_tokens": 219,
+     "prompt_tokens": 1177,
+     "total_tokens": 1396,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     }
+    },
+    "timings": {
+     "cache_n": 0,
+     "prompt_n": 1177,
+     "prompt_ms": 135385.345,
+     "prompt_per_token_ms": 115.02578164825829,
+     "prompt_per_second": 8.693703147855478,
+     "predicted_n": 219,
+     "predicted_ms": 42782.369,
+     "predicted_per_token_ms": 196.2493990825688,
+     "predicted_per_second": 5.095557003867645
+    },
+    "text": "{\"plan\":\"Lọc bảng phieu_dv theo ngày từ 01/07/2025 đến 27/09/2026, nối với bảng bang_gia qua cột dich_vu, tính doanh thu bằng cách nhân sl và don_gia sau khi xử lý ô trống bằng coalesce, lấy tổng doanh thu theo từng ngày, lấy dòng đầu tiên để trả lời.\",\"missing\":\"\",\"sql\":\"SELECT coalesce(sl * don_gia, 0) AS doanh_thu FROM phieu_dv JOIN bang_gia USING (dich_vu) WHERE ngay BETWEEN '2025-07-01' AND '2026-09-27' GROUP BY ngay ORDER BY doanh_thu DESC LIMIT 1\",\"sentence\":\"Tổng doanh thu từ ngày 01/07/2025 đến 27/09/2026 là {doanh_thu} đồng.\",\"formats\":[{\"column\":\"doanh_thu\",\"as\":\"tien\"}]}"
+   }
+  ],
+  "memory_gb": 4.15
+ }
+]

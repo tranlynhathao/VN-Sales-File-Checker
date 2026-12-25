@@ -1,0 +1,56 @@
+[{"stream_name":"stdout","time":1.39933268,"data":"CPU(s):                                  4\n"}
+,{"stream_name":"stdout","time":1.399440464,"data":"Model name:                              Intel(R) Xeon(R) CPU @ 2.20GHz\n"}
+,{"stream_name":"stdout","time":1.399448175,"data":"Thread(s) per core:                      2\n"}
+,{"stream_name":"stdout","time":1.4254951820000001,"data":"               total        used        free      shared  buff/cache   available\n"}
+,{"stream_name":"stdout","time":1.425533336,"data":"Mem:              31           0          26           0           4          30\n"}
+,{"stream_name":"stdout","time":1.980924473,"data":"[1 s] have l.tgz 24813703\n"}
+,{"stream_name":"stdout","time":2.259621083,"data":"[1 s] have n.txz 34979808\n"}
+,{"stream_name":"stdout","time":7.25537676,"data":"[6 s] have m.gguf 532517120\n"}
+,{"stream_name":"stdout","time":24.142550508,"data":"[23 s] server None\n"}
+,{"stream_name":"stdout","time":68.006244795,"data":"revenue-total   gave_up   40.6 s 2 calls\n"}
+,{"stream_name":"stdout","time":104.382374932,"data":"revenue-store   gave_up   36.4 s 3 calls\n"}
+,{"stream_name":"stdout","time":128.12200724,"data":"orders-may      gave_up   23.7 s 3 calls\n"}
+,{"stream_name":"stdout","time":153.973458413,"data":"best-store      declined  25.8 s 2 calls\n"}
+,{"stream_name":"stdout","time":444.111744971,"data":"best-item       gave_up   290.1 s 3 calls\n"}
+,{"stream_name":"stdout","time":473.412446379,"data":"basket          gave_up   29.3 s 3 calls\n"}
+,{"stream_name":"stdout","time":504.36795061,"data":"cancel-rate     gave_up   31.0 s 3 calls\n"}
+,{"stream_name":"stdout","time":532.648231404,"data":"cash-share      gave_up   28.3 s 3 calls\n"}
+,{"stream_name":"stdout","time":578.208499387,"data":"group-revenue   gave_up   45.6 s 3 calls\n"}
+,{"stream_name":"stdout","time":859.857994955,"data":"gross-profit    gave_up   281.6 s 3 calls\n"}
+,{"stream_name":"stdout","time":901.744377437,"data":"city-revenue    gave_up   41.9 s 3 calls\n"}
+,{"stream_name":"stdout","time":939.321921143,"data":"per-area        gave_up   37.6 s 3 calls\n"}
+,{"stream_name":"stdout","time":987.481824349,"data":"growth          gave_up   48.2 s 3 calls\n"}
+,{"stream_name":"stdout","time":998.542135783,"data":"discount-cost   wrong     11.1 s 1 calls\n"}
+,{"stream_name":"stdout","time":1036.28255118,"data":"evening         gave_up   37.7 s 3 calls\n"}
+,{"stream_name":"stdout","time":1046.527912976,"data":"weekend         declined  10.2 s 2 calls\n"}
+,{"stream_name":"stdout","time":1054.667082647,"data":"together        wrong     8.1 s 1 calls\n"}
+,{"stream_name":"stdout","time":1071.715598043,"data":"new-store       declined  17.0 s 2 calls\n"}
+,{"stream_name":"stdout","time":1089.21658752,"data":"margin-item     declined  17.5 s 2 calls\n"}
+,{"stream_name":"stdout","time":1107.768901007,"data":"refund-money    declined  18.6 s 2 calls\n"}
+,{"stream_name":"stdout","time":1132.638651587,"data":"staff           gave_up   24.9 s 3 calls\n"}
+,{"stream_name":"stdout","time":1134.564738797,"data":"age             right     1.9 s 1 calls\n"}
+,{"stream_name":"stdout","time":1416.841900458,"data":"last-year       gave_up   282.3 s 3 calls\n"}
+,{"stream_name":"stdout","time":1444.058277043,"data":"net             wrong     27.2 s 2 calls\n"}
+,{"stream_name":"stdout","time":1483.64685334,"data":"stock           gave_up   39.6 s 3 calls\n"}
+,{"stream_name":"stdout","time":1483.647497078,"data":"{\"once\":{\"answerable\":{\"gave_up\":18,\"wrong\":2},\"unanswerable\":{\"gave_up\":4,\"right\":1}},\"answerable\":{\"gave_up\":13,\"declined\":5,\"wrong\":2},\"unanswerable\":{\"gave_up\":3,\"right\":1,\"wrong\":1},\"calls\":62,\"input\":91195,\"output\":23455,\"seconds\":1456}\n"}
+,{"stream_name":"stdout","time":1483.677845157,"data":"[1482 s] done 0\n"}
+,{"stream_name":"stdout","time":1483.685858611,"data":"720.277 I slot      release: id  0 | task 23184 | stop processing: n_tokens = 1614, truncated = 0\n"}
+,{"stream_name":"stdout","time":1483.685888443,"data":"24.06.741.891 I slot       select: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 0.812 (\u003e 0.100 thold), f_keep = 0.864\n"}
+,{"stream_name":"stdout","time":1483.685907227,"data":"24.06.742.264 I slot launch_slot_: id  0 | task 23404 | processing task, is_child = 0\n"}
+,{"stream_name":"stdout","time":1483.685910349,"data":"24.10.885.099 I slot print_timing: id  0 | task 23404 | prompt processing, n_tokens =    319, progress = 1.00, t =   4.14 s / 77.00 tokens per second\n"}
+,{"stream_name":"stdout","time":1483.685916902,"data":"24.15.721.963 I slot print_timing: id  0 | task 23404 | n_gen =    100, tg =  21.04 t/s, tg_3s =  21.25 t/s\n"}
+,{"stream_name":"stdout","time":1483.685919842,"data":"24.18.740.102 I slot print_timing: id  0 | task 23404 | n_gen =    163, tg =  20.97 t/s, tg_3s =  20.87 t/s\n"}
+,{"stream_name":"stdout","time":1483.685923232,"data":"24.21.478.014 I slot print_timing: id  0 | task 23404 | prompt eval time =    4273.49 ms /   323 tokens (   13.23 ms per token,    75.58 tokens per second)\n"}
+,{"stream_name":"stdout","time":1483.685926079,"data":"24.21.478.109 I slot print_timing: id  0 | task 23404 |        eval time =   10462.19 ms /   217 tokens (   48.44 ms per token,    20.65 tokens per second)\n"}
+,{"stream_name":"stdout","time":1483.685928981,"data":"24.21.478.112 I slot print_timing: id  0 | task 23404 |       total time =   14735.68 ms /   540 tokens\n"}
+,{"stream_name":"stdout","time":1483.685931717,"data":"24.21.478.114 I slot print_timing: id  0 | task 23404 |    graphs reused =      23245\n"}
+,{"stream_name":"stdout","time":1483.685934514,"data":"24.21.478.116 I slot print_timing: id  0 | task 23404 |   graph reallocs =          0    /     0        (same size) / (changed size)\n"}
+,{"stream_name":"stdout","time":1483.685937305,"data":"24.21.478.379 I slot      release: id  0 | task 23404 | stop processing: n_tokens = 1933, truncated = 0\n"}
+,{"stream_name":"stdout","time":1483.685940126,"data":"24.21.523.137 I srv    operator(): operator(): cleaning up before exit...\n"}
+,{"stream_name":"stderr","time":1486.746196383,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":1486.746235745,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":1487.265404855,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":1487.265446264,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":1489.624241122,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":1490.981425596,"data":"[NbConvertApp] Writing 524229 bytes to __results__.html\n"}
+]

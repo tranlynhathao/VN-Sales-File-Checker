@@ -1,0 +1,45 @@
+{
+ "settings": {
+  "base": "Qwen/Qwen3.5-0.8B",
+  "revision": "2fc06364715b967f1860aea9cf38778875588b17",
+  "epochs": 2,
+  "lr": 0.0002,
+  "rank": 32,
+  "dropout": 0.05,
+  "batch_tokens": 12000,
+  "accumulate": 2,
+  "warmup": 0.05,
+  "seed": 0,
+  "dtype": "float16",
+  "limit": null,
+  "limit_valid": null,
+  "data": "ddf393f41be7d7d3f38e262742383b0c64af5776a8b8314aa93ee72c1b130632"
+ },
+ "best_epoch": 2,
+ "history": [
+  {
+   "epoch": 0,
+   "valid_loss": 0.8789541453363903
+  },
+  {
+   "epoch": 1,
+   "train_loss": 0.16851976635109137,
+   "valid_loss": 0.027710253397180827,
+   "minutes": 43.1,
+   "tokens_per_s": 772,
+   "peak_gb": 7.0,
+   "left_out": 6,
+   "scale": 1024.0
+  },
+  {
+   "epoch": 2,
+   "train_loss": 0.010078203451219443,
+   "valid_loss": 0.02077536023686144,
+   "minutes": 37.5,
+   "tokens_per_s": 892,
+   "peak_gb": 7.0,
+   "left_out": 0,
+   "scale": 1024.0
+  }
+ ]
+}

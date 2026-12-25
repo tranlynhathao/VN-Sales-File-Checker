@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="vi">
+<meta charset="utf-8">
+<title>Đo tốc độ model trong trình duyệt</title>
+<body>
+<pre id="log">Đang chạy…</pre>
+<script type="module">
+// ?model=FILE&threads=N&gpu=0|1: loads the model, answers asks.json and leaves the times in window.result.
+import { Wllama } from "/wllama/esm/index.js";
+const o = new URLSearchParams(location.search), log = (t) => (document.getElementById("log").textContent += `\n${t}`), now = () => performance.now() / 1000;
+try {
+  const { schema, asks } = await (await fetch(o.get("asks") ?? "asks.json")).json();
+  const w = new Wllama({ default: "/wllama/esm/wasm/wllama.wasm" });
+  let t = now();
+  await w.loadModelFromUrl(`${location.origin}/models/${o.get("model")}`, { n_ctx: Number(o.get("ctx") ?? 4096), n_gpu_layers: o.get("gpu") === "1" ? 999 : 0, ...(o.get("threads") && { n_threads: Number(o.get("threads")) }), jinja: true, useCache: false });
+  const result = { model: o.get("model"), isolated: crossOriginIsolated, cores: navigator.hardwareConcurrency, threads: o.get("threads"), gpu: o.get("gpu") === "1" && !!navigator.gpu, load: now() - t, answers: [] };
+  result.adapter = result.gpu ? await navigator.gpu.requestAdapter().then((a) => a && `${a.info?.vendor} ${a.info?.architecture}`) : null;
+  log(`nạp ${result.load.toFixed(1)} s`);
+  for (const { id, messages } of asks) {
+    t = now();
+    const r = await w.createChatCompletion({ messages, temperature: 0, seed: 0, max_tokens: Number(o.get("max") ?? 300), chat_template_kwargs: { enable_thinking: false }, response_format: { type: "json_schema", json_schema: { name: "reply", strict: true, schema } } });
+    result.answers.push({ id, seconds: now() - t, usage: r.usage, timings: r.timings, text: r.choices[0].message.content });
+    log(`${id}: ${(now() - t).toFixed(1)} s ${JSON.stringify(r.timings ?? r.usage)}`);
+  }
+  window.result = result;
+} catch (e) {
+  window.result = { error: String(e?.stack ?? e) };
+}
+log(JSON.stringify(window.result, null, 1));
+</script>
