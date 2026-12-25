@@ -271,7 +271,7 @@ async function effects() {
       text = Math.abs(off) < 0.0005 ? "same answer" : ratio > 0 && ratio < 0.02 ? `${count(Math.round(1 / ratio))} times too small` : `off by ${off > 0 ? "+" : "−"}${show(Math.abs(off), "phan_tram")}`;
     } catch {}
     if (answer !== mine) break;
-    $(`effect-${id}`).textContent = `without it: ${text}`;
+    $(`effect-${id}`).textContent = text;
   }
   if (here === book) await buildViews(options);
 }

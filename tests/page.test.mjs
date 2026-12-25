@@ -345,8 +345,8 @@ test("what a repair changes is told in the right size and unit", { skip }, async
   await page.setInputFiles("#file", rows("quan,so_tien\nMột,45.000\nMột,45.000\n"));
   await opened(page);
   await page.waitForFunction(() => document.querySelector("#effect-repeated")?.textContent && document.querySelector("#effect-numbers")?.textContent);
-  assert.equal(await page.innerText("#effect-repeated"), "without it: off by +100%");
-  assert.equal(await page.innerText("#effect-numbers"), "without it: 1,000 times too small");
+  assert.equal(await page.innerText("#effect-repeated"), "off by +100%");
+  assert.equal(await page.innerText("#effect-numbers"), "1,000 times too small");
   await page.setInputFiles("#file", rows("Region,Amount\nNorth,1234.5\nSouth,99.25\nSouth,1\n"));
   await page.waitForFunction(() => /North/.test(document.querySelector("#result .sentence")?.textContent));
   assert.match(await answer(page).innerText(), /North has the highest total of Amount: 1,234\.5\.$/);
