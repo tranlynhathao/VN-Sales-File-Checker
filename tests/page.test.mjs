@@ -1,0 +1,247 @@
+// The page in a real browser.
+//   npm i --no-save playwright && npx playwright install chromium && node --test tests/page.test.mjs
+import assert from "node:assert/strict";
+import { spawn } from "node:child_process";
+import { existsSync, realpathSync } from "node:fs";
+import { createRequire } from "node:module";
+import { join } from "node:path";
+import { after, before, test } from "node:test";
+import { WORKED } from "../web/data/quan-ca-phe/bai_mau.js";
+
+const root = join(import.meta.dirname, ".."), need = createRequire(import.meta.url);
+let chromium;
+try {
+  ({ chromium } = need(process.env.PLAYWRIGHT ? realpathSync(process.env.PLAYWRIGHT) : "playwright"));
+} catch {
+  // no browser here: the tests below are skipped
+}
+const skip = !chromium ? "playwright is not installed" : !existsSync(join(root, "web/vendor/duckdb.js")) && "run npm run vendor first";
+const port = 8198, home = `http://localhost:${port}/`;
+const WIDTHS = [1440, 390];
+const small = { name: "so quy.csv", mimeType: "text/csv", buffer: Buffer.from("ngay,noi_dung,so_tien\n01/05/2026,Bán lẻ,45.000\n02/05/2026,Bán sỉ,150.000\n02/06/2026,Bán lẻ,5.000\n") };
+let server, browser;
+
+/** A page on the sample book, with everything that goes wrong collected. */
+async function visit(width = 1440, height = 1000) {
+  const page = await browser.newPage({ viewport: { width, height }, serviceWorkers: "block" }), faults = [];
+  page.on("pageerror", (e) => faults.push(e.message));
+  page.on("console", (m) => m.type() === "error" && faults.push(m.text()));
+  page.on("request", (r) => r.url().startsWith(home) || r.url().startsWith("blob:") || r.url().startsWith("data:") || faults.push(`request outside the page: ${r.url()}`));
+  await page.goto(home);
+  await page.waitForSelector("#result .sentence", { timeout: 60000 });
+  return { page, faults };
+}
+
+const gap = (page, label) => page.locator(`#maker select[aria-label="${label}"]`);
+const answer = (page) => page.locator("#result .sentence");
+const fits = async (page, width) => assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), width, "no sideways scrolling");
+/** Waits until the answer on show belongs to a query with `text` in it, and says what it is. */
+async function solved(page, text) {
+  await page.waitForFunction((text) => document.querySelector("#result pre")?.textContent.includes(text) && document.querySelector("#result .sentence"), text);
+  return answer(page).innerText();
+}
+/** The second sample exercise without its condition: revenue per shop over the whole book. */
+async function plain(page) {
+  await page.locator("#chips button").nth(1).click();
+  await page.locator("#maker .drop-one").click();
+  await solved(page, "::DOUBLE"); // only a query put together by the page writes its columns this way
+}
+async function opened(page) {
+  await page.waitForFunction(() => document.querySelector("#book-title").textContent === "Sổ của bạn" && document.querySelector("#result .sentence"));
+}
+
+before(async () => {
+  if (skip) return;
+  server = spawn(process.execPath, [join(root, "scripts/serve.mjs"), String(port)]);
+  await new Promise((r) => server.stdout.once("data", r));
+  browser = await chromium.launch();
+});
+after(async () => {
+  await browser?.close();
+  server?.kill();
+});
+
+test("every sample question is answered at once, on a wide and on a narrow screen", { skip }, async () => {
+  for (const width of WIDTHS) {
+    const { page, faults } = await visit(width);
+    for (const { ask, missing, sql } of WORKED) {
+      await page.locator("#chips button", { hasText: ask }).click();
+      await page.waitForFunction(({ missing, sql }) => (missing ? /Còn thiếu/.test(document.querySelector("#result .sentence")?.textContent) : document.querySelector("#result pre")?.textContent === sql), { missing, sql });
+      assert.equal(await page.innerText("#question"), ask);
+    }
+    await fits(page, width);
+    assert.deepEqual(faults, []);
+    await page.close();
+  }
+});
+
+test("the gaps always show the exercise that is answered", { skip }, async () => {
+  const { page, faults } = await visit();
+  const figure = async () => (await page.locator("#result .sentence b").last().innerText()).trim();
+  for (const [k, { ask, gaps, sql }] of WORKED.entries()) {
+    await page.locator("#chips button").nth(k).click();
+    await page.waitForFunction((ask) => document.querySelector("#question").textContent === ask && document.querySelector("#result .sentence"), ask);
+    if (!gaps) {
+      assert.equal(await page.locator("#maker select").count(), 0);
+      await page.locator("#maker button").click();
+      await solved(page, "::DOUBLE");
+      assert.equal(await gap(page, "bảng").evaluate((x) => x === document.activeElement), true);
+      continue;
+    }
+    await page.waitForFunction((sql) => document.querySelector("#result pre")?.textContent === sql, sql);
+    const worked = await figure();
+    assert.equal(await page.locator("#maker .drop-one").count(), gaps.filters.length);
+    // the same choices put together by the page must give the same figure as the query written beforehand
+    await gap(page, "phép tính").selectOption("avg");
+    await solved(page, "avg(");
+    await gap(page, "phép tính").selectOption("sum");
+    await solved(page, "sum(t.");
+    await page.waitForSelector("#result.ticked");
+    assert.equal(await figure(), worked);
+    assert.equal(await page.innerText("#question"), "Đề của bạn");
+  }
+  assert.deepEqual(faults, []);
+  await page.close();
+});
+
+test("filling the gaps changes the exercise and the answer, on a wide and on a narrow screen", { skip }, async () => {
+  for (const width of WIDTHS) {
+    const { page, faults } = await visit(width);
+    await plain(page);
+    await gap(page, "phép tính").selectOption("rows");
+    const all = await solved(page, "count(*)");
+    assert.match(all, /Số dòng cao nhất ở/);
+    assert.match(await page.getAttribute("#maker", "aria-label"), /^Trong bảng don_hang: đếm số dòng, theo /);
+    assert.match(await page.innerText("#result"), /Trang ghép truy vấn này từ các ô bạn chọn\./);
+
+    await gap(page, "chia theo").selectOption("none");
+    const total = await solved(page, "SELECT count(*)::DOUBLE AS ket_qua");
+    await page.click('#maker button:has-text("thêm điều kiện")');
+    const some = await solved(page, "WHERE");
+    assert.notEqual(some, total);
+    await page.click('#maker button:has-text("thêm điều kiện")');
+    await solved(page, "AND");
+    await gap(page, "khoảng thời gian").selectOption({ index: 1 });
+    await solved(page, "month(");
+    await fits(page, width);
+    await page.locator("#maker .drop-one").first().click();
+    await page.locator("#maker .drop-one").first().click();
+    await gap(page, "khoảng thời gian").selectOption("");
+    await page.waitForFunction((total) => document.querySelector("#result .sentence")?.textContent === total, await answer(page).textContent().then(() => total.replace(/\n/g, " ")));
+
+    await gap(page, "chia theo").selectOption({ label: "theo tháng" });
+    assert.match(await solved(page, "date_trunc('month'"), /theo từng tháng/);
+    await gap(page, "phép tính").selectOption("sum");
+    await gap(page, "cột số").selectOption("so_luong");
+    await gap(page, "nhân thêm với cột").first().selectOption("don_gia");
+    await solved(page, '"don_gia"');
+    await page.waitForSelector("#result.ticked");
+    await fits(page, width);
+    assert.deepEqual(faults, []);
+    await page.close();
+  }
+});
+
+test("the gaps can be filled with the keyboard alone, and the place is kept", { skip }, async () => {
+  const { page, faults } = await visit();
+  await plain(page);
+  await gap(page, "phép tính").focus();
+  await page.keyboard.type("trung"); // a list answers to the first letters typed: trung bình
+  await solved(page, "avg(");
+  assert.equal(await page.evaluate(() => document.activeElement.getAttribute("aria-label")), "phép tính");
+  await page.locator("#maker button.plain").focus();
+  await page.keyboard.press("Enter");
+  await solved(page, "WHERE");
+  await page.keyboard.press("Tab");
+  await page.locator("#maker .drop-one").focus();
+  await page.keyboard.press("Enter");
+  await page.waitForFunction(() => !document.querySelector("#result pre").textContent.includes("WHERE"));
+  assert.deepEqual(faults, []);
+  await page.close();
+});
+
+test("a red mark in the sheet is a switch, for a worked exercise and for one's own", { skip }, async () => {
+  for (const width of WIDTHS) {
+    const { page, faults } = await visit(width);
+    for (const own of [false, true]) {
+      if (own) {
+        await gap(page, "chia theo").selectOption("none");
+        await solved(page, "::DOUBLE"); // only a query put together by the page writes its columns this way
+      }
+      await page.waitForSelector("#result.ticked");
+      const right = await page.innerText("#result .sentence b");
+      await page.locator('#sheet tr[data-fix="repeated"]').first().locator("td").first().click();
+      await page.waitForSelector("#result .wrong");
+      assert.equal(await page.isChecked("#fix-repeated"), false);
+      assert.notEqual(await page.innerText("#result .wrong"), right);
+      assert.equal(await page.innerText("#result .fix"), right);
+      assert.equal(await page.locator("#result.ticked").count(), 0);
+      await page.locator('#sheet tr[data-fix="repeated"]').first().locator("td").first().click();
+      await page.waitForFunction(() => !document.querySelector("#result .wrong") && document.querySelector("#result.ticked"));
+    }
+    await fits(page, width);
+    assert.deepEqual(faults, []);
+    await page.close();
+  }
+});
+
+test("an own CSV or Excel file gets an exercise at once", { skip }, async () => {
+  for (const width of WIDTHS) {
+    for (const file of [small, join(root, "tests/fixtures/so-quy.xlsx")]) {
+      const { page, faults } = await visit(width);
+      await page.setInputFiles("#file", file);
+      await opened(page);
+      assert.match(await answer(page).innerText(), /Tổng so_tien cao nhất ở Bán sỉ: 150\.000 đ/);
+      await gap(page, "chia theo").selectOption("none");
+      assert.match(await solved(page, "SELECT sum("), /200\.000 đ/);
+      await gap(page, "khoảng thời gian").selectOption("m-2026-5");
+      assert.match(await solved(page, "month("), /195\.000 đ/);
+      assert.equal(await page.locator("#chips button").count(), 0);
+      await fits(page, width);
+      assert.deepEqual(faults, []);
+      await page.close();
+    }
+  }
+});
+
+test("what a repair changes is told in the right size and unit", { skip }, async () => {
+  const { page, faults } = await visit();
+  const rows = (text) => ({ name: "thu.csv", mimeType: "text/csv", buffer: Buffer.from(text) });
+  await page.setInputFiles("#file", rows("quan,so_tien\nMột,45.000\nMột,45.000\n"));
+  await opened(page);
+  await page.waitForFunction(() => document.querySelector("#effect-repeated")?.textContent && document.querySelector("#effect-numbers")?.textContent);
+  assert.equal(await page.innerText("#effect-repeated"), "không sửa: đáp số lệch +100%");
+  assert.equal(await page.innerText("#effect-numbers"), "không sửa: đáp số nhỏ đi 1.000 lần");
+  await page.setInputFiles("#file", rows("Region,Amount\nNorth,1234.5\nSouth,99.25\nSouth,1\n"));
+  await page.waitForFunction(() => /North/.test(document.querySelector("#result .sentence")?.textContent));
+  assert.match(await answer(page).innerText(), /North: 1\.234,5\.$/);
+  assert.deepEqual(faults, []);
+  await page.close();
+});
+
+test("a new file may be opened while the old book is still being worked on", { skip }, async () => {
+  const { page, faults } = await visit();
+  for (let k = 0; k < 4; k += 1) {
+    await page.locator("#chips button").nth(k % 3).click();
+    await page.waitForTimeout(40 * k);
+    await page.setInputFiles("#file", { ...small, name: `so quy ${k}.csv` });
+    await opened(page);
+    await page.click("#sample");
+    await page.waitForFunction(() => document.querySelector("#book-title").textContent !== "Sổ của bạn" && document.querySelector("#result .sentence"), null, { timeout: 20000 });
+  }
+  assert.deepEqual(faults, []);
+  await page.close();
+});
+
+test("the page opens again without a network", { skip }, async () => {
+  const context = await browser.newContext(), page = await context.newPage();
+  await page.goto(home);
+  await page.waitForFunction(() => navigator.serviceWorker.controller && document.querySelector("#result .sentence"), null, { timeout: 60000 });
+  await page.reload(); // now every file is fetched through the worker, and kept
+  await page.waitForSelector("#result .sentence", { timeout: 60000 });
+  await page.waitForTimeout(800);
+  await context.setOffline(true);
+  await page.reload();
+  await page.waitForSelector("#result .sentence", { timeout: 60000 });
+  await context.close();
+});
