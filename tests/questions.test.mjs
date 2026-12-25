@@ -2,14 +2,14 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import { openShop, SHOPS } from "../eval/shops.mjs";
 import { load, open } from "../scripts/duck.mjs";
-import { records } from "../scripts/make_shop.mjs";
+import { records } from "../eval/shops/quan-ca-phe.mjs";
 import { check, lockDown } from "../web/lib/engine.js";
 import { inspect, tidyView } from "../web/lib/tidy.js";
 
 const run = await open();
 const reports = {};
 for (const table of ["don_hang", "thuc_don", "cua_hang"]) {
-  const file = new URL(`../web/data/quan-ca-phe/${table}.csv`, import.meta.url);
+  const file = new URL(`../eval/shops/quan-ca-phe/${table}.csv`, import.meta.url);
   await load(run, `${table}_goc`, file);
   reports[table] = await inspect(run, `${table}_goc`);
   await run(tidyView(reports[table], table));

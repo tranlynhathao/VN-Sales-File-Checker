@@ -4,7 +4,7 @@
 // the tidy view: a test checks that both ways agree, so a mistake in one of them shows.
 // Money is in dong; shares are fractions.
 
-import { MENU, STORES } from "../scripts/make_shop.mjs";
+import { MENU, STORES } from "./shops/quan-ca-phe.mjs";
 
 const sold = (l) => l.status === "Hoàn thành";
 const paid = (l) => (l.item.price * l.quantity * (100 - l.off)) / 100;
@@ -24,7 +24,7 @@ const most = (...a) => [first(...a)[1]];
 const PAID = "so_luong * don_gia * (1 - coalesce(giam_gia, 0))";
 const DONE = "trang_thai = 'Hoàn thành'";
 
-export { NOTES } from "../web/data/quan-ca-phe/bai_mau.js";
+export { NOTES } from "./shops/quan-ca-phe/bai_mau.js";
 
 export const QUESTIONS = [
   {

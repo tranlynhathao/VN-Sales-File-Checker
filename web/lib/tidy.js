@@ -17,7 +17,7 @@ const best = (c, over = "") => {
 const like = (re) => (c) => `regexp_matches(${c}, '${re}')`;
 const when = (re, format) => (c) => `(regexp_matches(${c}, '${re}') AND try_strptime(${c}, '${format}') IS NOT NULL)`;
 const DAY = "^[0-9]{1,2}/[0-9]{1,2}/[0-9]{4}";
-const GROUPS = "-?([1-9][0-9]{0,2}([.][0-9]{3})*|0)"; // 45.000 is forty-five thousand in Vietnam
+const GROUPS = "-?([1-9][0-9]{0,2}([.][0-9]{3})*|0)"; // 45.000 is forty-five thousand in Vietnam, where the sample shop is
 const COMMAS = "-?([1-9][0-9]{0,2}(,[0-9]{3})*|0)";
 
 // The first kind that fits every filled cell of a column wins. Day before month is tried first.

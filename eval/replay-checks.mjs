@@ -40,7 +40,7 @@ if (shop.length) {
   const { SHOPS } = await import("./shops.mjs");
   const run = await open(), reports = [];
   for (const table of ["don_hang", "thuc_don", "cua_hang"]) {
-    await load(run, `${table}_goc`, new URL(`../web/data/quan-ca-phe/${table}.csv`, import.meta.url));
+    await load(run, `${table}_goc`, new URL(`./shops/quan-ca-phe/${table}.csv`, import.meta.url));
     const report = { ...(await inspect(run, `${table}_goc`)), view: table };
     await run(tidyView(report, table));
     reports.push(report);

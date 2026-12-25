@@ -27,7 +27,7 @@ export async function open() {
   return { db, run, close: () => db.terminate() };
 }
 
-/** A file name as a table name: "Đơn hàng T6.xlsx" -> don_hang_t6. */
+/** A file name as a table name: "Sales June.xlsx" -> sales_june. */
 export function tableName(file) {
   const plain = file
     .replace(/\.[^.]+$/, "")
@@ -37,12 +37,12 @@ export function tableName(file) {
     .toLowerCase()
     .replace(/[^a-z0-9]+/g, "_")
     .replace(/^_+|_+$/g, "");
-  return /^[a-z]/.test(plain) ? plain : `bang_${plain || "1"}`;
+  return /^[a-z]/.test(plain) ? plain : `table_${plain || "1"}`;
 }
 
 /** Load one CSV (as text, nothing guessed) or the first sheet of one Excel file. Returns the name of the raw table. */
 export async function load({ db, run }, file, bytes) {
-  const raw = `${tableName(file)}_goc`;
+  const raw = `${tableName(file)}_raw`;
   const excel = /\.xlsx$/i.test(file);
   const inside = `${raw}.${excel ? "xlsx" : "csv"}`;
   await db.registerFileBuffer(inside, new Uint8Array(bytes));

@@ -4,7 +4,7 @@
 // model(messages, schema) -> Promise<string>, any chat model that can answer in JSON.
 
 import { offTime, offValue } from "./asked.js";
-import { links, schemaText } from "../../web/lib/describe.js";
+import { links, schemaText } from "./describe.js";
 import { cutShort, select, strayed, swallowed } from "../../web/lib/engine.js";
 
 // The order matters: a model writes the fields in this order, so it plans before it decides.
@@ -55,7 +55,7 @@ Quy tắc:
 ${EXAMPLES}`;
 }
 
-export { describe, schemaText } from "../../web/lib/describe.js";
+export { describe, schemaText } from "./describe.js";
 
 const digits = (text) => text.match(/\d+/g) ?? [];
 

@@ -1,55 +1,55 @@
 <!doctype html>
-<html lang="vi">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Soát sổ rồi mới hỏi</title>
-<meta name="description" content="Mở tệp bán hàng CSV hoặc Excel ngay trong trình duyệt, soát những chỗ làm sai số, rồi tự ra đề để tính.">
+<title>Check the book, then ask</title>
+<meta name="description" content="Open a CSV or Excel sales file in your browser, mark what would make its totals wrong, then set your own question and get the answer.">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self' blob:; connect-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="preload" href="fonts/charm-700-vietnamese.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/charm-700-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="app.css">
 </head>
 <body>
 <div class="spread">
   <div class="left-page">
     <header class="top">
-      <h1>Soát sổ rồi mới hỏi</h1>
-      <p>Mở tệp bán hàng và xem chỗ nào sẽ làm sai số. Rồi tự ra đề: chọn cột, cách chia, điều kiện, và trang tính đáp số. Tệp được đọc ngay trong trình duyệt của bạn và không gửi đi đâu.</p>
+      <h1>Check the book, then ask</h1>
+      <p>Open a sales file and see what would throw its totals off. Then set your own question: pick the columns, the split and the conditions, and the page works out the answer. Your file is read right here in your browser and is never sent anywhere.</p>
       <div class="open">
-        <label class="button" for="file">Mở tệp của bạn</label>
+        <label class="button" for="file">Open your file</label>
         <input id="file" type="file" accept=".csv,.xlsx" multiple>
-        <button class="plain" id="sample" type="button" hidden>Quay lại sổ mẫu</button>
-        <span id="source">CSV hoặc Excel, thả vào trang cũng được</span>
+        <button class="plain" id="sample" type="button" hidden>Back to the sample</button>
+        <span id="source">CSV or Excel. You can also drop it on the page.</span>
       </div>
     </header>
     <section class="book" aria-labelledby="book-title">
       <div class="book-head">
-        <h2 id="book-title">Sổ quán cà phê mẫu</h2>
-        <div class="tabs" id="tabs" role="tablist" aria-label="Các bảng trong sổ"></div>
+        <h2 id="book-title">Sample coffee shop</h2>
+        <div class="tabs" id="tabs" role="tablist" aria-label="Tables in the book"></div>
       </div>
-      <div class="sheet" id="sheet" tabindex="0" aria-live="polite"><p class="wait">Đang mở sổ mẫu…</p></div>
+      <div class="sheet" id="sheet" tabindex="0" aria-live="polite"><p class="wait">Opening the sample book…</p></div>
       <div class="remarks">
-        <h3>Lời phê: bỏ dấu tích để xem đáp số sai ra sao</h3>
+        <h3>Marked in red. Untick a fix to see how wrong the answer gets.</h3>
         <ul class="repairs" id="repairs"></ul>
       </div>
     </section>
   </div>
 
-  <main class="right-page work" aria-label="Ra đề và giải">
+  <main class="right-page work" aria-label="Set a question and see the answer">
     <section class="ask" aria-labelledby="ask-title">
-      <h3 id="ask-title">Đề bài</h3>
+      <h3 id="ask-title">Question</h3>
       <p id="question" aria-live="polite"></p>
       <div id="maker" role="group"></div>
     </section>
     <div id="result" aria-live="polite"></div>
-    <div class="chips" id="chips" role="group" aria-label="Đề mẫu"></div>
+    <div class="chips" id="chips" role="group" aria-label="Sample questions"></div>
   </main>
 </div>
 
 <section class="seen">
-  <h2>Trang hiểu sổ của bạn thế nào</h2>
-  <p>Tên cột, kiểu dữ liệu, khoảng ngày và các giá trị trong danh sách ngắn, sau khi đã soát. Các chữ để chọn trong đề bài lấy từ sổ của bạn, và mọi số trong đáp số đều lấy từ kết quả truy vấn.</p>
+  <h2>How the page reads your book</h2>
+  <p>Column names, types, date ranges and the values of short lists, after the fixes. The words you can pick in a question come from your book, and every figure in an answer comes from the result of a query.</p>
   <pre id="schema"></pre>
 </section>
 <script type="module" src="app.js"></script>

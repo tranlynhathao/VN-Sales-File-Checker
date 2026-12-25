@@ -6,7 +6,7 @@ import { existsSync, realpathSync } from "node:fs";
 import { createRequire } from "node:module";
 import { join } from "node:path";
 import { after, before, test } from "node:test";
-import { WORKED } from "../web/data/quan-ca-phe/bai_mau.js";
+import { WORKED } from "../web/data/coffee-shop/exercises.js";
 
 const root = join(import.meta.dirname, ".."), need = createRequire(import.meta.url);
 let chromium;
@@ -47,7 +47,7 @@ async function plain(page) {
   await solved(page, "::DOUBLE"); // only a query put together by the page writes its columns this way
 }
 async function opened(page) {
-  await page.waitForFunction(() => document.querySelector("#book-title").textContent === "Sổ của bạn" && document.querySelector("#result .sentence"));
+  await page.waitForFunction(() => document.querySelector("#book-title").textContent === "Your book" && document.querySelector("#result .sentence"));
 }
 
 before(async () => {
@@ -66,7 +66,7 @@ test("every sample question is answered at once, on a wide and on a narrow scree
     const { page, faults } = await visit(width);
     for (const { ask, missing, sql } of WORKED) {
       await page.locator("#chips button", { hasText: ask }).click();
-      await page.waitForFunction(({ missing, sql }) => (missing ? /Còn thiếu/.test(document.querySelector("#result .sentence")?.textContent) : document.querySelector("#result pre")?.textContent === sql), { missing, sql });
+      await page.waitForFunction(({ missing, sql }) => (missing ? /It does not have/.test(document.querySelector("#result .sentence")?.textContent) : document.querySelector("#result pre")?.textContent === sql), { missing, sql });
       assert.equal(await page.innerText("#question"), ask);
     }
     await fits(page, width);
@@ -85,20 +85,20 @@ test("the gaps always show the exercise that is answered", { skip }, async () =>
       assert.equal(await page.locator("#maker select").count(), 0);
       await page.locator("#maker button").click();
       await solved(page, "::DOUBLE");
-      assert.equal(await gap(page, "bảng").evaluate((x) => x === document.activeElement), true);
+      assert.equal(await gap(page, "table").evaluate((x) => x === document.activeElement), true);
       continue;
     }
     await page.waitForFunction((sql) => document.querySelector("#result pre")?.textContent === sql, sql);
     const worked = await figure();
     assert.equal(await page.locator("#maker .drop-one").count(), gaps.filters.length);
     // the same choices put together by the page must give the same figure as the query written beforehand
-    await gap(page, "phép tính").selectOption("avg");
+    await gap(page, "calculation").selectOption("avg");
     await solved(page, "avg(");
-    await gap(page, "phép tính").selectOption("sum");
+    await gap(page, "calculation").selectOption("sum");
     await solved(page, "sum(t.");
     await page.waitForSelector("#result.ticked");
     assert.equal(await figure(), worked);
-    assert.equal(await page.innerText("#question"), "Đề của bạn");
+    assert.equal(await page.innerText("#question"), "Your question");
   }
   assert.deepEqual(faults, []);
   await page.close();
@@ -108,33 +108,33 @@ test("filling the gaps changes the exercise and the answer, on a wide and on a n
   for (const width of WIDTHS) {
     const { page, faults } = await visit(width);
     await plain(page);
-    await gap(page, "phép tính").selectOption("rows");
+    await gap(page, "calculation").selectOption("rows");
     const all = await solved(page, "count(*)");
-    assert.match(all, /Số dòng cao nhất ở/);
-    assert.match(await page.getAttribute("#maker", "aria-label"), /^Trong bảng don_hang: đếm số dòng, theo /);
-    assert.match(await page.innerText("#result"), /Trang ghép truy vấn này từ các ô bạn chọn\./);
+    assert.match(all, /has the most rows/);
+    assert.match(await page.getAttribute("#maker", "aria-label"), /^In the orders table, work out the number of rows, by /);
+    assert.match(await page.innerText("#result"), /The page built this query from your choices\./);
 
-    await gap(page, "chia theo").selectOption("none");
-    const total = await solved(page, "SELECT count(*)::DOUBLE AS ket_qua");
-    await page.click('#maker button:has-text("thêm điều kiện")');
+    await gap(page, "split by").selectOption("none");
+    const total = await solved(page, "SELECT count(*)::DOUBLE AS result");
+    await page.click('#maker button:has-text("add a condition")');
     const some = await solved(page, "WHERE");
     assert.notEqual(some, total);
-    await page.click('#maker button:has-text("thêm điều kiện")');
+    await page.click('#maker button:has-text("add a condition")');
     await solved(page, "AND");
-    await gap(page, "khoảng thời gian").selectOption({ index: 1 });
+    await gap(page, "time period").selectOption({ index: 1 });
     await solved(page, "month(");
     await fits(page, width);
     await page.locator("#maker .drop-one").first().click();
     await page.locator("#maker .drop-one").first().click();
-    await gap(page, "khoảng thời gian").selectOption("");
+    await gap(page, "time period").selectOption("");
     await page.waitForFunction((total) => document.querySelector("#result .sentence")?.textContent === total, await answer(page).textContent().then(() => total.replace(/\n/g, " ")));
 
-    await gap(page, "chia theo").selectOption({ label: "theo tháng" });
-    assert.match(await solved(page, "date_trunc('month'"), /theo từng tháng/);
-    await gap(page, "phép tính").selectOption("sum");
-    await gap(page, "cột số").selectOption("so_luong");
-    await gap(page, "nhân thêm với cột").first().selectOption("don_gia");
-    await solved(page, '"don_gia"');
+    await gap(page, "split by").selectOption({ label: "by month" });
+    assert.match(await solved(page, "date_trunc('month'"), /By month, the number of rows starts at/);
+    await gap(page, "calculation").selectOption("sum");
+    await gap(page, "number column").selectOption("quantity");
+    await gap(page, "multiply by column").first().selectOption("unit_price");
+    await solved(page, '"unit_price"');
     await page.waitForSelector("#result.ticked");
     await fits(page, width);
     assert.deepEqual(faults, []);
@@ -145,10 +145,10 @@ test("filling the gaps changes the exercise and the answer, on a wide and on a n
 test("the gaps can be filled with the keyboard alone, and the place is kept", { skip }, async () => {
   const { page, faults } = await visit();
   await plain(page);
-  await gap(page, "phép tính").focus();
-  await page.keyboard.type("trung"); // a list answers to the first letters typed: trung bình
+  await gap(page, "calculation").focus();
+  await page.keyboard.type("ave"); // a list answers to the first letters typed: average
   await solved(page, "avg(");
-  assert.equal(await page.evaluate(() => document.activeElement.getAttribute("aria-label")), "phép tính");
+  assert.equal(await page.evaluate(() => document.activeElement.getAttribute("aria-label")), "calculation");
   await page.locator("#maker button.plain").focus();
   await page.keyboard.press("Enter");
   await solved(page, "WHERE");
@@ -165,7 +165,7 @@ test("a red mark in the sheet is a switch, for a worked exercise and for one's o
     const { page, faults } = await visit(width);
     for (const own of [false, true]) {
       if (own) {
-        await gap(page, "chia theo").selectOption("none");
+        await gap(page, "split by").selectOption("none");
         await solved(page, "::DOUBLE"); // only a query put together by the page writes its columns this way
       }
       await page.waitForSelector("#result.ticked");
@@ -191,16 +191,69 @@ test("an own CSV or Excel file gets an exercise at once", { skip }, async () => 
       const { page, faults } = await visit(width);
       await page.setInputFiles("#file", file);
       await opened(page);
-      assert.match(await answer(page).innerText(), /Tổng so_tien cao nhất ở Bán sỉ: 150\.000 đ/);
-      await gap(page, "chia theo").selectOption("none");
-      assert.match(await solved(page, "SELECT sum("), /200\.000 đ/);
-      await gap(page, "khoảng thời gian").selectOption("m-2026-5");
-      assert.match(await solved(page, "month("), /195\.000 đ/);
+      assert.match(await answer(page).innerText(), /Bán sỉ has the highest total of so_tien: 150,000 ₫/);
+      await gap(page, "split by").selectOption("none");
+      assert.match(await solved(page, "SELECT sum("), /200,000 ₫/);
+      await gap(page, "time period").selectOption("m-2026-5");
+      assert.match(await solved(page, "month("), /195,000 ₫/);
       assert.equal(await page.locator("#chips button").count(), 0);
       await fits(page, width);
       assert.deepEqual(faults, []);
       await page.close();
     }
+  }
+});
+
+test("a file with English headings is read like any other", { skip }, async () => {
+  const { page, faults } = await visit();
+  await page.setInputFiles("#file", { name: "Sales June.csv", mimeType: "text/csv", buffer: Buffer.from("date,shop,quantity,unit_price,discount\n01/06/2026,North,2,45.000,10%\n02/06/2026,north ,1,30.000,\n02/06/2026,South,3,20.000,\n") });
+  await opened(page);
+  assert.equal(await answer(page).innerText(), "North has the highest total of quantity × unit_price with discount taken off: 111,000 ₫.");
+  assert.match(await page.innerText("#maker"), /Work out the/);
+  assert.deepEqual(faults, []);
+  await page.close();
+});
+
+test("no Vietnamese is left anywhere a visitor can read it, whatever is clicked", { skip }, async () => {
+  for (const width of WIDTHS) {
+    const { page, faults } = await visit(width);
+    const seen = new Set();
+    /** Everything that can be read on the page: text, every choice in every gap, and the words held in attributes. */
+    const read = async () => {
+      await page.waitForSelector("#result .sentence");
+      for (const text of await page.evaluate(() => {
+        const held = [...document.querySelectorAll("*")].flatMap((e) => ["title", "aria-label", "content", "lang", "alt", "placeholder"].map((a) => e.getAttribute(a)));
+        return [document.title, document.body.textContent, ...held, ...[...document.querySelectorAll(".chips button")].map((b) => getComputedStyle(b, "::before").content)].filter(Boolean);
+      }))
+        seen.add(text);
+    };
+    const tabs = page.locator("#tabs button"), chips = page.locator("#chips button");
+    for (let k = 0; k < (await tabs.count()); k++) await tabs.nth(k).click(), await read();
+    await tabs.first().click();
+    for (let k = 0; k < (await chips.count()); k++) await chips.nth(k).click(), await read();
+    await page.locator("#maker button").click();
+    const more = page.locator('#maker button:has-text("add a condition")');
+    while (await more.count()) await more.click(), await read(); // up to three conditions
+    const labels = await page.locator("#maker select").evaluateAll((all) => all.map((s) => s.getAttribute("aria-label")));
+    for (const label of labels) {
+      const values = await gap(page, label).first().locator("option").evaluateAll((all) => all.map((o) => o.value));
+      for (const value of values) {
+        if (!(await gap(page, label).count())) break; // another choice may take this gap away
+        await gap(page, label).first().selectOption(value);
+        await read();
+      }
+    }
+    for (const id of ["repeated", "spelling", "numbers"]) {
+      await page.click(`#fix-${id}`);
+      await page.waitForTimeout(300);
+      await read();
+      await page.click(`#fix-${id}`);
+    }
+    for (const text of seen) assert.doesNotMatch(text.replaceAll("₫", ""), /[À-ÆÈ-ÖØ-öø-ɏ̀-ͯḀ-ỿ]/, text);
+    assert.ok(seen.size > 20);
+    assert.equal(await page.getAttribute("html", "lang"), "en");
+    assert.deepEqual(faults, []);
+    await page.close();
   }
 });
 
@@ -210,11 +263,11 @@ test("what a repair changes is told in the right size and unit", { skip }, async
   await page.setInputFiles("#file", rows("quan,so_tien\nMột,45.000\nMột,45.000\n"));
   await opened(page);
   await page.waitForFunction(() => document.querySelector("#effect-repeated")?.textContent && document.querySelector("#effect-numbers")?.textContent);
-  assert.equal(await page.innerText("#effect-repeated"), "không sửa: đáp số lệch +100%");
-  assert.equal(await page.innerText("#effect-numbers"), "không sửa: đáp số nhỏ đi 1.000 lần");
+  assert.equal(await page.innerText("#effect-repeated"), "without it: off by +100%");
+  assert.equal(await page.innerText("#effect-numbers"), "without it: 1,000 times too small");
   await page.setInputFiles("#file", rows("Region,Amount\nNorth,1234.5\nSouth,99.25\nSouth,1\n"));
   await page.waitForFunction(() => /North/.test(document.querySelector("#result .sentence")?.textContent));
-  assert.match(await answer(page).innerText(), /North: 1\.234,5\.$/);
+  assert.match(await answer(page).innerText(), /North has the highest total of Amount: 1,234\.5\.$/);
   assert.deepEqual(faults, []);
   await page.close();
 });
@@ -227,7 +280,7 @@ test("a new file may be opened while the old book is still being worked on", { s
     await page.setInputFiles("#file", { ...small, name: `so quy ${k}.csv` });
     await opened(page);
     await page.click("#sample");
-    await page.waitForFunction(() => document.querySelector("#book-title").textContent !== "Sổ của bạn" && document.querySelector("#result .sentence"), null, { timeout: 20000 });
+    await page.waitForFunction(() => document.querySelector("#book-title").textContent !== "Your book" && document.querySelector("#result .sentence"), null, { timeout: 20000 });
   }
   assert.deepEqual(faults, []);
   await page.close();

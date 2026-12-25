@@ -1,6 +1,6 @@
 // The shops a model can be asked about, all in one shape.
 
-import { records as coffee } from "../scripts/make_shop.mjs";
+import { records as coffee } from "./shops/quan-ca-phe.mjs";
 import { load, open } from "../scripts/duck.mjs";
 import { describe } from "./ask/agent.js";
 import { lockDown } from "../web/lib/engine.js";
@@ -12,7 +12,7 @@ import * as third from "./shops/thu-cung.mjs";
 const shop = (set, clean, folder, tables) => ({ notes: set.NOTES, possible: set.QUESTIONS, impossible: set.IMPOSSIBLE, clean, folder: new URL(folder, import.meta.url), tables });
 
 export const SHOPS = {
-  "quan-ca-phe": shop(first, coffee(), "../web/data/quan-ca-phe/", ["don_hang", "thuc_don", "cua_hang"]), // guides decisions
+  "quan-ca-phe": shop(first, coffee(), "./shops/quan-ca-phe/", ["don_hang", "thuc_don", "cua_hang"]), // guides decisions
   "quan-ao": shop(second, second.records(), "./shops/quan-ao/", ["don", "san_pham", "quang_cao"]), // final figures only
   "thu-cung": shop(third, third.records(), "./shops/thu-cung/", ["hoa_don", "san_pham", "chi_nhanh"]), // third set: decides about the next model
 };

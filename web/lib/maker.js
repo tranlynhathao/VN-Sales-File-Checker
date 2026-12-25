@@ -1,6 +1,6 @@
 // The exercise with gaps to fill in: each gap is a real <select> standing in the line of writing.
 
-import { first } from "./build.js";
+import { first, periodText } from "./build.js";
 
 const el = (tag, props = {}, ...children) => {
   const e = Object.assign(document.createElement(tag), props);
@@ -30,7 +30,7 @@ function gap(key, label, options, value, changed) {
   return select;
 }
 
-const shown = (c) => (c.from ? `${c.name} (bảng ${c.from})` : c.name);
+const shown = (c) => (c.from ? `${c.name} (from ${c.from})` : c.name);
 const periodValue = (p) => (!p ? "" : p.month ? `m-${p.year}-${p.month}` : p.quarter ? `q-${p.year}-${p.quarter}` : `y-${p.year}`);
 
 /** A comma or a full stop stays on the line of the gap before it, and so does the button that drops a condition. */
@@ -62,45 +62,45 @@ export function draw(box, menu, choice, changed) {
   const out = [];
   const word = (...w) => out.push(...w);
 
-  if (menu.length > 1) word("Trong bảng ", gap("table", "bảng", menu.map((t) => [t.name, t.name]), choice.table, (v) => changed(first(menu, v))), ": ");
+  if (menu.length > 1) word("In the ", gap("table", "table", menu.map((t) => [t.name, t.name]), choice.table, (v) => changed(first(menu, v))), " table, ");
   const verbs = [
-    ...(own.length ? [["sum", "tổng"], ["avg", "trung bình"], ["max", "số lớn nhất"], ["min", "số nhỏ nhất"]] : []),
-    ["rows", "số dòng"],
-    ["distinct", "số giá trị khác nhau"],
+    ...(own.length ? [["sum", "total"], ["avg", "average"], ["max", "largest"], ["min", "smallest"]] : []),
+    ["rows", "number of rows"],
+    ["distinct", "number of different values"],
   ];
   word(
-    menu.length > 1 ? (counting ? "đếm " : "tính ") : counting ? "Đếm " : "Tính ",
-    gap("agg", "phép tính", verbs, choice.agg, (v) =>
+    menu.length > 1 ? "work out the " : "Work out the ",
+    gap("agg", "calculation", verbs, choice.agg, (v) =>
       set({ agg: v, factors: v === "rows" || v === "distinct" ? choice.factors : choice.factors.length ? choice.factors : [own[0].name] }),
     ),
   );
-  if (choice.agg === "distinct") word(" của ", gap("what", "cột cần đếm", table.all.map((c) => [c.name, shown(c)]), choice.what, (v) => set({ what: v })));
+  if (choice.agg === "distinct") word(" of ", gap("what", "column to count", table.all.map((c) => [c.name, shown(c)]), choice.what, (v) => set({ what: v })));
   if (!counting) {
     // The first factor belongs to the chosen table; a column borrowed from another one may only multiply it.
-    word(" của ", gap("f0", "cột số", own.map((c) => [c.name, shown(c)]), choice.factors[0], (v) => set({ factors: [v, ...choice.factors.slice(1)] })));
+    word(choice.agg === "sum" || choice.agg === "avg" ? " of " : " ", gap("f0", "number column", own.map((c) => [c.name, shown(c)]), choice.factors[0], (v) => set({ factors: [v, ...choice.factors.slice(1)] })));
     for (let i = 1; i <= Math.min(choice.factors.length, 2); i++) {
       if (numbers.length < 2) break;
       word(
         " ",
-        gap(`f${i}`, "nhân thêm với cột", [["", "× …"], ...numbers.map((c) => [c.name, `× ${shown(c)}`])], choice.factors[i] ?? "", (v) =>
+        gap(`f${i}`, "multiply by column", [["", "× …"], ...numbers.map((c) => [c.name, `× ${shown(c)}`])], choice.factors[i] ?? "", (v) =>
           set({ factors: v ? [...choice.factors.slice(0, i), v, ...choice.factors.slice(i + 1)] : choice.factors.slice(0, i) }),
         ),
       );
     }
     if (ratios.length)
-      word(" ", gap("discount", "giảm giá", [["", "không trừ giảm giá"], ...ratios.map((c) => [c.name, `trừ giảm giá ở ${shown(c)}`])], choice.discount ?? "", (v) => set({ discount: v || null })));
+      word(" ", gap("discount", "discount", [["", "with no discount taken off"], ...ratios.map((c) => [c.name, `with ${shown(c)} taken off`])], choice.discount ?? "", (v) => set({ discount: v || null })));
   }
 
   const many = dates.length > 1;
   const groups = [
-    ["none", "không chia nhóm"],
-    ...texts.map((c) => [`c:${c.name}`, `theo ${shown(c)}`]),
-    ...dates.flatMap((d) => [[`month:${d}`, many ? `theo tháng của ${d}` : "theo tháng"], [`quarter:${d}`, many ? `theo quý của ${d}` : "theo quý"]]),
+    ["none", "as one figure"],
+    ...texts.map((c) => [`c:${c.name}`, `by ${shown(c)}`]),
+    ...dates.flatMap((d) => [[`month:${d}`, many ? `by month of ${d}` : "by month"], [`quarter:${d}`, many ? `by quarter of ${d}` : "by quarter"]]),
   ];
   const now = choice.group.by === "none" ? "none" : `${choice.group.by === "column" ? "c" : choice.group.by}:${choice.group.column}`;
   word(
     ", ",
-    gap("group", "chia theo", groups, now, (v) => {
+    gap("group", "split by", groups, now, (v) => {
       const at = v.indexOf(":"), by = v.slice(0, at);
       set({ group: v === "none" ? { by: "none" } : { by: by === "c" ? "column" : by, column: v.slice(at + 1) } });
     }),
@@ -110,14 +110,14 @@ export function draw(box, menu, choice, changed) {
   choice.filters.forEach((f, i) => {
     const column = filtered.find((c) => c.name === f.column);
     const swap = (next) => set({ filters: choice.filters.map((x, k) => (k === i ? next : x)) });
-    const drop = el("button", { type: "button", className: "drop-one", textContent: "bỏ", onclick: () => set({ filters: choice.filters.filter((_, k) => k !== i) }) });
-    drop.setAttribute("aria-label", `bỏ điều kiện ${i + 1}`);
+    const drop = el("button", { type: "button", className: "drop-one", textContent: "remove", onclick: () => set({ filters: choice.filters.filter((_, k) => k !== i) }) });
+    drop.setAttribute("aria-label", `remove condition ${i + 1}`);
     drop.dataset.key = `drop${i}`;
     word(
-      i ? " và " : ", chỉ lấy ",
-      gap(`w${i}`, `điều kiện ${i + 1}: cột`, filtered.map((c) => [c.name, shown(c)]), f.column, (v) => swap({ column: v, value: filtered.find((c) => c.name === v).values[0] })),
-      " là ",
-      gap(`v${i}`, `điều kiện ${i + 1}: giá trị`, column.values.map((v) => [v, v]), f.value, (v) => swap({ column: f.column, value: v })),
+      i ? " and " : ", only where ",
+      gap(`w${i}`, `condition ${i + 1}: column`, filtered.map((c) => [c.name, shown(c)]), f.column, (v) => swap({ column: v, value: filtered.find((c) => c.name === v).values[0] })),
+      " is ",
+      gap(`v${i}`, `condition ${i + 1}: value`, column.values.map((v) => [v, v]), f.value, (v) => swap({ column: f.column, value: v })),
       " ",
       drop,
     );
@@ -129,24 +129,24 @@ export function draw(box, menu, choice, changed) {
     const years = [...new Set(months.map((m) => m.y))];
     const quarters = [...new Set(months.map((m) => `${m.y}-${Math.ceil(m.m / 3)}`))];
     const options = [
-      ["", "cả sổ"],
-      ...months.map(({ y, m }) => [`m-${y}-${m}`, `tháng ${m}/${y}`]),
-      ...quarters.map((q) => [`q-${q}`, `quý ${q.split("-")[1]}/${q.split("-")[0]}`]),
-      ...years.map((y) => [`y-${y}`, `năm ${y}`]),
+      ["", "over all dates"],
+      ...months.map(({ y, m }) => [`m-${y}-${m}`, `in ${periodText({ year: y, month: m })}`]),
+      ...quarters.map((q) => [`q-${q}`, `in ${periodText({ year: q.split("-")[0], quarter: q.split("-")[1] })}`]),
+      ...years.map((y) => [`y-${y}`, `in ${y}`]),
     ];
     word(
-      ", trong ",
-      gap("period", "khoảng thời gian", options, periodValue(choice.period), (v) => {
+      ", ",
+      gap("period", "time period", options, periodValue(choice.period), (v) => {
         const [kind, year, part] = v.split("-");
         set({ period: v ? { column, year: +year, ...(kind === "m" && { month: +part }), ...(kind === "q" && { quarter: +part }) } : null });
       }),
     );
-    if (many) word(" theo ngày ở ", gap("date", "cột ngày", dates.map((d) => [d, d]), column, (v) => set({ period: null, ...(choice.period && { period: { ...choice.period, column: v } }) })));
-  } else word(", trong cả sổ");
+    if (many) word(" going by ", gap("date", "date column", dates.map((d) => [d, d]), column, (v) => set({ period: null, ...(choice.period && { period: { ...choice.period, column: v } }) })));
+  } else word(", over the whole book");
   word(".");
 
   const more = filtered.length && choice.filters.length < 3 && el("button", {
-    type: "button", className: "plain", textContent: "+ thêm điều kiện",
+    type: "button", className: "plain", textContent: "+ add a condition",
     onclick: () => {
       const column = filtered.find((c) => !choice.filters.some((f) => f.column === c.name)) ?? filtered[0];
       set({ filters: [...choice.filters, { column: column.name, value: column.values[0] }] });

@@ -172,7 +172,7 @@ tr[data-fix]:hover td, td[data-fix]:hover, th[data-fix]:hover { background: #fde
 .work section + section { margin-top: calc(var(--u) * .5); }
 .chips { counter-reset: bai; margin: var(--u) 0 0; }
 .chips button { display: block; border: 0; padding: 0; background: none; text-align: left; line-height: var(--u); cursor: pointer; text-shadow: 0 0 3px #fff, 0 0 3px #fff, 0 0 5px #fff; }
-.chips button::before { counter-increment: bai; content: "Bài " counter(bai) ". "; font-weight: 700; color: var(--violet); }
+.chips button::before { counter-increment: bai; content: "Exercise " counter(bai) ". "; font-weight: 700; color: var(--violet); }
 .chips button:hover { color: var(--red); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .3em; }
 .chips button[aria-pressed=true] { font-weight: 700; color: var(--violet); }
 #result { position: relative; }
@@ -208,7 +208,7 @@ tr[data-fix]:hover td, td[data-fix]:hover, th[data-fix]:hover { background: #fde
   .seen pre { columns: 1; }
 }
 @media (max-width: 560px) {
-  h1 { font-size: min(11.4vw, 3.4rem); }
+  h1 { font-size: min(11.4vw, 3.4rem); white-space: normal; text-wrap: balance; line-height: calc(var(--u) * 2); }
   .right-page { padding-left: calc(var(--edge) + 1.7rem); }
   .right-page::before { left: 1.9rem; }
   .repairs li { grid-template-columns: auto minmax(0, 1fr); }
