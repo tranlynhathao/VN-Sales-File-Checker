@@ -9,6 +9,7 @@ import { test } from "node:test";
 import { load, open } from "../scripts/duck.mjs";
 import { compose, first, notes, profile, title } from "../web/lib/build.js";
 import { check, lockDown, name, select } from "../web/lib/engine.js";
+import { MONTHS } from "../web/lib/format.js";
 import { inspect, tidyView } from "../web/lib/tidy.js";
 
 const root = new URL("../", import.meta.url);
@@ -86,21 +87,21 @@ const close = (a, b) => (a === null || b === null ? a === b : Math.abs(a - b) <=
 function expected(book, choice) {
   const table = book.menu.find((t) => t.name === choice.table);
   const rows = kept(widen(book, table), choice), { group } = choice;
-  if (group.by === "none") return [{ ket_qua: figure(rows, choice) }];
+  if (group.by === "none") return [{ result: figure(rows, choice) }];
   const groups = new Map();
   for (const r of rows) {
     const v = r[group.column];
     let label, at;
-    if (group.by === "column") label = at = v === null || v === "" ? "(trống)" : String(v);
-    else if (v === null) (label = "(trống)"), (at = "~");
-    else if (group.by === "month") (label = `${v.slice(5, 7)}/${v.slice(0, 4)}`), (at = v.slice(0, 7));
-    else (label = `Q${quarter(v)}/${v.slice(0, 4)}`), (at = `${v.slice(0, 4)}-${quarter(v)}`);
+    if (group.by === "column") label = at = v === null || v === "" ? "(blank)" : String(v);
+    else if (v === null) (label = "(blank)"), (at = "~");
+    else if (group.by === "month") (label = `${MONTHS[month(v) - 1]} ${v.slice(0, 4)}`), (at = v.slice(0, 7));
+    else (label = `Q${quarter(v)} ${v.slice(0, 4)}`), (at = `${v.slice(0, 4)}-${quarter(v)}`);
     if (!groups.has(label)) groups.set(label, { at, rows: [] });
     groups.get(label).rows.push(r);
   }
-  const out = [...groups].map(([nhom, g]) => ({ nhom, at: g.at, ket_qua: figure(g.rows, choice) }));
+  const out = [...groups].map(([group_name, g]) => ({ group_name, at: g.at, result: figure(g.rows, choice) }));
   const text = (a, b) => (a < b ? -1 : a > b ? 1 : 0);
-  if (group.by === "column") out.sort((a, b) => (a.ket_qua === null) - (b.ket_qua === null) || (close(a.ket_qua, b.ket_qua) ? text(a.nhom, b.nhom) : b.ket_qua - a.ket_qua));
+  if (group.by === "column") out.sort((a, b) => (a.result === null) - (b.result === null) || (close(a.result, b.result) ? text(a.group_name, b.group_name) : b.result - a.result));
   else out.sort((a, b) => text(a.at, b.at));
   return out;
 }
@@ -112,8 +113,8 @@ async function same(book, choice) {
   const told = `${title(choice, true)}\n${sql}`;
   assert.equal(got.length, want.length, told);
   got.forEach((row, i) => {
-    assert.equal(row.nhom, want[i].nhom, told);
-    assert.ok(close(row.ket_qua, want[i].ket_qua), `${told}\ngot ${row.ket_qua}, worked out ${want[i].ket_qua} (${row.nhom ?? ""})`);
+    assert.equal(row.group_name, want[i].group_name, told);
+    assert.ok(close(row.result, want[i].result), `${told}\ngot ${row.result}, worked out ${want[i].result} (${row.group_name ?? ""})`);
   });
 }
 
@@ -161,7 +162,8 @@ function invent(menu, { pick, often }) {
 
 const shop = (folder, tables) => tables.map((t) => [t, new URL(`${folder}/${t}.csv`, root)]);
 const SHOPS = {
-  "quan-ca-phe": shop("web/data/quan-ca-phe", ["don_hang", "thuc_don", "cua_hang"]),
+  "coffee-shop": shop("web/data/coffee-shop", ["orders", "menu", "stores"]),
+  "quan-ca-phe": shop("eval/shops/quan-ca-phe", ["don_hang", "thuc_don", "cua_hang"]),
   "thu-cung": shop("eval/shops/thu-cung", ["hoa_don", "san_pham", "chi_nhanh"]),
   "quan-ao": shop("eval/shops/quan-ao", ["don", "san_pham", "quang_cao"]),
 };
@@ -231,9 +233,9 @@ test("what is left out or counted as nothing is said, with the number of rows", 
   const choice = first(book.menu);
   assert.deepEqual([choice.factors, choice.discount], [["so_luong", "don_gia"], "giam_gia"]);
   assert.deepEqual(await notes(book.run, book.menu, choice), [
-    "Ô trống ở cột giam_gia tính là không giảm: 2 dòng.",
-    "Bỏ qua 1 dòng trống ở cột so_luong.",
-    "Bỏ qua 1 dòng trống ở cột don_gia.",
+    "Rows with nothing in giam_gia, counted as no discount: 2.",
+    "Rows left out because so_luong is empty: 1.",
+    "Rows left out because don_gia is empty: 1.",
   ]);
 });
 
@@ -241,5 +243,5 @@ test("a code with no row in the other table is kept and reported", async () => {
   const book = await openBook([csv("ban", "mon,so_luong\nA,1\nB,2\nZ,5\n"), csv("hang", "mon,nhom\nA,x\nB,y\n")]);
   const choice = { table: "ban", agg: "sum", factors: ["so_luong"], discount: null, what: "mon", group: { by: "column", column: "nhom" }, filters: [], period: null };
   await same(book, choice);
-  assert.deepEqual(await notes(book.run, book.menu, choice), ["1 dòng không tìm thấy mon trong bảng hang."]);
+  assert.deepEqual(await notes(book.run, book.menu, choice), ["Rows whose mon is not listed in the hang table: 1."]);
 });

@@ -1,5 +1,5 @@
-import { NOTES, WORKED } from "./data/quan-ca-phe/bai_mau.js";
-import { compose, first, notes, profile, title } from "./lib/build.js";
+import { WORKED } from "./data/coffee-shop/exercises.js";
+import { compose, first, notes, profile, tie, title } from "./lib/build.js";
 import { load, open, tableName } from "./lib/db.js";
 import { describe, schemaText } from "./lib/describe.js";
 import { lockDown, name, select } from "./lib/engine.js";
@@ -14,8 +14,9 @@ const el = (tag, props = {}, ...children) => {
   return e;
 };
 const count = (n) => show(n, "so");
+const counted = (n, what) => `${count(n)} ${what}${n === 1 ? "" : "s"}`;
 
-const SAMPLE = ["don_hang.csv", "thuc_don.csv", "cua_hang.csv"];
+const SAMPLE = ["orders.csv", "menu.csv", "stores.csv"];
 const ALL = { repeated: true, spelling: true, numbers: true };
 let book, options, answer, choice, shown, turn = 0;
 
@@ -27,7 +28,7 @@ const inTurn = (job) => (last = last.catch(() => {}).then(job));
 
 async function openBook(files, sample) {
   const mine = ++turn;
-  $("sheet").replaceChildren(el("p", { className: "wait", textContent: "Đang mở sổ và soát từng cột…" }));
+  $("sheet").replaceChildren(el("p", { className: "wait", textContent: "Opening the book and checking every column…" }));
   for (const id of ["repairs", "result", "tabs", "chips", "maker", "question"]) $(id).replaceChildren();
   $("schema").textContent = "";
   book?.close();
@@ -39,7 +40,7 @@ async function openBook(files, sample) {
     for (const { file, bytes } of files) {
       const table = await load(db, file, bytes);
       const report = { ...(await inspect(db.run, table)), view: tableName(file) };
-      if (!report.rows) throw new Error(`${file} không có dòng dữ liệu nào.`);
+      if (!report.rows) throw new Error(`${file} has no rows of data.`);
       report.repairs = await repairs(db.run, report);
       report.top = await db.run(`SELECT * FROM ${name(table)} LIMIT 600`);
       reports.push(report);
@@ -57,7 +58,7 @@ async function openBook(files, sample) {
     if (mine === turn) $("sheet").replaceChildren(el("p", { className: "trouble", textContent: trouble(files, error) }));
     return;
   }
-  $("book-title").textContent = sample ? "Sổ quán cà phê mẫu" : "Sổ của bạn";
+  $("book-title").textContent = sample ? "Sample coffee shop" : "Your book";
   $("sample").hidden = sample;
   $("schema").textContent = schemaText(book.tables);
   drawTabs();
@@ -74,8 +75,8 @@ const buildViews = async (o, of = book) => {
 
 const trouble = (files, error) =>
   /zip|xlsx|workbook/i.test(error?.message) && files.some((f) => /xlsx$/i.test(f.file))
-    ? "Tệp Excel này bị hỏng hoặc không đúng định dạng .xlsx. Bạn thử mở bằng Excel rồi lưu lại, hoặc xuất ra CSV."
-    : `Không đọc được tệp này. ${reason(error)}`;
+    ? "This Excel file is damaged or is not a real .xlsx file. Open it in Excel and save it again, or export it as CSV."
+    : `This file could not be read. ${reason(error)}`;
 
 const reason = (error) => String(error?.message ?? error).split("\n")[0].slice(0, 220);
 
@@ -92,7 +93,7 @@ function drawTabs() {
 
 /** A value as typed, with what the eye cannot see made visible. */
 function typed(value) {
-  if (/\s$/.test(value)) return [value.trimEnd(), el("span", { className: "space", textContent: "␣", title: "dấu cách thừa" })];
+  if (/\s$/.test(value)) return [value.trimEnd(), el("span", { className: "space", textContent: "␣", title: "extra space" })];
   return [value];
 }
 
@@ -127,14 +128,14 @@ function drawSheet(i, fresh = []) {
   const head = el("tr", {}, ...columns.map((c) => {
     const th = el("th", { scope: "col", textContent: c });
     if (dotted.has(c)) {
-      th.append(el("small", { textContent: `${dotted.get(c)} là ${show(digits(dotted.get(c)) / 1000)} nghìn` }));
+      th.append(el("small", { textContent: `${dotted.get(c)} = ${show(digits(dotted.get(c)))}` }));
       th.className = options.numbers ? "" : "off";
       th.dataset.fix = "numbers";
     }
     return th;
   }));
   const anyTwice = rows.some((r) => r.kind === "twice");
-  if (anyTwice) head.append(el("th", { scope: "col", ariaLabel: "Ghi chú" }));
+  if (anyTwice) head.append(el("th", { scope: "col", ariaLabel: "Notes" }));
   let strokes = 0;
   const body = rows.map(({ row, kind }) => {
     const twice = kind === "twice" && options.repeated;
@@ -151,7 +152,7 @@ function drawSheet(i, fresh = []) {
       } else td.append(...(typeof value === "string" ? typed(value) : [show(value)]));
       tr.append(td);
     }
-    if (anyTwice) tr.append(el("td", { className: "note", textContent: twice ? "dòng lặp" : "" }));
+    if (anyTwice) tr.append(el("td", { className: "note", textContent: twice ? "repeat" : "" }));
     return tr;
   });
   $("sheet").replaceChildren(el("table", {}, el("thead", {}, head), el("tbody", {}, ...body)));
@@ -179,23 +180,27 @@ function drawRepairs() {
   const twice = all.filter((x) => x.id === "repeated");
   if (twice.length) {
     const n = twice.reduce((s, x) => s + x.count, 0);
-    row("repeated", `Bỏ ${count(n)} dòng lặp`, `Giống hệt một dòng khác ở mọi cột, trong ${twice.map((x) => x.view).join(", ")}. Để nguyên thì tiền và số lượng bị cộng hai lần.`);
+    row("repeated", `Remove ${counted(n, "repeated row")}`, `${n === 1 ? "It matches" : "Each one matches"} another row in every column, in ${twice.map((x) => x.view).join(", ")}. Left in, its amounts are added twice.`);
   }
   const spelled = all.filter((x) => x.id === "spelling");
   if (spelled.length) {
     const n = spelled.reduce((s, x) => s + x.count, 0), x = spelled[0], g = x.groups[0];
     const hidden = g.seen.find((s) => s.normalize("NFC") === g.keep && s !== g.keep);
-    const seen = g.seen.filter((s) => s !== hidden).slice(0, 2);
-    row("spelling", `Gộp cách viết ở ${count(n)} ô`,
-      `Cột ${spelled.map((s) => s.column).join(", ")}. Ví dụ `, ...seen.flatMap((s, i) => [i ? ", " : "", quoted(s)]),
-      hidden ? `${seen.length ? " và " : ""}một bản nhìn giống hệt nhưng khác mã dấu, đều là ` : " là ", quoted(g.keep), ".");
+    const seen = g.seen.filter((s) => s !== hidden).slice(0, 2), ways = seen.length + (hidden ? 1 : 0);
+    row("spelling", `Merge the spellings in ${counted(n, "cell")}`,
+      `${spelled.length === 1 ? "Column" : "Columns"} ${spelled.map((s) => s.column).join(", ")}. For example, `, ...seen.flatMap((s, i) => [!i ? "" : !hidden && i === seen.length - 1 ? " and " : ", ", quoted(s)]),
+      hidden ? `${seen.length ? " and " : ""}a copy that looks the same but is stored differently` : "",
+      ways === 1 ? " means " : ways === 2 ? " both mean " : " all mean ", quoted(g.keep), ".");
   }
   const dotted = all.filter((x) => x.id === "numbers");
   if (dotted.length) {
     const x = dotted[0], n = digits(x.example);
-    row("numbers", "Đọc dấu chấm là hàng nghìn", `Cột ${dotted.map((d) => d.column).join(", ")}. Nhiều phần mềm đọc `, quoted(x.example), ` thành ${show(n / 1000)}, nhỏ hơn 1.000 lần.`);
+    const columns = `${dotted.length === 1 ? "Column" : "Columns"} ${dotted.map((d) => d.column).join(", ")}.`;
+    if (x.example.includes("."))
+      row("numbers", "Read a dot as a thousands mark", `${columns} In Vietnam a dot marks thousands, so `, quoted(x.example), ` means ${show(n)}. Many programs read it as ${show(n / 1000)}, 1,000 times too small.`);
+    else row("numbers", "Read money written as text", `${columns} A value such as `, quoted(x.example), ` is read as the number ${show(n)}.`);
   }
-  $("repairs").replaceChildren(...(items.length ? items : [el("li", {}, el("p", { textContent: "Không thấy chỗ nào cần sửa trong các tệp này." }))]));
+  $("repairs").replaceChildren(...(items.length ? items : [el("li", {}, el("p", { textContent: "Nothing to fix in these files." }))]));
 }
 
 async function toggle(id, on) {
@@ -226,14 +231,14 @@ async function effects() {
   for (const id of Object.keys(ALL)) {
     if (!$(`effect-${id}`)) continue;
     await buildViews({ ...ALL, [id]: false }, here);
-    let text = "thì không tính được";
+    let text = "no answer can be worked out";
     try {
       const got = (await select(here.run, mine.sql, 1, here.tables.map((t) => t.name)))[0]?.[lead];
       const ratio = got / full, off = ratio - 1;
-      text = Math.abs(off) < 0.0005 ? "đáp số không đổi" : ratio > 0 && ratio < 0.02 ? `đáp số nhỏ đi ${count(Math.round(1 / ratio))} lần` : `đáp số lệch ${off > 0 ? "+" : "−"}${show(Math.abs(off), "phan_tram")}`;
+      text = Math.abs(off) < 0.0005 ? "same answer" : ratio > 0 && ratio < 0.02 ? `${count(Math.round(1 / ratio))} times too small` : `off by ${off > 0 ? "+" : "−"}${show(Math.abs(off), "phan_tram")}`;
     } catch {}
     if (answer !== mine) break;
-    $(`effect-${id}`).textContent = `không sửa: ${text}`;
+    $(`effect-${id}`).textContent = `without it: ${text}`;
   }
   if (here === book) await buildViews(options);
 }
@@ -242,7 +247,7 @@ async function effects() {
 
 function drawChips() {
   if (!book.sample) return;
-  $("chips").replaceChildren(el("h3", { textContent: "Đề mẫu" }), ...WORKED.map((w) => el("button", { type: "button", textContent: w.ask, onclick: () => solve(w.ask) })));
+  $("chips").replaceChildren(el("h3", { textContent: "Sample questions" }), ...WORKED.map((w) => el("button", { type: "button", textContent: w.ask, onclick: () => solve(w.ask) })));
 }
 
 const chosen = (question) => [...$("chips").querySelectorAll("button")].forEach((b) => b.setAttribute("aria-pressed", b.textContent === question));
@@ -254,8 +259,8 @@ function solve(question) {
   if (w.gaps) drawMaker($("maker"), book.menu, (choice = w.gaps), pose);
   else
     $("maker").replaceChildren(
-      el("p", { className: "by", textContent: "Đề này viết sẵn, không ra được bằng cách điền ô." }),
-      el("button", { type: "button", className: "plain", textContent: "Ra đề bằng cách điền ô", onclick: () => (pose(choice), $("maker").querySelector("select").focus()) }),
+      el("p", { className: "by", textContent: "This question was written in advance. The gaps cannot express it." }),
+      el("button", { type: "button", className: "plain", textContent: "Set a question with the gaps", onclick: () => (pose(choice), $("maker").querySelector("select").focus()) }),
     );
   $("maker").ariaLabel = question;
   return work(question, w.missing ? { missing: w.missing } : { sql: w.sql, sentence: w.sentence, formats: Object.fromEntries((w.formats ?? []).map((f) => [f.column, f.as])) });
@@ -267,7 +272,7 @@ function pose(next) {
   chosen(null);
   drawMaker($("maker"), book.menu, choice, pose);
   $("maker").ariaLabel = title(choice, book.menu.length > 1);
-  return work("Đề của bạn", { ...compose(book.menu, choice), built: choice });
+  return work("Your question", { ...compose(book.menu, choice), built: choice });
 }
 
 async function work(question, task) {
@@ -287,7 +292,7 @@ async function work(question, task) {
         got = { ...task, rows, kind: nothing ? "empty" : "answer", notes: task.built ? await notes(book.run, book.menu, task.built) : [] };
       }
     } catch (error) {
-      if (mine === turn) $("result").replaceChildren(el("p", { className: "trouble", textContent: `Không tính được đề này. ${reason(error)}` }));
+      if (mine === turn) $("result").replaceChildren(el("p", { className: "trouble", textContent: `This question could not be worked out. ${reason(error)}` }));
       return;
     }
     if (mine !== turn) return;
@@ -311,14 +316,14 @@ async function work(question, task) {
 }
 
 function drawAnswer() {
-  const out = [el("h3", { textContent: "Đáp số" })];
+  const out = [el("h3", { textContent: "Answer" })];
   let ticked = false;
   if (answer.kind === "declined") {
-    out.push(el("p", { className: "sentence", textContent: `Sổ này không trả lời được. Còn thiếu ${answer.missing}.` }));
+    out.push(el("p", { className: "sentence", textContent: `This book cannot answer that. It does not have ${answer.missing}.` }));
   } else if (answer.kind === "empty") {
-    out.push(el("p", { className: "sentence", textContent: "Không có dòng nào khớp với đề." }));
+    out.push(el("p", { className: "sentence", textContent: "No rows match this question." }));
   } else if (answer.broken) {
-    out.push(el("p", { className: "sentence", textContent: "Không tính được khi bỏ chỗ sửa này." }));
+    out.push(el("p", { className: "sentence", textContent: "There is no answer without this fix." }));
   } else {
     const p = el("p", { className: "sentence" });
     let word = 0, wrong = false;
@@ -341,17 +346,19 @@ function drawAnswer() {
             together.append(last, piece("span", t, "w fresh"));
           } else p.append(t.trim() ? piece("span", t, "w fresh") : t);
         }
-      if (off) p.append(" ", el("span", { className: "fix", textContent: tidy, title: "đáp số khi sổ đã soát đủ" }));
+      if (off) p.append(" ", el("span", { className: "fix", textContent: tidy, title: "the answer with every fix on" }));
       wrong ||= off;
     }
     out.push(p);
+    const level = answer.built && answer.rows.length > 1 && tie(answer.rows, answer.built);
+    if (level) out.push(el("p", { className: "by note", textContent: level }));
     ticked = !!answer.tidy && !wrong;
     if (answer.rows.length > 1) out.push(drawRows());
-    if (answer.rows.length > 30) out.push(el("p", { className: "by", textContent: `Bảng trên là 30 dòng đầu trong ${count(answer.rows.length)} dòng.` }));
+    if (answer.rows.length > 30) out.push(el("p", { className: "by", textContent: `The table shows the first 30 of ${count(answer.rows.length)} rows.` }));
     out.push(
-      el("h3", { textContent: "Bài giải" }),
+      el("h3", { textContent: "Working" }),
       el("pre", { textContent: answer.sql }),
-      el("p", { className: "by", textContent: answer.built ? "Trang ghép truy vấn này từ các ô bạn chọn." : "Truy vấn này soạn sẵn cho đề mẫu." }),
+      el("p", { className: "by", textContent: answer.built ? "The page built this query from your choices." : "This query was written in advance for the sample question." }),
       ...answer.notes.map((n) => el("p", { className: "by note", textContent: n })),
     );
   }
@@ -381,15 +388,15 @@ $("sheet").onclick = (e) => {
 
 async function openFiles(list) {
   const files = [...list].filter((f) => /\.(csv|xlsx)$/i.test(f.name));
-  if (!files.length) return ($("source").textContent = "Chỉ mở được tệp .csv hoặc .xlsx.");
-  if (files.some((f) => f.size > 50e6)) return ($("source").textContent = "Mỗi tệp tối đa 50 MB.");
+  if (!files.length) return ($("source").textContent = "Only .csv and .xlsx files can be opened.");
+  if (files.some((f) => f.size > 50e6)) return ($("source").textContent = "Each file can be up to 50 MB.");
   $("source").textContent = files.map((f) => f.name).join(", ");
   await openBook(await Promise.all(files.map(async (f) => ({ file: f.name, bytes: await f.arrayBuffer() }))), false);
 }
 
 async function openSample() {
-  $("source").textContent = "CSV hoặc Excel, thả vào trang cũng được";
-  const files = await Promise.all(SAMPLE.map(async (file) => ({ file, bytes: await (await fetch(`data/quan-ca-phe/${file}`)).arrayBuffer() })));
+  $("source").textContent = "CSV or Excel. You can also drop it on the page.";
+  const files = await Promise.all(SAMPLE.map(async (file) => ({ file, bytes: await (await fetch(`data/coffee-shop/${file}`)).arrayBuffer() })));
   await openBook(files, true);
 }
 
@@ -402,4 +409,4 @@ addEventListener("drop", (e) => (e.preventDefault(), document.body.classList.rem
 // The service worker keeps the page for use without a network.
 navigator.serviceWorker?.register("sw.js").catch((error) => console.warn(error));
 
-openSample().catch((error) => $("sheet").replaceChildren(el("p", { className: "trouble", textContent: `Trình duyệt này không mở được sổ. ${reason(error)}` })));
+openSample().catch((error) => $("sheet").replaceChildren(el("p", { className: "trouble", textContent: `This browser could not open the book. ${reason(error)}` })));

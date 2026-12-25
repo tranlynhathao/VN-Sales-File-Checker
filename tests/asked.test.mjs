@@ -9,7 +9,7 @@ import { inspect, tidyView } from "../web/lib/tidy.js";
 const run = await open();
 const reports = [];
 for (const table of ["don_hang", "thuc_don", "cua_hang"]) {
-  await load(run, `${table}_goc`, new URL(`../web/data/quan-ca-phe/${table}.csv`, import.meta.url));
+  await load(run, `${table}_goc`, new URL(`../eval/shops/quan-ca-phe/${table}.csv`, import.meta.url));
   const report = { ...(await inspect(run, `${table}_goc`)), view: table };
   await run(tidyView(report, table));
   reports.push(report);

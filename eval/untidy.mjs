@@ -4,12 +4,12 @@
 
 import { fileURLToPath } from "node:url";
 import { load, open } from "../scripts/duck.mjs";
-import { records } from "../scripts/make_shop.mjs";
+import { records } from "./shops/quan-ca-phe.mjs";
 import { inspect, tidyView } from "../web/lib/tidy.js";
 import { QUESTIONS } from "./questions.mjs";
 
 const TABLES = ["don_hang", "thuc_don", "cua_hang"];
-const file = (t) => new URL(`../web/data/quan-ca-phe/${t}.csv`, import.meta.url);
+const file = (t) => new URL(`./shops/quan-ca-phe/${t}.csv`, import.meta.url);
 const clean = records();
 
 async function tidy(options = {}) {

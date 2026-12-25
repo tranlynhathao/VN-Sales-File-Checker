@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { open } from "../scripts/duck.mjs";
+import { compose, first, profile } from "../web/lib/build.js";
 import { inspect, repairs, tidyView } from "../web/lib/tidy.js";
 
 async function tidied(values, options) {
@@ -48,3 +49,16 @@ for (const [why, typed, want] of [
   ["year first", ["2026-04-03"], ["2026-04-03"]],
 ])
   test(`dates: ${why}`, async () => assert.deepEqual((await tidied(typed)).out.map(String), want));
+
+test("English headings are recognised the way Vietnamese ones are", async () => {
+  const run = await open();
+  for (const [table, head] of [["vi", "don_gia, so_luong, giam_gia"], ["accented", '"Đơn giá", "Số lượng", "Giảm giá"'], ["en", '"Unit price", "Qty", "Discount"']]) {
+    await run(`CREATE TABLE ${table}_raw AS SELECT * FROM (VALUES ('45.000', '2', '10%'), ('30.000', '1', '5%')) x(${head})`);
+    const report = { ...(await inspect(run, `${table}_raw`)), view: table };
+    await run(tidyView(report, table));
+    const choice = first(await profile(run, [report]));
+    assert.equal(choice.factors.length, 2, table); // quantity × unit price
+    assert.ok(choice.discount, table);
+    assert.equal(compose(await profile(run, [report]), choice).formats.result, "tien", table);
+  }
+});

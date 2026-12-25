@@ -42,7 +42,7 @@ Twenty-five questions are few: one question is 4 points, and a difference of two
 
 | Shop | Questions | Use |
 |---|---|---|
-| `quan-ca-phe`, a coffee chain | 20 with an answer, 5 without | choosing the model, the wording and the checks |
+| `quan-ca-phe`, a coffee chain (files in `shops/quan-ca-phe/`; the page now ships an English copy of it) | 20 with an answer, 5 without | choosing the model, the wording and the checks |
 | `quan-ao`, clothes sold online | 25 with an answer, 7 without | final figures only; fixed by `shops/quan-ao.sha256` on 2026-12-23, before any model saw it. Never opened |
 | `thu-cung`, pet supplies | 20 with an answer, 5 without | part of the third set; fixed by `train/third.sha256` on 2026-12-25, before any model saw it |
 

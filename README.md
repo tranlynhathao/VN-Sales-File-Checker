@@ -1,10 +1,10 @@
 # VN Sales File Checker
 
-Open a sales file in CSV or Excel and see what would make its totals wrong: rows pasted twice, one shop spelled three ways, `45.000` read as forty-five. The page repairs the file, shows every repair in red, and shows how a figure changes without it. Then you make your own question by filling gaps, for example "compute the [sum] of [quantity] × [price], by [shop], only [status] is [done], in [March]". The page writes the query, shows it, and gives the figure. Everything runs in the browser tab. No file is uploaded and no language model is used. The page is in Vietnamese.
+Open a sales file in CSV or Excel and see what would make its totals wrong: rows pasted twice, one shop spelled three ways, `45.000` read as forty-five. The page repairs the file, shows every repair in red, and shows how a figure changes without it. Then you make your own question by filling gaps, for example "Work out the [total] of [quantity] × [unit_price], [by store], only where [status] is [Completed], [in Mar 2026]". The page writes the query, shows it, and gives the figure. Everything runs in the browser tab. No file is uploaded and no language model is used. The page is in English. Files with Vietnamese headings, with or without accents, are read the same way as files with English ones.
 
 **Live demo:** https://tranlynhathao.github.io/VN-Sales-File-Checker/
 
-![The page on its sample coffee shop: the sheet with its red corrections on the left, a question with filled gaps, its answer per shop and its query on the right](docs/img/demo.png)
+![The page on its sample coffee shop. Left: the orders sheet with repeated rows struck out and shop names corrected in red. Right: the question with its gaps filled, the answer "Central Market comes first, with 140,063,350 ₫" underlined twice, a bar for each store and the query](docs/img/demo.png)
 
 <p align="center"><img src="docs/diagrams/overview.svg" width="830" alt="How a figure is made, all in the visitor's browser. CSV or Excel files are opened on the visitor's machine and nothing is uploaded. DuckDB builds tidy views that repair repeated rows, spellings and numbers such as 45.000; each repair can be switched off. The page lists the columns, values and months that the files hold. The visitor fills the gaps: what to compute, how to split it, which rows to keep. From the gaps the page puts together one read-only SELECT, checks it and runs it on the tidy views. The answer comes with its query and with what each repair changes."></p>
 
@@ -25,9 +25,11 @@ This checks that the query matches the choices. It does not check that the repai
 ## Limits
 
 - **The questions have a fixed shape:** one figure, one split, up to three equality conditions and one period. Ratios, growth between periods and top ten lists cannot be asked.
-- **Money is guessed from the column name** (in Vietnamese or English) or from a currency sign, and only when the column has no fractions. A wrong guess changes only whether "đ" is written after the figure.
+- **Money is guessed from the column name** (in Vietnamese or English) or from a currency sign, and only when the column has no fractions. A wrong guess changes only whether "₫" is written after the figure.
+- **A dot between groups of three digits is read as a thousands mark,** the Vietnamese way: `1.500` becomes 1500. Switch the repair off for files that use the dot as a decimal mark with three places.
 - **Repairs follow simple rules.** Two different shops whose names differ only in capitals would be merged. Switch the repair off to see the difference.
 - **Excel files are read from their first sheet.** A file may hold at most 50 MB.
+- **The sample shop sells in Vietnamese dong,** so its prices are written with a dot for thousands: `45.000` is forty-five thousand.
 - **The sample shops are invented,** and so is the rate at which each kind of untidiness occurs. They show what a repair changes, not how often real files need it.
 - **No real user has tried the page yet.**
 
@@ -64,7 +66,7 @@ One seed per run. With about 100 questions, a difference smaller than about 9 qu
 
 Two other ways out were tried on untrained models and closed: a model of about 2B is too slow in the browser (37 s to a first answer on an Apple M1, `eval/browser/`), and filling a fixed form instead of writing SQL got 4 of 97 right (`eval/frames.mjs`).
 
-Every graded answer is in `eval/results/`. The data generator, the training script and the graded sets are in `train/`. The question templates were drafted in one pass for this project and have not been checked by a second person or a real user.
+The trials were run in Vietnamese, on a Vietnamese copy of the coffee shop kept in `eval/shops/`. Every graded answer is in `eval/results/`. The data generator, the training script and the graded sets are in `train/`. The question templates were drafted in one pass for this project and have not been checked by a second person or a real user.
 
 ## Run
 

@@ -10,7 +10,7 @@ import { inspect, tidyView } from "../web/lib/tidy.js";
 const run = await open();
 const reports = [];
 for (const table of ["don_hang", "thuc_don", "cua_hang"]) {
-  await load(run, `${table}_goc`, new URL(`../web/data/quan-ca-phe/${table}.csv`, import.meta.url));
+  await load(run, `${table}_goc`, new URL(`../eval/shops/quan-ca-phe/${table}.csv`, import.meta.url));
   const report = { ...(await inspect(run, `${table}_goc`)), view: table };
   await run(tidyView(report, table));
   reports.push(report);
@@ -86,7 +86,7 @@ test("a model in two minds is asked once, then its doubt is believed", async () 
 
 test("a column may have any name, also with Vietnamese marks", async () => {
   const r = await plain(scripted(reply({ sql: 'SELECT count(*) AS "số đơn" FROM don_hang', sentence: "Có {số đơn} đơn." })));
-  assert.match(fill(r.sentence, r.rows[0], r.formats).map((p) => p.text).join(""), /^Có [\d.]+ đơn\.$/);
+  assert.match(fill(r.sentence, r.rows[0], r.formats).map((p) => p.text).join(""), /^Có [\d,]+ đơn\.$/);
 });
 
 test("the model is told how tables join and that a share is a fraction", () => {
@@ -111,10 +111,10 @@ test("names defined in WITH and joins stay within reach", async () => {
 });
 
 test("numbers are written the Vietnamese way", () => {
-  assert.equal(show(1234567.4, "tien"), "1.234.567 đ");
-  assert.equal(show(0.1234, "phan_tram"), "12,3%");
-  assert.equal(show(new Date(Date.UTC(2026, 2, 5, 8, 5))), "05/03/2026 08:05");
-  assert.equal(show(null), "không có");
+  assert.equal(show(1234567.4, "tien"), "1,234,567 ₫");
+  assert.equal(show(0.1234, "phan_tram"), "12.3%");
+  assert.equal(show(new Date(Date.UTC(2026, 2, 5, 8, 5))), "5 Mar 2026 08:05");
+  assert.equal(show(null), "none");
 });
 
 test("a query that loses the rows without a discount goes back to the model", async () => {
