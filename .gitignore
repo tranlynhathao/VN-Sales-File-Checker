@@ -1,0 +1,10 @@
+node_modules/
+web/vendor/
+.DS_Store
+__pycache__/
+STATUS.md
+PRODUCT.md
+DESIGN.md
+BRIEF-noi-bo.md
+.claude/
+.ruff_cache/

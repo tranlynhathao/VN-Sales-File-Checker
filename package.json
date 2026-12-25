@@ -1,0 +1,14 @@
+{
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "test": "node --test tests/",
+    "vendor": "node scripts/vendor.mjs"
+  },
+  "devDependencies": {
+    "@duckdb/duckdb-wasm": "^1.33.1-dev57.0",
+    "@duckdb/node-api": "2.0.1-r.2",
+    "@fontsource/andika": "^5.3.1",
+    "esbuild": "^0.28.2"
+  }
+}
