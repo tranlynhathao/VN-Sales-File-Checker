@@ -1,10 +1,10 @@
 # VN Sales File Checker
 
-Open a sales file in CSV or Excel and see what would make its totals wrong: rows pasted twice, one shop spelled three ways, `45.000` read as forty-five. The page repairs the file, shows every repair in red, and shows how a figure changes without it. Then you make your own question by filling gaps, for example "Work out the [total] of [quantity] × [unit_price], [by store], only where [status] is [Completed], [in Mar 2026]". The page writes the query, shows it, and gives the figure. Everything runs in the browser tab. No file is uploaded and no language model is used. The page is in English. Files with Vietnamese headings, with or without accents, are read the same way as files with English ones.
+Open a sales file in CSV or Excel and see what would make its totals wrong: rows pasted twice, one shop spelled three ways, `45.000` read as forty-five. The page repairs the file, shows every repair in red, and shows how a figure changes without it. Then you set your own question with a short form: what to work out (the total of quantity × unit_price), how to split it (by store), which rows to keep (status is Completed) and for which period (Mar 2026). The page writes the query, shows it, and gives the figure. Everything runs in the browser tab. No file is uploaded and no language model is used. The page is in English. Files with Vietnamese headings, with or without accents, are read the same way as files with English ones.
 
 **Live demo:** https://tranlynhathao.github.io/VN-Sales-File-Checker/
 
-![The page on its sample coffee shop. Left: the orders sheet with repeated rows struck out and shop names corrected in red. Right: the question with its gaps filled, the answer "Central Market comes first, with 140,063,350 ₫" underlined twice, a bar for each store and the query](docs/img/demo.png)
+![The page on one screen. Left: the problems found in the sample coffee shop's file, each with a switch, and sample questions. Middle: the rows of the file with other spellings struck through and the kept spelling in red. Right: the question as a short form, the answer with a bar for each store, how far off it would be without each fix, and the query](docs/img/demo.png)
 
 <p align="center"><img src="docs/diagrams/overview.svg" width="830" alt="How a figure is made, all in the visitor's browser. CSV or Excel files are opened on the visitor's machine and nothing is uploaded. DuckDB builds tidy views that repair repeated rows, spellings and numbers such as 45.000; each repair can be switched off. The page lists the columns, values and months that the files hold. The visitor fills the gaps: what to compute, how to split it, which rows to keep. From the gaps the page puts together one read-only SELECT, checks it and runs it on the tidy views. The answer comes with its query and with what each repair changes."></p>
 
@@ -18,7 +18,7 @@ Open a sales file in CSV or Excel and see what would make its totals wrong: rows
 
 ## Results
 
-The figures of the gap questions are compared with the same figures worked out in plain JavaScript from the repaired rows, without the query builder (`tests/build.test.mjs`): 300 random questions on each of three shops with a fixed seed, plus awkward files (one column, no number, no date, column names with quotes and SQL words, values with apostrophes, empty cells). All of them match.
+The figures of the gap questions are compared with the same figures worked out in plain JavaScript from the repaired rows, without the query builder (`tests/build.test.mjs`): 300 random questions on each of four shops with a fixed seed, plus awkward files (one column, no number, no date, column names with quotes and SQL words, values with apostrophes, empty cells). All of them match.
 
 This checks that the query matches the choices. It does not check that the repairs are right for your file. That is why each repair is listed and can be switched off.
 
@@ -81,7 +81,7 @@ npm test                  # add playwright to include the tests of the page
 | --- | --- |
 | `web/lib/tidy.js` | Finds and repairs what would make a total wrong |
 | `web/lib/build.js` | What can be chosen in a file, and the query for one set of choices |
-| `web/lib/maker.js` | The question with gaps to fill |
+| `web/lib/maker.js` | The form that sets a question |
 | `web/lib/engine.js` | DuckDB without network or file access, and the checks on a query |
 | `eval/` | Questions, the grader, every graded run and the code that asked the model |
 | `train/` | The generator of the training data and the training script |
@@ -90,7 +90,7 @@ npm test                  # add playwright to include the tests of the page
 
 - Code: Apache-2.0, see `LICENSE`.
 - DuckDB-Wasm and its `json` and `excel` extensions (MIT), served by the page. Their licence is in `web/vendor/LICENCES.txt` after `npm run vendor`.
-- Fonts Andika, Charm and Mynerve (OFL-1.1), see `web/fonts` and `web/vendor/LICENCES.txt`.
+- Font Andika (OFL-1.1), see `web/fonts` and `web/vendor/LICENCES.txt`.
 - Icons in the diagram: Tabler Icons (MIT).
 - The sample coffee shop and the other test shops are invented by programs in this repository.
 - Qwen3.5 (Apache-2.0) was used for the trials and for rewording training questions. No model or model file is part of the page.
