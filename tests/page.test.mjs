@@ -37,7 +37,7 @@ const answer = (page) => page.locator("#result .sentence");
 const fits = async (page, width) => assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), width, "no sideways scrolling");
 /** Waits until the answer on show belongs to a query with `text` in it, and says what it is. */
 async function solved(page, text) {
-  await page.waitForFunction((text) => document.querySelector("#result pre")?.textContent.includes(text) && document.querySelector("#result .sentence"), text);
+  await page.waitForFunction((text) => document.querySelector("#query pre")?.textContent.includes(text) && document.querySelector("#result .sentence"), text);
   return answer(page).innerText();
 }
 /** The second sample exercise without its condition: revenue per shop over the whole book. */
@@ -66,7 +66,7 @@ test("every sample question is answered at once, on a wide and on a narrow scree
     const { page, faults } = await visit(width);
     for (const { ask, missing, sql } of WORKED) {
       await page.locator("#chips button", { hasText: ask }).click();
-      await page.waitForFunction(({ missing, sql }) => (missing ? /It does not have/.test(document.querySelector("#result .sentence")?.textContent) : document.querySelector("#result pre")?.textContent === sql), { missing, sql });
+      await page.waitForFunction(({ missing, sql }) => (missing ? /It does not have/.test(document.querySelector("#result .sentence")?.textContent) : document.querySelector("#query pre")?.textContent === sql), { missing, sql });
       assert.equal(await page.innerText("#question"), ask);
     }
     await fits(page, width);
@@ -88,7 +88,7 @@ test("the gaps always show the exercise that is answered", { skip }, async () =>
       assert.equal(await gap(page, "table").evaluate((x) => x === document.activeElement), true);
       continue;
     }
-    await page.waitForFunction((sql) => document.querySelector("#result pre")?.textContent === sql, sql);
+    await page.waitForFunction((sql) => document.querySelector("#query pre")?.textContent === sql, sql);
     const worked = await figure();
     assert.equal(await page.locator("#maker .drop-one").count(), gaps.filters.length);
     // the same choices put together by the page must give the same figure as the query written beforehand
@@ -112,7 +112,7 @@ test("filling the gaps changes the exercise and the answer, on a wide and on a n
     const all = await solved(page, "count(*)");
     assert.match(all, /has the most rows/);
     assert.match(await page.getAttribute("#maker", "aria-label"), /^In the orders table, work out the number of rows, by /);
-    assert.match(await page.innerText("#result"), /The page built this query from your choices\./);
+    assert.match(await page.innerText("#query"), /The page built this query from your choices\./);
 
     await gap(page, "split by").selectOption("none");
     const total = await solved(page, "SELECT count(*)::DOUBLE AS result");
@@ -155,7 +155,7 @@ test("the gaps can be filled with the keyboard alone, and the place is kept", { 
   await page.keyboard.press("Tab");
   await page.locator("#maker .drop-one").focus();
   await page.keyboard.press("Enter");
-  await page.waitForFunction(() => !document.querySelector("#result pre").textContent.includes("WHERE"));
+  await page.waitForFunction(() => !document.querySelector("#query pre").textContent.includes("WHERE"));
   assert.deepEqual(faults, []);
   await page.close();
 });
@@ -209,7 +209,7 @@ test("a file with English headings is read like any other", { skip }, async () =
   await page.setInputFiles("#file", { name: "Sales June.csv", mimeType: "text/csv", buffer: Buffer.from("date,shop,quantity,unit_price,discount\n01/06/2026,North,2,45.000,10%\n02/06/2026,north ,1,30.000,\n02/06/2026,South,3,20.000,\n") });
   await opened(page);
   assert.equal(await answer(page).innerText(), "North has the highest total of quantity × unit_price with discount taken off: 111,000 ₫.");
-  assert.match(await page.innerText("#maker"), /Work out the/);
+  assert.match(await page.innerText("#maker"), /Work out/);
   assert.deepEqual(faults, []);
   await page.close();
 });
@@ -255,6 +255,88 @@ test("no Vietnamese is left anywhere a visitor can read it, whatever is clicked"
     assert.deepEqual(faults, []);
     await page.close();
   }
+});
+
+test("on a desktop the whole job is on one screen, in small type", { skip }, async () => {
+  for (const [width, height] of [[1440, 900], [2560, 1355]]) {
+    const { page, faults } = await visit(width, height);
+    await page.waitForFunction(() => document.querySelector("#effect-numbers")?.textContent && document.querySelector("#result.ticked"));
+    const look = () => page.evaluate(() => {
+      const shown = [...document.querySelectorAll("body *")].filter((e) => e.checkVisibility() && ([...e.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim()) || e.matches("select, input[type=search]")) && !e.closest("option, .sr"));
+      const parts = ["#repairs", "#chips", "#tabs", "#sheet", "#question", "#maker", "#result .sentence", "#result .bars", "#effects", "#query pre"];
+      return {
+        sizes: [...new Set(shown.map((e) => parseFloat(getComputedStyle(e).fontSize)))].sort((a, b) => a - b),
+        outside: parts.filter((q) => {
+          const e = document.querySelector(q), r = e?.getBoundingClientRect();
+          return e && !(r.top >= 0 && r.left >= 0 && r.bottom <= innerHeight + 0.5 && r.right <= innerWidth + 0.5);
+        }),
+        scrolls: [document.documentElement.scrollHeight - innerHeight, document.documentElement.scrollWidth - innerWidth],
+      };
+    });
+    for (const k of [1, 0]) {
+      await page.locator("#chips button").nth(k).click();
+      await page.waitForFunction((k) => document.querySelector("#result.ticked") && (k === 1) === !!document.querySelector("#result .bars"), k);
+      const seen = await look();
+      assert.deepEqual(seen.outside, [], `${width}: outside the first screen`);
+      assert.deepEqual(seen.scrolls, [0, 0], `${width}: the page scrolls`);
+      if (k === 1) {
+        const bars = await page.locator("#result .bars i").evaluateAll((all) => all.map((i) => i.getBoundingClientRect().width));
+        assert.ok(bars[0] > 80 && bars[0] > 3 * bars.at(-1), `${width}: the bars are to scale: ${bars}`);
+      }
+      assert.ok(Math.max(...seen.sizes) <= 28 && seen.sizes.length <= 5, `${width}: type sizes ${seen.sizes}`);
+    }
+    assert.deepEqual(faults, []);
+    await page.close();
+  }
+});
+
+test("a problem shows its own rows, the search reads the whole file, and nothing found is said", { skip }, async () => {
+  const { page, faults } = await visit();
+  const rows = page.locator("#sheet tbody tr"), status = () => page.innerText("#shown");
+  await page.click('[data-show="repeated"]');
+  await page.waitForFunction(() => /more than once/.test(document.querySelector("#shown").textContent));
+  assert.match(await status(), /^226 rows that appear more than once/); // 113 copies and the rows they copy
+  assert.deepEqual(await rows.evaluateAll((all) => all.slice(0, 4).map((r) => r.classList.contains("twice"))), [false, true, false, true]);
+  await page.click('[data-show="repeated"]');
+  await page.fill("#search", "SO04145");
+  await page.waitForFunction(() => /holding “SO04145”/.test(document.querySelector("#shown").textContent));
+  assert.equal(await rows.count(), 3); // the order has three lines in the file
+  await page.fill("#search", "bicycle");
+  await page.waitForSelector("#sheet .nothing");
+  assert.equal(await page.innerText("#sheet .nothing p"), "No rows hold “bicycle”.");
+  await page.click("#sheet .nothing button");
+  await page.waitForSelector("#sheet tbody tr");
+  assert.equal(await page.inputValue("#search"), "");
+  await page.click("#about-open");
+  assert.match(await page.innerText("#about"), /300 random questions on each of four sample shops/);
+  await page.keyboard.press("Escape");
+  assert.equal(await page.isVisible("#about"), false);
+  await page.setViewportSize({ width: 320, height: 800 });
+  await fits(page, 320);
+  assert.deepEqual(faults, []);
+  await page.close();
+});
+
+test("the figures for a fix left out never stand beside another question's answer", { skip }, async () => {
+  const { page, faults } = await visit();
+  const told = () => document.querySelector("#effect-repeated").textContent;
+  await page.waitForFunction(() => document.querySelector("#effect-numbers")?.textContent);
+  const before = await page.evaluate(told);
+  await page.evaluate(() => {
+    const was = document.querySelector("#result .sentence").textContent;
+    new MutationObserver((_, watch) => {
+      const now = document.querySelector("#result .sentence")?.textContent;
+      if (!now || now === was) return;
+      window.seenWithNewAnswer = document.querySelector("#effect-repeated").textContent;
+      watch.disconnect();
+    }).observe(document.querySelector("#result"), { childList: true, subtree: true });
+  });
+  await page.locator("#chips button").nth(1).click();
+  await page.waitForFunction(() => window.seenWithNewAnswer !== undefined && document.querySelector("#effect-numbers").textContent);
+  assert.equal(await page.evaluate(() => window.seenWithNewAnswer), "");
+  assert.notEqual(await page.evaluate(told), before);
+  assert.deepEqual(faults, []);
+  await page.close();
 });
 
 test("what a repair changes is told in the right size and unit", { skip }, async () => {

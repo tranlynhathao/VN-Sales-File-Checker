@@ -16,9 +16,12 @@ const el = (tag, props = {}, ...children) => {
 const count = (n) => show(n, "so");
 const counted = (n, what) => `${count(n)} ${what}${n === 1 ? "" : "s"}`;
 
+const TITLES = { repeated: "Repeated rows kept", spelling: "Spellings not merged", numbers: "Dots read as decimals" };
+const LIMIT = 300;
 const SAMPLE = ["orders.csv", "menu.csv", "stores.csv"];
 const ALL = { repeated: true, spelling: true, numbers: true };
-let book, options, answer, choice, shown, turn = 0;
+let book, options, answer, choice, turn = 0;
+let view = { tab: 0, problem: null, search: "", rows: [], total: 0 };
 
 /** Jobs that rebuild the views run one after another, so a switch never changes a view that is being read. */
 let last = Promise.resolve();
@@ -29,8 +32,11 @@ const inTurn = (job) => (last = last.catch(() => {}).then(job));
 async function openBook(files, sample) {
   const mine = ++turn;
   $("sheet").replaceChildren(el("p", { className: "wait", textContent: "Opening the book and checking every column…" }));
-  for (const id of ["repairs", "result", "tabs", "chips", "maker", "question"]) $(id).replaceChildren();
+  for (const id of ["repairs", "result", "tabs", "chips", "maker", "question", "effects", "query", "shown"]) $(id).replaceChildren();
   $("schema").textContent = "";
+  $("without").hidden = $("working").hidden = true;
+  $("search").value = "";
+  view = { tab: 0, problem: null, search: "", rows: [], total: 0 };
   book?.close();
   book = null;
   last = Promise.resolve(); // a query that was cut off by close() never answers: nothing may wait for it
@@ -42,7 +48,6 @@ async function openBook(files, sample) {
       const report = { ...(await inspect(db.run, table)), view: tableName(file) };
       if (!report.rows) throw new Error(`${file} has no rows of data.`);
       report.repairs = await repairs(db.run, report);
-      report.top = await db.run(`SELECT * FROM ${name(table)} LIMIT 600`);
       reports.push(report);
     }
     await lockDown(db.run);
@@ -83,12 +88,9 @@ const reason = (error) => String(error?.message ?? error).split("\n")[0].slice(0
 /* ---------- the sheet ---------- */
 
 function drawTabs() {
-  $("tabs").replaceChildren(
-    ...book.reports.map((r, i) =>
-      el("button", { type: "button", role: "tab", textContent: r.view, onclick: () => drawSheet(i, Object.keys(ALL)) }),
-    ),
-  );
-  drawSheet(0, Object.keys(ALL));
+  const tab = (label, i) => el("button", { type: "button", textContent: label, onclick: () => showTable(i, null) });
+  $("tabs").replaceChildren(...book.reports.map((r, i) => tab(r.view, i)), tab("Columns", -1));
+  showTable(0, null);
 }
 
 /** A value as typed, with what the eye cannot see made visible. */
@@ -97,35 +99,60 @@ function typed(value) {
   return [value];
 }
 
-/** Rows worth looking at: the first of each kind of repair, in the order of the file. */
-function pick(report) {
-  const fixes = new Map(report.repairs.filter((r) => r.id === "spelling").map((r) => [r.column, new Map(r.groups.flatMap((g) => g.seen.map((s) => [s, g.keep])))]));
-  const first = new Map(), chosen = new Map(), known = new Set();
-  report.top.forEach((row, i) => {
-    const key = JSON.stringify(Object.values(row));
-    if (first.has(key) && [...chosen.values()].filter((x) => x === "twice").length < 2) {
-      chosen.set(first.get(key), chosen.get(first.get(key)) ?? "row");
-      chosen.set(i, "twice");
-    } else if (!first.has(key)) first.set(key, i);
-    for (const [column, map] of fixes) {
-      const kind = `${column}|${row[column]}`;
-      if (map.has(row[column]) && !known.has(kind) && known.size < 6) known.add(kind), chosen.set(i, chosen.get(i) ?? "row");
-    }
-  });
-  for (let i = 0; chosen.size < Math.min(10, report.top.length); i++) if (!chosen.has(i)) chosen.set(i, "row");
-  return { fixes, rows: [...chosen].sort((a, b) => a[0] - b[0]).slice(0, 12).map(([i, kind]) => ({ row: report.top[i], kind })) };
+const literal = (v) => `'${String(v).replaceAll("'", "''")}'`;
+
+/** The rows of the file that are wanted: all of them, those one problem touches, or those holding the words searched for. */
+async function fetchRows() {
+  const report = book.reports[view.tab], here = book, asked = { ...view };
+  const columns = report.columns.map((c) => c.column), cols = columns.map(name).join(", ");
+  const of = (id) => report.repairs.filter((r) => r.id === id);
+  const where = [];
+  let order = "__r";
+  if (asked.problem === "repeated") where.push("__n > 1"), (order = "__f, __k");
+  if (asked.problem === "spelling")
+    where.push(`(${of("spelling").map((r) => `${name(r.column)} IN (${r.groups.flatMap((g) => g.seen).map(literal).join(", ")})`).join(" OR ") || "false"})`);
+  if (asked.problem === "numbers") where.push(`(${of("numbers").map((r) => `regexp_matches(${name(r.column)}::VARCHAR, '[.,]')`).join(" OR ") || "false"})`);
+  if (asked.search) where.push(`contains(lower(concat_ws(' ', ${columns.map((c) => `${name(c)}::VARCHAR`).join(", ")})), lower(${literal(asked.search)}))`);
+  const rows = await inTurn(() =>
+    here !== book ? [] : here.run(`WITH f AS (SELECT rowid AS __r, *, row_number() OVER (PARTITION BY ${cols} ORDER BY rowid) AS __k,
+      count(*) OVER (PARTITION BY ${cols}) AS __n, min(rowid) OVER (PARTITION BY ${cols}) AS __f FROM ${name(report.table)})
+      SELECT *, count(*) OVER () AS __total FROM f ${where.length ? `WHERE ${where.join(" AND ")}` : ""} ORDER BY ${order} LIMIT ${LIMIT}`),
+  );
+  return { rows, total: rows.length ? Number(rows[0].__total) : 0 };
 }
 
-/** fresh: the kinds of repair whose red strokes are to be drawn now, stroke by stroke. */
-function drawSheet(i, fresh = []) {
-  $("sheet").dataset.draw = fresh.join(" ");
-  shown = i;
-  [...$("tabs").children].forEach((b, k) => b.setAttribute("aria-selected", k === i));
-  const report = book.reports[i];
-  const { fixes, rows } = pick(report);
+async function showTable(tab, problem) {
+  // a problem lives in one table: go there when it is not the one on show
+  if (problem && !book.reports[tab]?.repairs.some((r) => r.id === problem)) tab = book.reports.findIndex((r) => r.repairs.some((x) => x.id === problem));
+  view = { ...view, tab, problem, rows: view.rows };
+  [...$("tabs").children].forEach((b, k) => b.setAttribute("aria-pressed", k === (tab < 0 ? book.reports.length : tab)));
+  for (const b of document.querySelectorAll("[data-show]")) b.setAttribute("aria-pressed", b.dataset.show === problem);
+  $("columns").hidden = tab >= 0;
+  $("sheet").hidden = tab < 0;
+  $("search").disabled = tab < 0;
+  if (tab < 0) return ($("shown").textContent = `${count(book.tables.length)} ${book.tables.length === 1 ? "table" : "tables"}`);
+  const mine = view, here = book;
+  const got = await fetchRows();
+  if (mine !== view || here !== book) return;
+  Object.assign(view, got);
+  $("sheet").scrollTop = 0;
+  drawSheet();
+}
+
+function drawSheet() {
+  if (view.tab < 0) return;
+  const report = book.reports[view.tab], { rows, total, problem, search } = view;
+  const only = problem ? { repeated: "rows that appear more than once", spelling: "rows with another spelling", numbers: "rows with numbers written with dots or commas" }[problem] : "rows";
+  $("shown").textContent = `${total > rows.length ? `First ${count(rows.length)} of ${count(total)}` : count(total)} ${total === 1 ? "row" : only}${total === 1 && problem ? " with this problem" : ""}${search ? ` holding “${search}”` : ""}, as written in the file`;
+  if (!rows.length) {
+    const clear = el("button", { type: "button", textContent: "Show all rows", onclick: () => (($("search").value = view.search = ""), showTable(view.tab, null)) });
+    $("sheet").replaceChildren(el("div", { className: "nothing" }, el("p", { textContent: search ? `No rows hold “${search}”.` : "No rows to show." }), clear));
+    return;
+  }
   const columns = report.columns.map((c) => c.column);
+  const fixes = new Map(report.repairs.filter((r) => r.id === "spelling").map((r) => [r.column, new Map(r.groups.flatMap((g) => g.seen.map((s) => [s, g.keep])))]));
   const dotted = new Map(report.repairs.filter((r) => r.id === "numbers").map((r) => [r.column, r.example]));
-  const head = el("tr", {}, ...columns.map((c) => {
+  const head = el("tr", {}, el("th", { scope: "col", className: "rowno", textContent: "Row" }), ...columns.map((c) => {
     const th = el("th", { scope: "col", textContent: c });
     if (dotted.has(c)) {
       th.append(el("small", { textContent: `${dotted.get(c)} = ${show(digits(dotted.get(c)))}` }));
@@ -134,14 +161,12 @@ function drawSheet(i, fresh = []) {
     }
     return th;
   }));
-  const anyTwice = rows.some((r) => r.kind === "twice");
+  const anyTwice = rows.some((r) => Number(r.__k) > 1);
   if (anyTwice) head.append(el("th", { scope: "col", ariaLabel: "Notes" }));
-  let strokes = 0;
-  const body = rows.map(({ row, kind }) => {
-    const twice = kind === "twice" && options.repeated;
-    const tr = el("tr", { className: twice ? "twice" : "" });
-    if (kind === "twice") tr.dataset.fix = "repeated";
-    if (twice || columns.some((c) => fixes.get(c)?.has(row[c]))) tr.style.setProperty("--i", strokes++);
+  const body = rows.map((row) => {
+    const copy = Number(row.__k) > 1, twice = copy && options.repeated;
+    const tr = el("tr", { className: twice ? "twice" : "" }, el("td", { className: "rowno", textContent: String(Number(row.__r) + 2) }));
+    if (copy) tr.dataset.fix = "repeated";
     for (const c of columns) {
       const value = row[c], keep = fixes.get(c)?.get(value), td = el("td");
       if (value === null || value === undefined) td.textContent = "";
@@ -175,7 +200,11 @@ function drawRepairs() {
     const box = el("input", { type: "checkbox", id: `fix-${id}`, checked: options[id], onchange: (e) => toggle(id, e.target.checked) });
     box.setAttribute("role", "switch");
     const label = el("label", { htmlFor: `fix-${id}`, textContent: title });
-    items.push(el("li", {}, box, label, el("span", { className: "effect", id: `effect-${id}` }), el("p", {}, ...text)));
+    const rows = el("button", { type: "button", textContent: "Show these rows", onclick: () => showTable(view.tab, view.problem === id ? null : id) });
+    rows.dataset.show = id;
+    rows.setAttribute("aria-pressed", false);
+    items.push(el("li", {}, box, label, el("p", {}, ...text), rows));
+    $("effects").append(el("dt", { textContent: TITLES[id] }), el("dd", { id: `effect-${id}` }));
   };
   const twice = all.filter((x) => x.id === "repeated");
   if (twice.length) {
@@ -205,7 +234,7 @@ function drawRepairs() {
 
 async function toggle(id, on) {
   options = { ...options, [id]: on };
-  drawSheet(shown, on ? [id] : []);
+  drawSheet();
   const here = book;
   await inTurn(async () => {
     if (here !== book) return;
@@ -222,11 +251,15 @@ async function toggle(id, on) {
   });
 }
 
+function clearEffects() {
+  for (const id of Object.keys(ALL)) if ($(`effect-${id}`)) $(`effect-${id}`).textContent = "";
+}
+
 /** What the first figure of the answer would be with one repair left out. */
 async function effects() {
   const mine = answer, here = book, lead = Object.keys(mine.formats).find((c) => ["tien", "phan_tram", "so"].includes(mine.formats[c]));
   const full = mine.tidy?.[0]?.[lead];
-  for (const id of Object.keys(ALL)) if ($(`effect-${id}`)) $(`effect-${id}`).textContent = "";
+  clearEffects();
   if (!lead || !full) return;
   for (const id of Object.keys(ALL)) {
     if (!$(`effect-${id}`)) continue;
@@ -247,7 +280,7 @@ async function effects() {
 
 function drawChips() {
   if (!book.sample) return;
-  $("chips").replaceChildren(el("h3", { textContent: "Sample questions" }), ...WORKED.map((w) => el("button", { type: "button", textContent: w.ask, onclick: () => solve(w.ask) })));
+  $("chips").replaceChildren(el("h2", { textContent: "Sample questions" }), ...WORKED.map((w) => el("button", { type: "button", textContent: w.ask, onclick: () => solve(w.ask) })));
 }
 
 const chosen = (question) => [...$("chips").querySelectorAll("button")].forEach((b) => b.setAttribute("aria-pressed", b.textContent === question));
@@ -259,8 +292,8 @@ function solve(question) {
   if (w.gaps) drawMaker($("maker"), book.menu, (choice = w.gaps), pose);
   else
     $("maker").replaceChildren(
-      el("p", { className: "by", textContent: "This question was written in advance. The gaps cannot express it." }),
-      el("button", { type: "button", className: "plain", textContent: "Set a question with the gaps", onclick: () => (pose(choice), $("maker").querySelector("select").focus()) }),
+      el("p", { className: "by", textContent: "This question was written in advance. The form cannot express it." }),
+      el("button", { type: "button", className: "plain", textContent: "Set a question with the form", onclick: () => (pose(choice), $("maker").querySelector("select").focus()) }),
     );
   $("maker").ariaLabel = question;
   return work(question, w.missing ? { missing: w.missing } : { sql: w.sql, sentence: w.sentence, formats: Object.fromEntries((w.formats ?? []).map((f) => [f.column, f.as])) });
@@ -279,6 +312,7 @@ async function work(question, task) {
   const mine = ++turn;
   $("question").textContent = question;
   answer = null;
+  clearEffects(); // the figures of the question before must not stand beside the next answer
   await inTurn(async () => {
     if (mine !== turn) return;
     await buildViews(options);
@@ -298,10 +332,7 @@ async function work(question, task) {
     if (mine !== turn) return;
     answer = got;
     drawAnswer();
-    if (got.kind !== "answer") {
-      for (const id of Object.keys(ALL)) if ($(`effect-${id}`)) $(`effect-${id}`).textContent = "";
-      return;
-    }
+    if (got.kind !== "answer") return;
     const on = options;
     await buildViews(ALL);
     if (mine !== turn) return;
@@ -316,50 +347,38 @@ async function work(question, task) {
 }
 
 function drawAnswer() {
-  const out = [el("h3", { textContent: "Answer" })];
+  const out = [el("h3", { className: "state", textContent: "Answer" })];
   let ticked = false;
+  const answered = answer.kind === "answer";
+  $("without").hidden = !answered || !$("effects").children.length;
+  $("working").hidden = !answered;
+  if (!answered) $("query").replaceChildren(); // never a query beside an answer it did not give
   if (answer.kind === "declined") {
     out.push(el("p", { className: "sentence", textContent: `This book cannot answer that. It does not have ${answer.missing}.` }));
   } else if (answer.kind === "empty") {
-    out.push(el("p", { className: "sentence", textContent: "No rows match this question." }));
+    out.push(el("p", { className: "sentence", textContent: "No rows match this question." }), el("p", { className: "by", textContent: "Remove a condition or choose a wider period." }));
   } else if (answer.broken) {
     out.push(el("p", { className: "sentence", textContent: "There is no answer without this fix." }));
   } else {
     const p = el("p", { className: "sentence" });
-    let word = 0, wrong = false;
-    const piece = (tag, text, className) => {
-      const e = el(tag, { className, textContent: text });
-      e.style.setProperty("--k", word++);
-      return e;
-    };
+    let wrong = false;
     for (const part of fill(answer.sentence, answer.rows[0] ?? {}, answer.formats)) {
       const tidy = answer.tidy?.[0] && part.column ? show(answer.tidy[0][part.column], answer.formats[part.column]) : part.text;
       const off = tidy !== part.text;
-      if (part.column) p.append(piece("b", part.text, off ? "wrong fresh" : "fresh"));
-      else
-        for (const t of part.text.split(/(\s+)/).filter(Boolean)) {
-          const last = p.lastChild;
-          if (/^[:.,;!?]/.test(t) && last?.nodeType === 1) {
-            // a mark of punctuation must not start a line on its own
-            const together = el("span", { className: "keep" });
-            last.replaceWith(together);
-            together.append(last, piece("span", t, "w fresh"));
-          } else p.append(t.trim() ? piece("span", t, "w fresh") : t);
-        }
+      p.append(part.column ? el("b", { textContent: part.text, className: off ? "wrong" : "" }) : part.text);
       if (off) p.append(" ", el("span", { className: "fix", textContent: tidy, title: "the answer with every fix on" }));
       wrong ||= off;
     }
     out.push(p);
     const level = answer.built && answer.rows.length > 1 && tie(answer.rows, answer.built);
-    if (level) out.push(el("p", { className: "by note", textContent: level }));
+    if (level) out.push(el("p", { className: "by", textContent: level }));
     ticked = !!answer.tidy && !wrong;
     if (answer.rows.length > 1) out.push(drawRows());
     if (answer.rows.length > 30) out.push(el("p", { className: "by", textContent: `The table shows the first 30 of ${count(answer.rows.length)} rows.` }));
-    out.push(
-      el("h3", { textContent: "Working" }),
+    out.push(...answer.notes.map((n) => el("p", { className: "by note", textContent: n })));
+    $("query").replaceChildren(
       el("pre", { textContent: answer.sql }),
       el("p", { className: "by", textContent: answer.built ? "The page built this query from your choices." : "This query was written in advance for the sample question." }),
-      ...answer.notes.map((n) => el("p", { className: "by note", textContent: n })),
     );
   }
   $("result").replaceChildren(...out);
@@ -379,6 +398,15 @@ function drawRows() {
 }
 
 /* ---------- controls ---------- */
+
+let typing;
+$("search").oninput = (e) => {
+  clearTimeout(typing);
+  typing = setTimeout(() => book && ((view.search = e.target.value.trim()), showTable(view.tab, view.problem)), 150);
+};
+$("about-open").onclick = () => $("about").showModal();
+$("about-close").onclick = () => $("about").close();
+$("about").onclick = (e) => e.target === $("about") && $("about").close();
 
 /** A red mark in the sheet is also its switch: a click takes that kind of repair away, another brings it back. */
 $("sheet").onclick = (e) => {
